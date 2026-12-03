@@ -8,6 +8,9 @@
 
 export type Lang = 'en' | 'es';
 
+/** The public code (Apache 2.0), public since 2026-12-02. */
+export const SOURCE_CODE_URL = 'https://github.com/trialgrantnavigator/trialgrant-navigator';
+
 const en = {
   brand: 'TrialGrant Navigator',
   tagline: 'Free research prototype — clinical trial finder and financial grant assistant.',
@@ -169,10 +172,10 @@ const en = {
   proofFreeTitleLong: 'Free and independent',
   proofFreeBodyLong:
     'No account, no ads, no paywall. Not affiliated with ClinicalTrials.gov, NCI, or any hospital, drug company, or trial sponsor, and no one pays to have a trial shown.',
-  // "Soon" until the code is actually public. Drop it, and update
-  // diffOpenTitle, the day it is released.
-  proofOpenTitle: 'Open source, soon',
-  proofOpenBody: 'The matching and safety rules will be published so anyone can check them.',
+  // The code went public on 2026-12-02 (SOURCE_CODE_URL).
+  proofOpenTitle: 'Open source',
+  proofOpenBody: 'The matching and safety rules are published, so anyone can check them.',
+  sourceCodeLink: 'See the code',
   proofPrivateTitle: 'Private by design',
   proofPrivateBody: 'Your report is de-identified in your browser and never uploaded.',
   proofRegistriesTitle: 'Screened trials',
@@ -195,9 +198,9 @@ const en = {
   diffGrantsTitle: (n: number) => `${n} verified travel and lodging programs`,
   diffGrantsBody:
     'Every match is paired with real, **hand-checked** travel and lodging assistance programs for that location, not a generic national list.',
-  diffOpenTitle: 'Open-source safety logic, coming soon',
+  diffOpenTitle: 'Open-source safety logic',
   diffOpenBody:
-    'The matching algorithm and **safety gates** that filter every trial will be published as open source, so anyone can check how a match is made instead of taking our word for it.',
+    'The matching algorithm and **safety gates** that filter every trial are published as open source, so anyone can check how a match is made instead of taking our word for it.',
   statEyebrow: 'Why this matters',
   statHeadline:
     'Most cancer patients **never have a trial available** where they’re treated, and families earning under $50,000 a year are **about a third less likely** to join one.',
@@ -526,7 +529,7 @@ const en = {
   hiwLimitsNote:
     'These results are a starting point for a discussion with your care team, not a substitute for one.',
   hiwSource:
-    'We plan to publish the source code as open source, so every statement on this page can be checked against it.',
+    'The source code is published as open source, so every statement on this page can be checked against it.',
 
   loadingTitle: 'Finding trials worth asking about',
   // Production logs, 2026-10-12: 33 of 35 real searches finished within
@@ -1099,8 +1102,9 @@ const es: typeof en = {
   proofFreeTitleLong: 'Gratis e independientes',
   proofFreeBodyLong:
     'Sin cuenta, sin anuncios, sin muros de pago. Sin afiliación con ClinicalTrials.gov, el NCI ni ningún hospital, empresa farmacéutica o patrocinador de ensayos, y nadie paga para que se muestre un ensayo.',
-  proofOpenTitle: 'Código abierto, pronto',
-  proofOpenBody: 'Las reglas de búsqueda y de seguridad se publicarán para que cualquiera pueda revisarlas.',
+  proofOpenTitle: 'Código abierto',
+  proofOpenBody: 'Las reglas de búsqueda y de seguridad están publicadas para que cualquiera pueda revisarlas.',
+  sourceCodeLink: 'Ver el código',
   proofPrivateTitle: 'Privado por diseño',
   proofPrivateBody: 'Su informe se anonimiza en su navegador y nunca se sube.',
   proofRegistriesTitle: 'Ensayos filtrados',
@@ -1122,9 +1126,9 @@ const es: typeof en = {
   diffGrantsTitle: (n: number) => `${n} programas de viaje y alojamiento verificados`,
   diffGrantsBody:
     'Cada coincidencia se combina con programas reales, **verificados a mano**, de ayuda para viaje y alojamiento en esa ubicación, no con una lista genérica nacional.',
-  diffOpenTitle: 'Lógica de seguridad de código abierto, próximamente',
+  diffOpenTitle: 'Lógica de seguridad de código abierto',
   diffOpenBody:
-    'El algoritmo de coincidencia y los **filtros de seguridad** que examinan cada ensayo se publicarán como código abierto, para que cualquiera pueda comprobar cómo se hace una coincidencia en lugar de confiar en nuestra palabra.',
+    'El algoritmo de coincidencia y los **filtros de seguridad** que examinan cada ensayo están publicados como código abierto, para que cualquiera pueda comprobar cómo se hace una coincidencia en lugar de confiar en nuestra palabra.',
   statEyebrow: 'Por qué importa esto',
   statHeadline:
     'La mayoría de los pacientes con cáncer **nunca tienen un ensayo disponible** donde reciben tratamiento, y las familias con ingresos menores a $50,000 tienen **alrededor de un tercio menos** de probabilidades de participar en uno.',
@@ -1445,7 +1449,7 @@ const es: typeof en = {
   hiwLimitsNote:
     'Estos resultados son un punto de partida para hablar con su equipo médico, no un sustituto de esa conversación.',
   hiwSource:
-    'Tenemos previsto publicar el código fuente como código abierto, para que cada afirmación de esta página pueda comprobarse.',
+    'El código fuente está publicado como código abierto, para que cada afirmación de esta página pueda comprobarse.',
 
   loadingTitle: 'Buscando ensayos sobre los que vale la pena preguntar',
   loadingDuration: 'Esto suele tardar menos de 30 segundos.',

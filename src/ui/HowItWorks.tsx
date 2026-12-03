@@ -16,7 +16,7 @@
  * library would produce.
  */
 
-import type { Strings } from './strings';
+import { SOURCE_CODE_URL, type Strings } from './strings';
 
 /** Sized to the viewBox, not the viewport; the wrapper scales it responsively. */
 const W = 720;
@@ -334,7 +334,10 @@ export function HowItWorks({ t }: { t: Strings }) {
         <p className="hiw-note">{t.hiwLimitsNote}</p>
       </Section>
 
-      <p className="hiw-source">{t.hiwSource}</p>
+      <p className="hiw-source">
+        {t.hiwSource}{' '}
+        <a href={SOURCE_CODE_URL} target="_blank" rel="noreferrer">{t.sourceCodeLink}</a>
+      </p>
     </div>
   );
 }

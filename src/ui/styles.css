@@ -1593,6 +1593,8 @@ body { padding-bottom: 72px; }
 }
 .proof-strip > div { padding: 16px 18px; border-right: 1px solid var(--line); }
 .proof-strip > div:last-child { border-right: none; }
+/* "See the code" stays on one line instead of splitting across two. */
+.proof-strip a, .hiw-source a { white-space: nowrap; }
 .proof-strip strong { display: block; font-family: 'Newsreader', Georgia, serif; font-weight: 500; font-size: 20px; color: var(--ink); margin-bottom: 3px; }
 .proof-strip span { display: block; font-size: 12.5px; line-height: 1.45; color: var(--ink-3); }
 .proof-strip strong { line-height: 1.2; }

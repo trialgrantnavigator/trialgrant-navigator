@@ -35,7 +35,7 @@ import type { BetaProfile } from '@/data/betaProfiles';
 import { Emphasis } from './ui/Emphasis';
 import { Results } from './ui/Results';
 import { FloatingHelp } from './ui/FloatingHelp';
-import { STRINGS, type Lang, type Strings } from './ui/strings';
+import { SOURCE_CODE_URL, STRINGS, type Lang, type Strings } from './ui/strings';
 import { checkLocation, type LocationCheck } from '@/lib/retrieval/locationCheck';
 import { placeFromMention } from '@/lib/retrieval/placeFromText';
 
@@ -756,7 +756,13 @@ export function App() {
               <div><strong>{t.proofPrivateTitle}</strong><span>{t.proofPrivateBody}</span></div>
               <div><strong>{t.proofRegistriesTitle}</strong><span>{t.proofRegistriesBody}</span></div>
               <div><strong>{t.proofGrantsTitle(ASSISTANCE_PROGRAM_COUNT)}</strong><span>{t.proofGrantsBody}</span></div>
-              <div><strong>{t.proofOpenTitle}</strong><span>{t.proofOpenBody}</span></div>
+              <div>
+                <strong>{t.proofOpenTitle}</strong>
+                <span>
+                  {t.proofOpenBody}{' '}
+                  <a href={SOURCE_CODE_URL} target="_blank" rel="noreferrer">{t.sourceCodeLink}</a>
+                </span>
+              </div>
             </div>
 
             {savedSearches.length > 0 && (

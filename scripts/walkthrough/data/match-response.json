@@ -1,0 +1,76 @@
+{
+  "patientSummary": "52-year-old female diagnosed with Stage IV ER-positive, PR-positive, HER2-negative metastatic breast cancer harboring a PIK3CA mutation, previously treated with letrozole and palbociclib, located in Atlanta, GA.",
+  "matchedTrials": [
+    {
+      "candidateId": "NCT05646862",
+      "nctId": "NCT05646862",
+      "title": "A Study Evaluating the Efficacy and Safety of Inavolisib Plus Fulvestrant Compared With Alpelisib Plus Fulvestrant in Participants With HR-Positive, HER2-Negative, PIK3CA Mutated, Locally Advanced or Metastatic Breast Cancer Post CDK4/6i and Endocrine Combination Therapy",
+      "phase": "Phase 3",
+      "rating": "Strong Match",
+      "rationale": "This trial specifically evaluates targeted PI3K pathway therapy (inavolisib vs. alpelisib combined with fulvestrant) in patients with PIK3CA-mutated, HR-positive, HER2-negative metastatic breast cancer whose disease progressed on prior CDK4/6 inhibitor and endocrine therapy, aligning directly with your tumor biology and treatment history.",
+      "hospital": "Emory University Hospital",
+      "studyUrl": "https://clinicaltrials.gov/study/NCT05646862"
+    },
+    {
+      "candidateId": "NCT06982521",
+      "nctId": "NCT06982521",
+      "title": "Phase 3 Study of RLY-2608 + Fulvestrant vs Capivasertib + Fulvestrant as Treatment for Locally Advanced or Metastatic PIK3CA-mutant HR+/HER2- Breast Cancer",
+      "phase": "Phase 3",
+      "rating": "Strong Match",
+      "rationale": "This Phase 3 study directly investigates a mutant-selective PI3K inhibitor (RLY-2608) versus an AKT inhibitor (capivasertib) plus fulvestrant in patients with PIK3CA-mutated HR+/HER2- advanced breast cancer following progression on a CDK4/6 inhibitor, closely matching your stage, biomarker status, and previous therapies.",
+      "hospital": "Atlanta Cancer Care - Northside Hospital",
+      "studyUrl": "https://clinicaltrials.gov/study/NCT06982521"
+    },
+    {
+      "candidateId": "NCT05768139",
+      "nctId": "NCT05768139",
+      "title": "First-in-Human Study of Tersolisib (STX-478) as Monotherapy and in Combination With Other Antineoplastic Agents in Participants With Advanced Solid Tumors",
+      "phase": "Phase 1/Phase 2",
+      "rating": "Strong Match",
+      "rationale": "This study evaluates tersolisib (STX-478), a PI3K-alpha mutant-selective inhibitor, as monotherapy and in combination with endocrine regimens specifically for patients with PIK3CA-mutated advanced solid tumors and HR-positive/HER2-negative breast cancer.",
+      "hospital": "Winship Cancer Institute, Emory University",
+      "studyUrl": "https://clinicaltrials.gov/study/NCT05768139"
+    },
+    {
+      "candidateId": "NCT07368998",
+      "nctId": "NCT07368998",
+      "title": "To Study the Effect of Inavolisib in Combination With Fulvestrant in Participants With Breast Cancer",
+      "phase": "Phase 2",
+      "rating": "Strong Match",
+      "rationale": "This Phase 2 study tests inavolisib with fulvestrant specifically in participants with PIK3CA-mutated, HR-positive, HER2-negative metastatic breast cancer in the post-CDK4/6 inhibitor setting.",
+      "hospital": "Cancer Specialists of North Florida",
+      "studyUrl": "https://clinicaltrials.gov/study/NCT07368998"
+    },
+    {
+      "candidateId": "NCT05455619",
+      "nctId": "NCT05455619",
+      "title": "Evexomostat Plus PI3K or AKT Inhibitor and Fulvestrant in Patients With a PI3K Alteration and HR+/Her2- Breast Cancer",
+      "phase": "Phase 1/Phase 2",
+      "rating": "Strong Match",
+      "rationale": "This study evaluates evexomostat in combination with fulvestrant and either alpelisib (PI3K inhibitor) or capivasertib (AKT inhibitor) in patients with PIK3CA-altered, HR+/HER2- metastatic breast cancer who have had prior systemic therapy.",
+      "hospital": "Vanderbilt University Medical Center",
+      "studyUrl": "https://clinicaltrials.gov/study/NCT05455619"
+    },
+    {
+      "candidateId": "NCT07062965",
+      "nctId": "NCT07062965",
+      "title": "A Study to Learn About the Study Medicine Called PF-07248144 in Combination With Fulvestrant in People With HR-positive, HER2-negative Advanced or Metastatic Breast Cancer Who Progressed After a Prior Line of Treatment.",
+      "phase": "Phase 3",
+      "rating": "Moderate Match",
+      "rationale": "This study is recruiting patients with HR-positive, HER2-negative advanced or metastatic breast cancer who have progressed on a prior CDK4/6 inhibitor and endocrine regimen, testing a novel agent (PF-07248144) combined with fulvestrant.",
+      "hospital": "Emory University Hospital Midtown",
+      "studyUrl": "https://clinicaltrials.gov/study/NCT07062965"
+    },
+    {
+      "candidateId": "NCT05735080",
+      "nctId": "NCT05735080",
+      "title": "Open-Label Study to Evaluate the Safety, Tolerability, PK, and Efficacy of INX-315 in Patients With Advanced Cancer",
+      "phase": "Phase 1/Phase 2",
+      "rating": "Moderate Match",
+      "rationale": "This trial evaluates INX-315, an oral CDK2 inhibitor, for patients with advanced HR+/HER2- breast cancer that has progressed following CDK4/6 inhibitor therapy, addressing common mechanisms of resistance.",
+      "hospital": "Emory Winship Cancer Institute",
+      "studyUrl": "https://clinicaltrials.gov/study/NCT05735080"
+    }
+  ],
+  "grantOrder": []
+}

@@ -1,0 +1,1653 @@
+/* Design system from §10: deep indigo, card-based, rounded, soft shadows,
+   light grey page, green for confidence, amber/dark for the disclaimer bar. */
+
+/* Without this, native form chrome this CSS cannot reach -- a select's own
+   panel, checkboxes, scrollbars, and the cancer-type datalist popup -- falls
+   back to following the OS's own light/dark setting instead of the page's.
+   On a Mac in dark mode that renders the datalist suggestion list with dark,
+   translucent native chrome against this always-light page: readable text
+   with no readable background under it. The app has no dark theme built, so
+   telling the browser to render every native control as light is correct,
+   not a placeholder for one. */
+:root {
+  color-scheme: light;
+
+  /* Indigo ramp. Previously one value plus two tints, which left no way to
+     express emphasis without inventing a colour at the call site. */
+  --indigo-900: #2d1a6b;
+  --indigo: #4527a0;
+  --indigo-600: #5a35c4;
+  --indigo-100: #e4dbf8;
+  --indigo-050: #f2eefc;
+
+  /* Neutral ramp. Medical interfaces earn credibility through restraint, so
+     most of the surface is neutral and colour is reserved for meaning. */
+  --ink: #16151f;
+  --ink-2: #44424f;
+  --ink-3: #6b6877;
+  /* Was #93909e (about 3:1 on our backgrounds, under WCAG AA's 4.5:1 for
+     small text; flagged by the 2026-10-07 accessibility check). #6e6b7d is
+     4.5:1 or better on every background the site uses. */
+  --ink-4: #6e6b7d;
+
+  --page: #f6f6f9;
+  --card: #ffffff;
+  --line: #e4e3ea;
+  --line-2: #d4d3dc;
+
+  --green: #14663d;
+  --green-bg: #e9f6ef;
+  --amber: #f5b623;
+  --amber-bg: #fdf4e0;
+  --red: #b3261e;
+  --red-bg: #fdecea;
+
+  /* Spacing scale. Ad-hoc values (5,7,9,11,13,18,22,26) produced uneven
+     rhythm; every gap now lands on one of these. */
+  --s1: 4px;  --s2: 8px;  --s3: 12px; --s4: 16px;
+  --s5: 24px; --s6: 32px; --s7: 48px;
+
+  /* Type scale. */
+  --t-xs: 12px; --t-sm: 13px; --t-md: 15px;
+  --t-lg: 17px; --t-xl: 21px; --t-2xl: 26px;
+
+  --radius: 12px;
+  --radius-lg: 16px;
+
+  /* Three elevation tiers. One flat shadow meant a Phase 3 trial with a local
+     site looked identical to a Phase 1 basket study — nothing guided the eye. */
+  --e1: 0 1px 2px rgba(22, 21, 31, 0.05);
+  --e2: 0 1px 2px rgba(22, 21, 31, 0.05), 0 4px 12px rgba(22, 21, 31, 0.06);
+  --e3: 0 1px 2px rgba(22, 21, 31, 0.06), 0 8px 24px rgba(22, 21, 31, 0.09);
+
+  /* Glass surfaces. Concept-tested against a dark mesh first and rejected —
+     text lost contrast and needed per-surface color overrides. White glass on
+     a light ground needed none of that: every existing --ink-* text color
+     already passes against it unmodified. Rationale panels and the "Recruiting
+     near you" pill are deliberately excluded below — those carry the one
+     thing someone is actually deciding on, and a solid tint reads faster
+     under stress than a frosted one. */
+  --glass-bg: rgba(255, 255, 255, 0.58);
+  --glass-border: rgba(255, 255, 255, 0.85);
+  --glass-blur: blur(20px) saturate(180%);
+  --glass-e: 0 1px 2px rgba(16, 42, 74, 0.04), 0 14px 34px rgba(16, 42, 74, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --glass-e-lead: 0 1px 2px rgba(16, 42, 74, 0.04), 0 18px 40px rgba(69, 39, 160, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+* { box-sizing: border-box; }
+
+/* Browsers don't let buttons and form controls inherit the page font, which
+   left the whole header (and every select) in Arial. */
+button, input, select, textarea { font-family: inherit; }
+
+body {
+  margin: 0;
+  background: #eaf3fb;
+  color: var(--ink);
+  font: 16px/1.6 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+}
+/* A fixed pseudo-element rather than `background-attachment: fixed` on body
+   itself: positioned relative to the viewport either way, but this avoids the
+   whole-background repaint some mobile browsers still do on scroll with a
+   fixed body background. */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: -1;
+  background:
+    radial-gradient(900px 560px at 12% -10%, rgba(255, 255, 255, 0.9), transparent 55%),
+    radial-gradient(760px 620px at 92% 14%, rgba(197, 224, 246, 0.75), transparent 60%),
+    radial-gradient(800px 640px at 30% 100%, rgba(210, 238, 232, 0.45), transparent 60%),
+    linear-gradient(175deg, #eaf3fb 0%, #dcecf9 55%, #e4f0f6 100%);
+}
+@media print { body::before { display: none; } }
+
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 var(--s5) var(--s7); }
+
+/* ---------- disclaimer bars ---------- */
+.bar {
+  background: var(--indigo-050);
+  color: var(--ink-3);
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+  line-height: 1.45;
+  padding: 7px 20px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  flex-wrap: wrap;
+}
+.bar a { color: var(--indigo); font-weight: 600; }
+.bar .tag {
+  background: var(--amber);
+  color: #3a2c00;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+.bar.synthetic { background: #3a2410; color: #ffe9c9; }
+.bar.synthetic .tag { background: #ff9d3c; color: #331c00; }
+
+/* ---------- header ---------- */
+header.app {
+  background: rgba(255,255,255,0.78);
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid var(--glass-border);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  header.app { background: rgba(255,255,255,0.97); }
+}
+.header-in {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.mark {
+  width: 42px; height: 42px; border-radius: 12px;
+  background: linear-gradient(150deg, var(--indigo-600), var(--indigo));
+  color: #fff; display: grid; place-items: center; font-size: 20px; flex: none;
+}
+/* The logo + brand text used to be inert divs. Wrapping them in a real button
+   so the whole cluster is clickable (not just an icon-sized hit target), while
+   keeping the exact visual layout .header-in already had. */
+.brandlink {
+  display: flex; align-items: center; gap: 14px;
+  border: 0; background: transparent; padding: 0; margin: 0;
+  text-align: left; cursor: pointer; border-radius: var(--radius);
+  transition: opacity 0.15s ease;
+  /* A <button> with no color set takes the browser's default: black on
+     desktop, but iOS Safari's system blue, so the brand name showed blue
+     on iPhones (Connor's screenshot, 2026-10-06). */
+  color: var(--ink);
+}
+.brandlink:hover { opacity: 0.82; }
+.brandlink:focus-visible { outline: 2px solid var(--indigo); outline-offset: 4px; }
+.brand { font-size: 21px; font-weight: 700; letter-spacing: -0.02em; }
+.brand-sub { font-size: var(--t-xs); color: var(--ink-4); max-width: 430px; line-height: 1.45; }
+/* Both nav labels are in the DOM; width decides which one shows. */
+.nav-short { display: none; }
+.spacer { flex: 1; }
+
+.nav { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
+.navbtn {
+  border: 0; background: transparent; color: var(--ink-2);
+  border-radius: 999px; padding: 8px 14px;
+  font-size: 14px; font-weight: 600; letter-spacing: -0.005em; line-height: 1.2;
+  cursor: pointer; display: inline-flex; align-items: center;
+  transition: background-color .15s ease, color .15s ease;
+}
+.navbtn:hover { background: rgba(69, 39, 160, 0.07); color: var(--indigo); }
+.navbtn.on { background: var(--indigo-050); color: var(--indigo); box-shadow: inset 0 0 0 1px var(--indigo-100); }
+.navbtn:focus-visible, .langtog button:focus-visible { outline: 2px solid var(--indigo); outline-offset: 2px; }
+/* An <a> is used for the route-based nav entry; without this the global link
+   colour and underline win over .navbtn and it looks nothing like its siblings. */
+a.navbtn { text-decoration: none; color: var(--ink-2); }
+a.navbtn:hover, a.navbtn.on { color: var(--indigo); }
+
+.langtog {
+  display: inline-flex; margin-left: 6px; padding: 3px; gap: 2px;
+  background: rgba(255,255,255,.7); border: 1px solid var(--line); border-radius: 999px;
+}
+.langtog button {
+  border: 0; background: transparent; color: var(--ink-3); border-radius: 999px;
+  padding: 5px 10px; font-size: 12px; font-weight: 650; letter-spacing: .04em; line-height: 1.2; cursor: pointer;
+}
+.langtog button:hover { color: var(--indigo); }
+.langtog button.on { background: var(--indigo); color: #fff; }
+
+/* ---------- cards ---------- */
+.card {
+  background: var(--glass-bg); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg); box-shadow: var(--glass-e);
+  padding: var(--s5); margin-top: var(--s4);
+}
+/* Browsers without backdrop-filter get a solid, more opaque card instead of a
+   half-transparent one text would fail to stay legible on. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .card { background: #fdfdff; }
+}
+.card h2 { font-size: 19px; margin: 0 0 4px; letter-spacing: -0.01em; }
+.card h3 { font-size: 15px; margin: 0 0 4px; }
+.muted { color: var(--ink-3); font-size: 14px; margin: 0; }
+
+.section-head { display: flex; align-items: baseline; gap: var(--s3); flex-wrap: wrap; margin: var(--s6) 0 0; }
+.section-head h1, .section-head h2 { font-size: var(--t-xl); margin: 0; letter-spacing: -0.02em; font-weight: 700; }
+.chip {
+  background: var(--indigo-050); color: var(--indigo);
+  border-radius: 999px; padding: 4px 11px; font-size: 12px; font-weight: 600;
+}
+
+.note {
+  display: flex; gap: 11px; align-items: flex-start;
+  border-radius: 12px; padding: 13px 15px; font-size: 13.5px; line-height: 1.5;
+}
+.note .ico { font-size: 16px; line-height: 1.3; flex: none; }
+.note.info { background: var(--indigo-050); color: #33256e; }
+.note.good { background: var(--green-bg); color: #10502f; }
+.note.warn { background: var(--amber-bg); color: #6b4a00; }
+.note.bad { background: var(--red-bg); color: #7d1d17; }
+.note strong { display: block; margin-bottom: 2px; }
+
+/* ---------- forms ---------- */
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 720px) { .grid2, .grid3 { grid-template-columns: 1fr; } }
+
+/* Bottom-aligned, because a grid row stretches every field to the tallest
+   one and a wrapping label would otherwise push its control down alone. With
+   the content pinned to the bottom, controls in a row line up no matter how
+   many lines their labels take. */
+.field { display: flex; flex-direction: column; gap: 5px; justify-content: flex-end; }
+/* Sentence case at 13px rather than 11.5px all-caps grey.
+   All-caps is measurably slower to read, and this audience is frequently 55+,
+   often distressed, and usually on a phone — section 1 makes accessibility a
+   first-class constraint, and the previous treatment did not meet that bar. */
+.field label {
+  font-size: 13px; font-weight: 600; letter-spacing: 0;
+  text-transform: none; color: var(--ink-2);
+  display: flex; align-items: center; gap: 7px;
+  /* Without this the badge stays on the label's line and squeezes the text
+     into four lines in a half-width column; it should drop instead. */
+  flex-wrap: wrap;
+}
+.field input, .field select, .field textarea {
+  border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px;
+  /* 16px, not 14. Safari on iOS zooms the page when a control smaller than
+     16px takes focus, which throws the form sideways mid-answer. It also
+     suits an audience that skews older. */
+  font: inherit; font-size: 16px; background: #fff; color: var(--ink); width: 100%;
+  line-height: 1.5;
+}
+/* Safari draws a select with its own native chrome, sizing it from that
+   rather than from our padding: the browser pane's Chromium landed on 44px
+   while a real iPhone did not, which is why the step survived two fixes.
+   Turning the native appearance off and stating one explicit height is what
+   actually makes an input and a select the same box. The arrow has to be
+   drawn back in, since removing the appearance removes it too. */
+.field select {
+  -webkit-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%236b6877' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 13px center;
+  background-size: 12px 8px;
+  padding-right: 34px;
+}
+.field input, .field select { height: 48px; }
+.field input::-webkit-date-and-time-value { text-align: left; }
+
+/* The cancer-type field's ghost-text hint. .ct-ghost sits over the real
+   input with an identical box model -- same border width, padding, font
+   size and line height -- so its text lines up exactly with the real
+   input's own cursor position; any mismatch here and the suggested text
+   would appear to float at the wrong spot. It takes no pointer events, so
+   every click and keystroke still reaches the real input beneath it. The
+   already-typed portion renders transparent, which is what lets only the
+   suggested remainder show past the cursor without redrawing (and risking
+   a doubled, bolder look for) text the real input is already drawing. */
+.ct-wrap { position: relative; }
+.ct-ghost {
+  position: absolute; inset: 0;
+  display: flex; align-items: center;
+  border: 1px solid transparent; border-radius: 10px; padding: 10px 12px;
+  font: inherit; font-size: 16px; line-height: 1.5;
+  white-space: pre; overflow: hidden;
+  pointer-events: none;
+}
+.ct-ghost-typed { color: transparent; }
+.ct-ghost span + span { color: var(--ink-4); }
+
+.field input:focus, .field select:focus, .field textarea:focus {
+  outline: 2px solid var(--indigo-100); border-color: var(--indigo); outline-offset: 0;
+}
+/* Shorter by default and still draggable. A report is pasted, not typed, so
+   the box only has to look like it will take one; 150px of empty monospace
+   read as a demand for a lot of text. */
+.field textarea { min-height: 96px; resize: vertical; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
+@media (max-width: 620px) { .field textarea { font-size: 16px; } }
+@media (max-width: 620px) { .field textarea { min-height: 84px; } }
+
+.pill {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+  padding: 2px 7px; border-radius: 999px; white-space: nowrap;
+}
+.pill.from { background: var(--green-bg); color: var(--green); }
+.pill.missing { background: var(--amber-bg); color: #8a6100; }
+
+.radios { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 720px) { .radios { grid-template-columns: 1fr; } }
+.radio {
+  border: 1px solid var(--line); border-radius: 12px; padding: 13px 15px;
+  cursor: pointer; display: flex; gap: 11px; align-items: flex-start; background: #fff;
+}
+.radio.on { border-color: var(--indigo); background: var(--indigo-050); }
+.radio input { margin-top: 3px; accent-color: var(--indigo); }
+.radio .t { display: block; font-weight: 600; font-size: 14px; }
+.radio .d { display: block; font-size: 12.5px; color: var(--ink-3); margin-top: 2px; }
+
+.ack {
+  border: 1px solid var(--amber); background: var(--amber-bg);
+  border-radius: 12px; padding: 14px; display: flex; gap: 11px; align-items: flex-start;
+}
+.ack input { margin-top: 3px; accent-color: var(--indigo); width: 17px; height: 17px; flex: none; }
+.ack .t { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #6b4a00; }
+.ack .d { display: block; font-size: 12.5px; color: #6b4a00; margin-top: 3px; }
+
+/* ---------- buttons ---------- */
+.btn {
+  border: 0; border-radius: 10px; padding: 10px 16px; font: inherit; font-size: var(--t-sm);
+  font-weight: 600; cursor: pointer; display: inline-flex; gap: 8px;
+  align-items: center; justify-content: center;
+}
+.btn.primary { background: var(--indigo); color: #fff; }
+.btn.primary:hover { background: var(--indigo-900); }
+.btn.primary:disabled { background: #c9c5da; cursor: not-allowed; }
+.btn.ghost { background: #fff; border: 1px solid var(--line); color: var(--ink-2); }
+.btn.ghost:hover { border-color: var(--indigo-100); color: var(--indigo); }
+.btn.full { width: 100%; padding: 14px; font-size: 15px; }
+.btn.sm { padding: 8px 12px; font-size: 13px; }
+
+/* ---------- scrub preview ---------- */
+pre.report {
+  background: #1e1c31; color: #d9d6ea; border-radius: 12px; padding: 15px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px; line-height: 1.6; overflow-x: auto; max-height: 300px; margin: 0;
+}
+pre.report mark { background: #4a3a7a; color: #fff; border-radius: 3px; padding: 0 3px; }
+
+/* ---------- trial cards ---------- */
+.trial {
+  border: 1px solid var(--glass-border); border-radius: var(--radius-lg);
+  background: var(--glass-bg); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+  padding: var(--s5); margin-top: var(--s3); box-shadow: var(--glass-e);
+  transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .trial { background: #fdfdff; }
+}
+.trial:hover { box-shadow: var(--e2); border-color: var(--line-2); }
+
+/* The top-ranked match earns visual primacy. Previously every card was
+   identical, so the ordering the pipeline worked hard to produce was invisible. */
+.trial.lead { box-shadow: var(--glass-e-lead); border-color: rgba(69, 39, 160, 0.28); }
+.trial.lead::before {
+  content: ''; display: block; height: 3px; margin: calc(var(--s5) * -1) calc(var(--s5) * -1) var(--s4);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background: linear-gradient(90deg, var(--indigo), var(--indigo-600));
+}
+.trial-top { display: flex; gap: var(--s2); align-items: center; flex-wrap: wrap; margin-bottom: var(--s3); }
+.meta { font-size: var(--t-xs); font-weight: 500; color: var(--ink-4); }
+.meta .dot { margin: 0 7px; color: var(--line); }
+.badge {
+  margin-left: auto; background: var(--green-bg); color: var(--green);
+  border-radius: 6px; padding: 4px 10px; font-size: 11px; font-weight: 650; letter-spacing: 0.01em; white-space: nowrap;
+}
+.trial h3 { font-size: var(--t-lg); line-height: 1.35; margin: 0 0 var(--s3); letter-spacing: -0.011em; font-weight: 650; }
+.site {
+  display: flex; gap: var(--s3); align-items: center; flex-wrap: wrap;
+  background: rgba(255, 255, 255, 0.5); backdrop-filter: blur(10px) saturate(160%); -webkit-backdrop-filter: blur(10px) saturate(160%);
+  border: 1px solid var(--glass-border); border-radius: var(--radius);
+  padding: var(--s3) var(--s4);
+}
+.site:has(.near) { background: rgba(233, 246, 239, 0.65); border-color: rgba(20, 102, 61, 0.22); }
+.site .lbl { font-size: 12px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--ink-3); }
+.site .val { font-size: 14px; font-weight: 600; }
+.site .near { background: var(--green); color: #fff; border-radius: 999px; padding: 3px 10px; font-size: 11px; font-weight: 650; }
+.site-miles { color: var(--ink-2); font-weight: 650; }
+/* Full-width second row inside the site box: same object, not a new card. */
+.site-extra {
+  flex-basis: 100%; display: flex; flex-direction: column; gap: 4px;
+  padding-top: var(--s2); border-top: 1px solid var(--line);
+  font-size: 12.5px; line-height: 1.5; color: var(--ink-2);
+}
+.site-contact, .site-travel { display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: baseline; }
+.site-contact a { overflow-wrap: anywhere; }
+.site-extra-lbl { font-weight: 650; color: var(--ink-3); min-width: 88px; }
+.rationale { border-left: 3px solid var(--indigo); background: var(--indigo-050); border-radius: 0 var(--radius) var(--radius) 0; padding: var(--s3) var(--s4); margin-top: var(--s4); }
+.rationale .lbl { font-size: 12px; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--indigo); margin-bottom: 4px; }
+.rationale p { margin: 0; font-size: var(--t-sm); line-height: 1.6; color: var(--indigo-900); }
+.screen { margin-top: 9px; font-size: 12px; color: var(--ink-3); display: flex; gap: 7px; align-items: flex-start; }
+.actions { display: flex; gap: var(--s2); margin-top: var(--s4); flex-wrap: wrap; align-items: center; }
+
+/* ---------- results redesign (2026-10-02) ----------
+   Compact cards: chips, title, one site line, two actions. Everything else
+   sits behind "See details" so a phone shows several trials per screen. */
+.results-search {
+  display: flex; align-items: center; gap: var(--s3); margin-top: var(--s4);
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: var(--s2) var(--s2) var(--s2) var(--s4);
+}
+.results-search-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.results-search .lbl { font-size: var(--t-xs); font-weight: 600; color: var(--ink-3); }
+.results-search .val { font-size: 14px; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+.results-search .btn { flex: none; min-height: 40px; color: var(--indigo); }
+/* Focused by code when results load (for screen readers); it isn't a
+   control, so no focus ring. */
+.results-headline:focus { outline: none; }
+.results-headline {
+  margin: 0 0 var(--s1); font-family: 'Newsreader', Georgia, serif; font-weight: 500;
+  font-size: 30px; line-height: 1.15; letter-spacing: -0.01em; color: var(--ink);
+}
+.results-lede { margin: 0; font-size: var(--t-md); line-height: 1.5; color: var(--ink-2); max-width: 640px; }
+.results-intro { display: flex; flex-wrap: wrap; gap: var(--s3) var(--s5); align-items: flex-start; margin-top: var(--s4); }
+.results-intro-text { flex: 999 1 420px; min-width: 0; }
+.results-tools { flex: 1 1 auto; display: flex; gap: var(--s2); flex-wrap: wrap; justify-content: flex-end; }
+.results-tools .btn { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: var(--s2); }
+.results-tools .saved-state { color: var(--green); cursor: default; }
+.results-tools-bottom { display: none; margin-top: var(--s5); }
+.results-how-bottom { display: none; margin-top: var(--s5); }
+.results-how { margin-top: var(--s1); font-size: var(--t-sm); }
+.results-how summary { cursor: pointer; font-weight: 600; color: var(--indigo); min-height: 32px; display: flex; align-items: center; }
+.results-how p { margin: var(--s2) 0 0; }
+.ico-svg { flex: none; }
+
+.results-tabs {
+  flex: 1 1 340px; max-width: 440px;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px;
+  /* Solid selected tab, white unselected tab with an indigo label: the
+     unselected one is usually travel help, and in gray-on-gray (then in a
+     light tint) it was easy to overlook (Connor, 2026-10-06). */
+  background: #fff; border: 1.5px solid var(--indigo);
+  border-radius: var(--radius); scroll-margin-top: 130px;
+}
+/* Results-page feedback (FeedbackCard.tsx). */
+.feedback-card { margin-top: var(--s5); }
+.feedback-card h3 { margin: 0 0 4px; }
+.feedback-q { border: 0; padding: 0; margin: 16px 0 0; }
+.feedback-q legend { font-weight: 600; font-size: 15px; margin-bottom: 8px; padding: 0; }
+.feedback-options { display: flex; flex-wrap: wrap; gap: 8px; }
+.feedback-options button {
+  min-height: 40px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line);
+  background: #fff; font: inherit; font-size: 14px; color: var(--ink-2); cursor: pointer; text-align: left;
+}
+.feedback-options button.on { background: var(--indigo); border-color: var(--indigo); color: #fff; font-weight: 600; }
+.feedback-card > .btn { margin-top: 18px; min-height: 44px; padding-left: 24px; padding-right: 24px; }
+.feedback-thanks { margin: 0; font-weight: 600; color: var(--indigo-900); }
+/* Private beta (Beta.tsx). */
+.beta-welcome {
+  /* Amber, dashed: reads as a note pinned on top of the site, not part of
+     it (Connor). Nothing else on the site uses this color. */
+  margin-bottom: var(--s4); padding: var(--s4) var(--s5);
+  background: #fff6e0; border: 2px dashed #d9a520; border-radius: var(--radius-lg);
+}
+/* Doubled class: .beta-badge is defined later and was winning (badge showed purple). */
+.beta-badge.beta-badge-amber { color: #6b4a00; background: #ffe7a8; border-color: #e7c060; }
+.beta-inline {
+  /* Full width so it fills the row (Connor, 2026-10-12), on laptops too:
+     a 520px cap left it stopping halfway across (2026-10-14). */
+  display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; margin-top: var(--s2);
+  font: inherit; font-weight: 650; font-size: 15px; cursor: pointer;
+  min-height: 48px; padding: 0 16px; border-radius: var(--radius);
+  background: #d9a520; color: #2b1d00; border: 0;
+}
+.beta-inline:focus-visible { outline: 2px solid #6b4a00; outline-offset: 3px; }
+.beta-bottom { margin-top: var(--s5); }
+@media print { .beta-inline, .beta-bottom { display: none; } }
+.beta-welcome h2 { margin: 6px 0 var(--s2); font-size: 20px; }
+.beta-welcome p, .beta-welcome li { font-size: 15px; line-height: 1.6; color: var(--ink-2); margin: 0; }
+.beta-welcome ul { margin: var(--s2) 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+.beta-badge { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--indigo-900); background: var(--indigo-050); border: 1px solid var(--indigo-100); border-radius: 999px; padding: 3px 10px; }
+.beta-pick {
+  /* Same amber as the instructions box, so testers see where to start
+     (Connor: easy to miss as a plain field). */
+  margin: var(--s5) 0 var(--s4); padding: var(--s4); border-radius: var(--radius-lg);
+  background: #fff6e0; border: 2px dashed #d9a520;
+}
+.beta-pick label { font-weight: 700; font-size: 16px; color: #4a3300; }
+.beta-pick select { width: 100%; min-height: 48px; font-size: 16px; border: 2px solid #d9a520; background: #fff; }
+.beta-feedback .field { margin-top: 16px; }
+.beta-feedback textarea, .beta-feedback input { width: 100%; }
+.beta-saved { font-size: 12.5px; color: var(--ink-3); line-height: 1.5; margin: 12px 0 0; }
+.beta-failed { color: var(--red, #b42318); font-weight: 600; margin: 8px 0 0; }
+@media print { .feedback-card { display: none; } }
+.impact-feedback { margin-top: 26px; }
+.impact-fb-q ul { list-style: none; padding: 0; margin: 4px 0 12px; }
+.impact-fb-q li { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.impact-fb-q h3, .impact-feedback > h3 { margin: 14px 0 4px; font-size: 14px; }
+/* Same look as the card h3 these were; h2 so the page's headings go in order. */
+.impact-sub { font-size: 15px; margin: 0 0 4px; }
+.impact-fb-table-wrap { overflow-x: auto; }
+.impact-fb-table { border-collapse: collapse; font-size: 13px; width: 100%; }
+.impact-fb-table th, .impact-fb-table td { padding: 4px 8px; border-bottom: 1px solid var(--line); text-align: right; }
+.impact-fb-table th[scope=row], .impact-fb-table thead th:first-child { text-align: left; }
+.impact-fb-table .impact-fb-group th { text-align: left; padding-top: 12px; font-weight: 600; color: var(--ink); }
+.place-choices { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 8px; }
+.place-choices .btn { min-height: 40px; color: var(--indigo); border-color: var(--indigo-100); }
+.place-hint { display: block; font-size: 13px; }
+.location-issue .place-choices { margin: 8px 0 2px; }
+/* "Search anyway": present but quieter than fixing the place. */
+.location-anyway {
+  display: block; margin-top: 6px; padding: 6px 0; min-height: 32px; background: none; border: 0;
+  font: inherit; font-size: 13px; color: var(--ink-2); text-decoration: underline; cursor: pointer; text-align: left;
+}
+.location-anyway:disabled { color: var(--ink-3); cursor: default; text-decoration: none; }
+.grant-group { margin-top: var(--s4); }
+.grant-group h2 { font-size: 17px; margin: 0 0 var(--s2); }
+.location-retry { margin-left: 6px; white-space: nowrap; }
+.travel-callout {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  margin: var(--s3) 0 var(--s2); padding: 12px 14px; min-height: 48px;
+  border: 1px solid var(--indigo-100); border-radius: var(--radius); background: var(--indigo-050);
+  font: inherit; font-size: 15px; font-weight: 650; color: var(--indigo-900); text-align: left; cursor: pointer;
+}
+.travel-callout span { flex: 1 1 auto; }
+.travel-callout svg { flex: none; color: var(--indigo); }
+.travel-callout:hover { background: var(--indigo-100); }
+@media print { .travel-callout { display: none; } }
+.results-tabs button {
+  min-height: 42px; border: 0; border-radius: 9px; background: transparent; cursor: pointer;
+  font: inherit; font-size: 14px; font-weight: 650; color: var(--indigo);
+}
+.results-tabs button.on { background: var(--indigo); color: #fff; font-weight: 700; }
+.results-tabs button:not(.on):hover { background: var(--indigo-050); }
+
+.results-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s4); margin-top: var(--s4); }
+.results-filters { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.results-filters button {
+  min-height: 36px; padding: 0 14px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--line-2); background: var(--card);
+  font: inherit; font-size: 13px; font-weight: 600; color: var(--ink-2);
+}
+.results-filters button.on { border-color: var(--indigo); background: var(--indigo-050); color: var(--indigo-900); }
+.results-filters button:disabled { cursor: default; color: var(--ink-4); background: transparent; border-style: dashed; }
+.trial-chips { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: var(--s3); }
+.trial-chips .badge { margin-left: 0; }
+.near { background: var(--green); color: #fff; border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 650; }
+.health-note { font-size: 13px; color: var(--ink-2); margin: 4px 0 12px; }
+.health-note .linklike { background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; cursor: pointer; font: inherit; }
+.health-coverage { font-size: 13px; }
+.near.later { background: transparent; color: var(--green); box-shadow: inset 0 0 0 1px var(--green); }
+.trial h3 { margin-bottom: var(--s2); }
+.trial-title.clamped { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+.trial-title.can-toggle { cursor: pointer; }
+.title-toggle { display: block; margin: calc(-1 * var(--s1)) 0 var(--s2); padding: 6px 0; border: 0; background: none; font: inherit; font-size: 14px; font-weight: 600; color: var(--indigo); cursor: pointer; }
+.title-toggle:hover { text-decoration: underline; }
+.trial > .phase-line { margin: 0 0 var(--s1); font-size: 14px; color: var(--ink-2); }
+.trial > .phase-line strong { font-weight: 600; color: var(--ink); }
+.trial > .meta { margin-bottom: var(--s3); }
+.trial .site { flex-wrap: nowrap; align-items: flex-start; gap: var(--s3); }
+.trial .site > .ico-svg { color: var(--indigo); margin-top: 2px; }
+.site-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.site-where { font-size: var(--t-sm); color: var(--ink-3); }
+.site-travel-hint { font-size: var(--t-sm); font-weight: 600; color: var(--indigo); margin-top: 2px; }
+.trial-actions { display: flex; gap: var(--s2); margin-top: var(--s4); }
+.trial-actions .btn { min-height: 44px; justify-content: center; }
+/* "Details" takes what it needs; the doctor-note button gets the rest, so
+   its full label fits on one line at phone width. */
+.trial-actions .btn:first-child { flex: 0 0 auto; padding-left: 18px; padding-right: 18px; }
+.trial-actions .btn:last-child { flex: 1 1 auto; }
+.trial-actions { max-width: 440px; }
+.trial-details { margin-top: var(--s4); padding-top: var(--s4); border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: var(--s4); }
+.trial-details .rationale { margin-top: 0; }
+.trial-contact { display: flex; flex-direction: column; gap: var(--s2); }
+.trial-contact-who { display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: var(--t-sm); color: var(--ink-2); }
+.trial-contact-email { overflow-wrap: anywhere; }
+.contact-buttons { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: var(--s2); }
+.contact-buttons .btn { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; color: var(--ink); }
+.contact-buttons .ico-svg { color: var(--indigo); }
+.trial-details .site-travel { font-size: var(--t-sm); color: var(--ink-2); }
+.trial-details .criteria { margin-top: 0; }
+/* What this trial involves (TrialExplainer.tsx): registry record, no AI. */
+.explain-body { display: flex; flex-direction: column; gap: var(--s3); margin-top: var(--s2); }
+.explain-section .lbl { font-size: var(--t-xs); font-weight: 650; letter-spacing: 0.04em; text-transform: uppercase; color: var(--indigo-600); margin-bottom: var(--s1); }
+.explain-section p, .explain-section li { font-size: var(--t-sm); line-height: 1.6; color: var(--ink-2); margin: 0; }
+.explain-section ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 2px; }
+.explain-group { margin-top: var(--s2); }
+.explain-group strong { font-size: var(--t-sm); color: var(--ink); }
+.explain-given { font-size: 12.5px; color: var(--ink-3); margin-top: 2px; }
+.explain-note { font-size: 12px; color: var(--ink-3); margin: 0; line-height: 1.5; }
+.explain-body > p { text-wrap: balance; }
+.trial-details .screen { margin-top: 0; }
+.trial-links { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); font-size: var(--t-sm); font-weight: 600; }
+
+.help-there {
+  margin-top: var(--s5); background: var(--indigo-900); color: #fff; border-radius: var(--radius-lg);
+  padding: var(--s5); display: flex; flex-direction: column; gap: var(--s2); align-items: flex-start;
+}
+.help-there h3 { margin: 0; font-family: 'Newsreader', Georgia, serif; font-weight: 500; font-size: 22px; }
+.help-there p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--indigo-100); }
+.help-there .btn { margin-top: var(--s2); background: #fff; color: var(--indigo-900); min-height: 44px; font-weight: 650; }
+@media (max-width: 480px) {
+  .results-tools-top { display: none; }
+  .results-tools-bottom { display: flex; }
+  /* Compact first screen on phones (Connor, 2026-10-12): the first trial
+     started ~745px down, below an iPhone's first screen. */
+  .results-how-top { display: none; }
+  .results-how-bottom { display: block; }
+  .results-search { margin-top: var(--s3); padding: 4px 4px 4px 12px; gap: var(--s2); }
+  .results-search .lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .results-search .val { font-size: 13px; }
+  .results-search .btn { min-height: 36px; }
+  .results-intro { margin-top: var(--s3); }
+  /* The "N programs may help" card repeats the Travel tab, which on phones
+     sits right under it on the first screen (Connor, 2026-10-13: "pretty
+     busy at the top"). It was added when the tab was below the fold. */
+  .travel-callout { display: none; }
+  .results-bar { margin-top: var(--s3); gap: var(--s2); }
+  .results-filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 16px; }
+  .results-filters::-webkit-scrollbar { display: none; }
+  .results-filters button { flex: none; }
+  .results-bar + .group-head { margin-top: var(--s3); }
+  .group-head p { display: none; }
+  .results-tabs { max-width: none; }
+  .results-tools { justify-content: stretch; }
+  .results-tools .btn { flex: 1 1 0; }
+  .trial { padding: var(--s4); }
+  .trial.lead::before { margin: calc(var(--s4) * -1) calc(var(--s4) * -1) var(--s4); }
+}
+
+/* ---------- grants ---------- */
+.grant {
+  border: 1px solid var(--glass-border); border-radius: var(--radius-lg);
+  background: var(--glass-bg); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+  padding: var(--s4); box-shadow: var(--glass-e); display: flex; flex-direction: column; gap: var(--s2);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .grant { background: #fdfdff; }
+}
+.amount { background: var(--indigo-050); color: var(--indigo-900); border: 1px solid var(--indigo-100); border-radius: 6px; padding: 4px 10px; font-size: 11px; font-weight: 650; align-self: flex-start; }
+.grant h3 { font-size: var(--t-md); margin: 0; line-height: 1.35; font-weight: 650; }
+.grant .org { font-size: 12.5px; color: var(--ink-3); }
+.covers { font-size: 13px; color: var(--ink-2); margin: 0; }
+.covers li { margin-bottom: 3px; }
+.verified { font-size: 11.5px; color: var(--ink-3); }
+/* People to call (Results, data/trialHelp.ts): ten short descriptions in two
+   languages left a lone last word at some phone width for almost every one
+   of them, so lines are evened out instead of reworded one by one, as in
+   the footer. */
+.trial-help p { text-wrap: balance; }
+/* Room between the intro line and the cards (Connor: it sat too close). */
+.trial-help > p { margin-bottom: var(--s4); }
+
+/* ---------- loading ----------
+   One row per real pipeline stage (STAGE_PLAN in App.tsx). The bar fills a
+   quarter per finished stage and half a quarter for the running one, so it
+   never shows a stage as done before the pipeline says it is. */
+.loading { max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: var(--s4); }
+.loading-card { display: flex; flex-direction: column; gap: var(--s3); padding: var(--s5); }
+.loading-step { font-size: var(--t-xs); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--indigo-600); }
+.loading-title { margin: 0; font-family: 'Newsreader', Georgia, serif; font-weight: 500; font-size: var(--t-2xl); line-height: 1.2; color: var(--ink); }
+.loading-searched { margin: 0; font-size: 14px; color: var(--ink-2); }
+.loading-duration { margin: 0; font-size: 14px; color: var(--ink-3); }
+.loading-bar { height: 6px; border-radius: 99px; background: var(--indigo-050); overflow: hidden; margin: var(--s2) 0; }
+.loading-bar span { display: block; height: 100%; border-radius: 99px; background: var(--indigo); transition: width 0.5s ease; }
+.loading-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.loading-row { display: flex; gap: var(--s3); align-items: flex-start; }
+.loading-icon {
+  flex: none; width: 26px; height: 26px; border-radius: 50%; box-sizing: border-box;
+  display: flex; align-items: center; justify-content: center;
+  border: 2px solid var(--line-2);
+}
+.loading-row.done .loading-icon { border: none; background: var(--green-bg); color: var(--green); }
+.loading-row.on .loading-icon { border: 2.5px solid var(--indigo-100); border-top-color: var(--indigo); animation: spin 0.9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.spinner {
+  width: 54px; height: 54px; border-radius: 50%; margin: 0 auto 18px;
+  border: 3px solid var(--indigo-100); border-top-color: var(--indigo);
+  animation: spin 0.9s linear infinite;
+}
+.loading-text { display: flex; flex-direction: column; gap: 2px; padding-top: 3px; }
+.loading-label { font-size: var(--t-md); font-weight: 600; color: var(--ink-3); }
+.loading-row.done .loading-label { color: var(--ink); }
+.loading-row.on .loading-label { color: var(--indigo-900); }
+.loading-sub { font-size: var(--t-sm); color: var(--ink-3); }
+.loading-row.todo .loading-sub { color: var(--ink-4); }
+.loading-count { font-size: var(--t-sm); font-weight: 600; color: var(--indigo); margin-top: 2px; }
+.loading-ghosts { display: flex; flex-direction: column; gap: 10px; }
+.loading-ghosts .ghost {
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: var(--s4);
+  display: flex; flex-direction: column; gap: 10px;
+}
+.loading-ghosts .ghost + .ghost { opacity: 0.6; }
+.loading-ghosts i { display: block; height: 14px; border-radius: 6px; background: #efeef3; animation: ghost-pulse 1.6s ease-in-out infinite; }
+.loading-ghosts i:nth-child(1) { width: 40%; height: 20px; border-radius: 99px; }
+.loading-ghosts i:nth-child(2) { width: 100%; }
+.loading-ghosts i:nth-child(3) { width: 72%; }
+@keyframes ghost-pulse { 50% { opacity: 0.55; } }
+.loading-reassure { margin: 0; display: flex; gap: var(--s2); align-items: center; justify-content: center; font-size: var(--t-sm); color: var(--ink-3); }
+@media (prefers-reduced-motion: reduce) {
+  .loading-row.on .loading-icon, .loading-ghosts i { animation: none; }
+  .loading-bar span { transition: none; }
+}
+
+/* ---------- modal ---------- */
+.overlay {
+  position: fixed; inset: 0; background: rgba(20, 18, 36, 0.55);
+  display: grid; place-items: center; padding: 20px; z-index: 50; overflow-y: auto;
+}
+.modal { background: var(--card); border-radius: 18px; max-width: 820px; width: 100%; padding: 26px; position: relative; margin: auto; }
+.modal .x { position: absolute; top: 16px; right: 16px; border: 0; background: transparent; font-size: 20px; cursor: pointer; color: var(--ink-3); }
+.quote { background: linear-gradient(150deg, #2d2350, #1d1838); color: #ece9f8; border-radius: 14px; padding: 22px; margin-top: 16px; }
+.quote .q { font-size: 18px; font-weight: 600; line-height: 1.4; margin-bottom: 12px; }
+.quote p { font-size: 13.5px; line-height: 1.6; color: #c9c4e2; margin: 0 0 10px; }
+.pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 16px; }
+@media (max-width: 720px) { .pillars { grid-template-columns: 1fr 1fr; } }
+.pillar { border: 1px solid var(--line); border-radius: 12px; padding: 13px; }
+.pillar .t { font-size: 13px; font-weight: 700; margin-bottom: 3px; }
+.pillar .d { font-size: 12px; color: var(--ink-3); line-height: 1.45; }
+
+.modecards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
+@media (max-width: 720px) { .modecards { grid-template-columns: 1fr; } }
+.modecard {
+  border: 2px solid var(--glass-border); border-radius: 14px; padding: 18px;
+  background: var(--glass-bg); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+  display: flex; flex-direction: column; gap: var(--s2);
+  cursor: pointer; transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .modecard { background: #fdfdff; }
+}
+.modecard:hover { border-color: var(--indigo-100); background: rgba(242, 238, 252, 0.75); }
+.modecard:focus-visible { outline: 2px solid var(--indigo); outline-offset: 2px; }
+.modecard.on { border-color: var(--indigo); box-shadow: var(--glass-e); }
+/* The CTA is a real target inside a clickable card; keep its own affordance
+   independent of the card's hover tint so it doesn't wash out. */
+.modecard .btn { cursor: pointer; }
+
+/* Given real weight: it carries the attribution, and at 12px grey it read as
+   boilerplate people skip rather than as who is behind the tool. */
+footer.app {
+  text-align: center; color: var(--ink-2); font-size: 13px;
+  padding: 26px 20px 50px; line-height: 1.75;
+  border-top: 1px solid var(--glass-border); margin-top: 30px;
+  background: var(--glass-bg); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  footer.app { background: #fdfdff; }
+}
+footer.app a { font-weight: 600; }
+/* Zero specificity, so any footer class's own margins win. Twice a
+   reset that outranked them zeroed auto side margins and pushed a
+   centered block to the left (the memorial, then the small print). */
+:where(footer.app p) { margin: 0; }
+footer.app .footer-line { margin-bottom: 6px; }
+footer.app .footer-links { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 18px; row-gap: 4px; }
+/* Even line lengths, so a wrapped footer line never leaves one word alone. */
+footer.app .footer-line, footer.app .footer-fine { text-wrap: balance; }
+footer.app .footer-fine { margin: 14px auto 0; max-width: 62ch; font-size: 12px; line-height: 1.6; color: var(--ink-3); }
+footer.app .footer-fine a { font-weight: 500; }
+
+/* ---------- dedication ----------
+   Given room rather than folded into the attribution line. Slightly larger
+   than the surrounding fine print and in the ink used for body text, so it
+   reads as something meant rather than as boilerplate, with a short rule
+   above it to separate it from the legal lines below. */
+.memorial {
+  margin: 0 auto var(--s5);
+  padding-bottom: var(--s5);
+  max-width: 34ch;
+  font-size: 14.5px;
+  font-style: italic;
+  line-height: 1.6;
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+a { color: var(--indigo); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* ---------- impact / transparency page ---------- */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+@media (max-width: 720px) { .stats { grid-template-columns: 1fr; } }
+.stat { background: var(--indigo-050); border-radius: 12px; padding: 18px; text-align: center; }
+.stat-v { font-size: 30px; font-weight: 700; color: var(--indigo); letter-spacing: -0.02em; }
+.stat-l { font-size: 12.5px; color: var(--ink-3); margin-top: 3px; }
+
+.bar-row { display: grid; grid-template-columns: 140px 1fr 90px; gap: 10px; align-items: center; margin-bottom: 7px; }
+@media (max-width: 560px) { .bar-row { grid-template-columns: 110px 1fr 76px; } }
+.bar-label { font-size: 13px; color: var(--ink-2); }
+.bar-track { background: var(--page); border-radius: 999px; height: 9px; overflow: hidden; }
+.bar-fill { background: var(--indigo); height: 100%; border-radius: 999px; }
+.bar-count { font-size: 12.5px; color: var(--ink-3); text-align: right; }
+
+/* ---------- printable summary ----------
+   Hidden on screen; revealed only when printing. A printed page loses every
+   contextual cue the app provides, so the disclaimer leads and the layout is
+   plain black-on-white for legibility and toner. */
+.print-only { display: none; }
+
+@media print {
+  .bar, header.app, footer.app, .nav, .btn, .actions, .note, .chip,
+  .section-head, .trial, .grant, .card, .overlay,
+  .results-search, .results-headline, .results-lede, .results-tools, .results-how,
+  .results-tabs, .results-filters, .help-there { display: none !important; }
+
+  .print-only { display: block !important; }
+
+  body { background: #fff; color: #000; font-size: 11pt; }
+  .wrap { max-width: none; padding: 0; }
+
+  @page { margin: 16mm; }
+
+  .print-head { border-bottom: 2px solid #000; padding-bottom: 8pt; margin-bottom: 12pt; }
+  .print-only h1 { font-size: 16pt; margin: 0 0 6pt; }
+  .print-only h2 { font-size: 12pt; margin: 14pt 0 5pt; border-bottom: 1px solid #999; padding-bottom: 2pt; }
+  .print-only h3 { font-size: 10.5pt; margin: 9pt 0 3pt; }
+
+  .print-disclaimer { font-size: 9.5pt; font-weight: 700; margin: 0; }
+  .print-note { font-size: 9pt; color: #333; margin: 4pt 0 0; }
+  .print-meta { font-size: 9.5pt; color: #333; }
+  .print-url { font-size: 8.5pt; color: #333; word-break: break-all; }
+  .print-trial-title { font-weight: 700; font-size: 10.5pt; }
+
+  .print-kv { border-collapse: collapse; width: 100%; }
+  .print-kv th { text-align: left; width: 34%; font-size: 9.5pt; padding: 2pt 6pt 2pt 0; vertical-align: top; }
+  .print-kv td { font-size: 10pt; padding: 2pt 0; }
+
+  .print-list { margin: 0; padding-left: 16pt; }
+  .print-list li { margin-bottom: 7pt; break-inside: avoid; }
+
+  /* A printed question list is something people tick off during an appointment. */
+  .print-questions .print-list { list-style: none; padding-left: 0; }
+  .print-check {
+    display: inline-block; width: 9pt; height: 9pt;
+    border: 1px solid #000; margin-right: 6pt; vertical-align: -1pt;
+  }
+  .print-qgroup { break-inside: avoid; }
+
+  .print-footer { margin-top: 14pt; padding-top: 6pt; border-top: 1px solid #999; font-size: 8.5pt; color: #333; }
+  section { break-inside: auto; }
+}
+
+/* Plain-language summary, shown above the registry's own title. Section 9 lists
+   jargon translation as an accessibility pillar; raw registry titles are the
+   least readable text in the product. */
+
+/* Fixed rating vocabulary — semantic classes, not model free text. */
+.badge.rate-biomarker { background: var(--green-bg); color: var(--green); border: 1px solid #c5e6d3; }
+.badge.rate-condition { background: var(--indigo-050); color: var(--indigo-900); border: 1px solid var(--indigo-100); }
+.badge.rate-review { background: var(--page); color: var(--ink-3); border: 1px solid var(--line); }
+
+/* Contextual synthetic-data warning, shown on the grants section only. */
+.scoped-warn { margin-top: 14px; }
+
+/* ---------- authorship ----------
+   Visible attribution is the single biggest credibility lever for a patient-
+   facing health tool, and it was previously absent from the landing screen —
+   the story sat behind a "Mission" click. */
+.builtby {
+  display: flex; gap: 18px; align-items: flex-start; flex-wrap: wrap;
+  margin-top: 16px; padding: 16px 18px;
+  border: 1px solid var(--glass-border); border-radius: var(--radius);
+  background: var(--glass-bg); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .builtby { background: #fdfdff; }
+}
+.builtby h3 { font-size: 14px; margin: 0 0 6px; }
+.builtby p { font-size: 14px; line-height: 1.55; color: var(--ink-2); margin: 0; }
+.builtby .builtby-contact { margin-top: 8px; font-size: 13px; color: var(--ink-3); }
+
+/* ---------- how this search works ---------- */
+
+/* ---------- authorship photos ----------
+   Faces are among the strongest credibility signals a patient-facing health
+   tool has. Fixed dimensions and object-fit keep both crops identical, so two
+   photos never read as improvised — which is the usual way this backfires. */
+.builtby-people { display: flex; gap: 14px; flex: none; }
+.builtby-text { flex: 1; min-width: 220px; }
+
+.person { margin: 0; text-align: center; width: 72px; }
+.person img {
+  width: 72px; height: 72px; border-radius: 50%;
+  object-fit: cover; object-position: center top;
+  background: var(--indigo-050); display: block;
+  border: 2px solid var(--indigo-100);
+}
+.person figcaption {
+  font-size: 11.5px; color: var(--ink-3); margin-top: 5px; line-height: 1.3;
+}
+
+@media (max-width: 560px) {
+  .builtby { gap: 14px; }
+  .builtby-people { width: 100%; justify-content: flex-start; }
+}
+
+/* Photos are decoration on a printed page and waste toner. */
+@media print { .builtby-people { display: none; } }
+
+/* ---------- mission photo & signature ----------
+   The photograph is the emotional core of the story, so it sits beside the
+   narrative rather than being cropped into an avatar. Aspect ratio is preserved
+   deliberately: this is a full-length porch photo and a square crop would
+   destroy what it shows. */
+.quote-inner { display: flex; gap: 20px; align-items: flex-start; }
+.quote-photo { margin: 0; flex: none; width: 170px; }
+.quote-photo img {
+  width: 100%; height: auto; display: block;
+  border-radius: 10px; border: 2px solid rgba(255, 255, 255, 0.18);
+}
+.quote-photo figcaption {
+  font-size: 11.5px; color: #b9b3d8; margin-top: 7px; text-align: center; line-height: 1.35;
+}
+.quote-text { flex: 1; min-width: 0; }
+
+/* Set apart from the body copy so it reads as a signature, not another line. */
+.quote .signature {
+  margin-top: 14px;
+  font-size: 14px;
+  color: #ded9f5;
+  font-style: italic;
+  font-weight: 600;
+}
+
+@media (max-width: 620px) {
+  .quote-inner { flex-direction: column; }
+  .quote-photo { width: 100%; max-width: 220px; align-self: center; }
+}
+
+/* A closed programme is context, not an option — visibly de-emphasised so it
+   is never mistaken for something still worth applying to. */
+.grant-closed { opacity: 0.72; border-style: dashed; }
+.grant-closed .amount { background: var(--ink-3); }
+.verified a { color: var(--ink-3); text-decoration: underline; text-underline-offset: 2px; }
+
+/* ---------- report drop zone ----------
+   Reads client-side; there is no upload path. The privacy line sits directly
+   under it because "drop your pathology report here" is exactly the moment a
+   patient needs to be told the file is not going anywhere. */
+.dropzone {
+  display: flex; align-items: center; gap: var(--s4);
+  margin-top: var(--s4); padding: var(--s4) var(--s5);
+  border: 2px dashed var(--line-2); border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.4);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.dropzone.over { border-color: var(--indigo); background: rgba(242, 238, 252, 0.75); }
+.dropzone .dz-icon { font-size: 26px; line-height: 1; flex: none; }
+.dz-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.dz-main strong { font-size: var(--t-md); font-weight: 650; }
+.dz-sub { font-size: var(--t-xs); color: var(--ink-3); }
+.dz-browse { flex: none; cursor: pointer; }
+.dz-privacy { font-size: var(--t-xs); color: var(--ink-3); margin: var(--s2) 0 0; }
+@media (max-width: 560px) {
+  .dropzone { flex-wrap: wrap; }
+  .dz-main { flex-basis: 100%; }
+}
+
+/* ---------- withheld (strictly-local) ---------- */
+.card.withheld .actions { margin-top: var(--s3); }
+
+
+/* ---------- how it works ----------
+   A reading page, so it is narrower than the app shell and leans on type
+   rather than on cards. The diagram is the exception: it gets full width and
+   its own surface, because it is the thing most people will actually look at. */
+.hiw { max-width: 760px; margin: 0 auto; padding-bottom: var(--s7); }
+.hiw-head { padding: var(--s7) 0 var(--s5); }
+.hiw-head h1 {
+  font-size: 30px; line-height: 1.15; margin: 0 0 var(--s3);
+  letter-spacing: -0.02em; font-weight: 700; text-wrap: balance;
+}
+.hiw-lede { font-size: 16px; line-height: 1.65; color: var(--ink-2); margin: 0; max-width: 60ch; }
+
+.diagram-wrap {
+  background: var(--glass-bg); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border); border-radius: var(--radius-lg);
+  box-shadow: var(--glass-e); padding: var(--s4); margin: var(--s4) 0 var(--s6);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .diagram-wrap { background: #fdfdff; }
+}
+/* Scales to the container; the viewBox does the work, so it stays legible on a
+   phone without a horizontal scrollbar. */
+.pipeline-svg { display: block; width: 100%; height: auto; max-width: 100%; }
+
+.hiw-section { margin-top: var(--s6); }
+.hiw-section h2 {
+  font-size: var(--t-xl); font-weight: 700; letter-spacing: -0.015em;
+  margin: 0 0 var(--s3); scroll-margin-top: 90px;
+}
+.hiw-section h3 { font-size: var(--t-md); font-weight: 650; margin: 0 0 var(--s2); }
+.hiw-section p { font-size: 15px; line-height: 1.7; color: var(--ink-2); margin: 0 0 var(--s3); max-width: 64ch; }
+.hiw-note {
+  font-size: 13.5px; line-height: 1.6; color: var(--ink-3);
+  border-left: 2px solid var(--line-2); padding-left: var(--s3); margin-top: var(--s3);
+}
+
+/* Two columns that say opposite things; they must read as a pair. */
+.hiw-split { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); margin: var(--s4) 0; }
+@media (max-width: 620px) { .hiw-split { grid-template-columns: 1fr; } }
+.hiw-col { border-radius: var(--radius); padding: var(--s4); border: 1px solid var(--line); }
+.hiw-col.good { background: var(--green-bg); border-color: #c5e6d3; }
+.hiw-col.good h3 { color: var(--green); }
+.hiw-col.sends { background: var(--indigo-050); border-color: var(--indigo-100); }
+.hiw-col.sends h3 { color: var(--indigo-900); }
+.hiw-col ul { margin: 0; padding-left: 18px; }
+.hiw-col li { font-size: 13px; line-height: 1.6; color: var(--ink-2); }
+
+.hiw-tiers, .hiw-gates { margin: var(--s4) 0; padding-left: 20px; display: flex; flex-direction: column; gap: var(--s3); }
+.hiw-tiers li, .hiw-gates li { font-size: 14px; line-height: 1.6; }
+.hiw-tiers strong, .hiw-gates strong { display: block; color: var(--ink); margin-bottom: 2px; }
+.hiw-tiers span, .hiw-gates span { color: var(--ink-2); }
+
+/* The limitations are not a footnote. Same weight as everything above. */
+.hiw-limits {
+  background: var(--amber-bg); border: 1px solid #f0d9a0;
+  border-radius: var(--radius); padding: var(--s4); margin: var(--s4) 0;
+}
+.hiw-limits ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: var(--s2); }
+.hiw-limits li { font-size: 13.5px; line-height: 1.6; color: #6b4a00; }
+
+.hiw-source {
+  margin-top: var(--s6); padding-top: var(--s4);
+  border-top: 1px solid var(--line);
+  font-size: 12.5px; color: var(--ink-3);
+}
+
+/* Disclosure of what is recorded server-side. Plain list, no alarm colour:
+   it is a statement of fact, not a warning. */
+.hiw-stored { margin: var(--s4) 0; padding-left: 18px; display: flex; flex-direction: column; gap: var(--s3); }
+.hiw-stored li { font-size: 14px; line-height: 1.65; color: var(--ink-2); }
+
+/* A real capability stated alongside the limits, not buried in a note. */
+.hiw-callout {
+  background: var(--indigo-050); border: 1px solid var(--indigo-100);
+  border-radius: var(--radius); padding: var(--s4); margin: var(--s4) 0;
+}
+.hiw-callout h3 { color: var(--indigo-900); margin: 0 0 var(--s2); }
+.hiw-callout p { margin: 0; font-size: 14px; line-height: 1.65; color: var(--ink-2); }
+
+/* ---------- diagram: phone fallback ----------
+   The SVG's 720-unit viewBox scales to ~293px on a 375px phone (factor 0.407),
+   which renders 14px stage titles at 5.7px — illegible, and below the 11px
+   floor this app holds to elsewhere. Below 620px the same six stages render as
+   a real list at real type sizes instead. Exactly one of the two is in the
+   accessibility tree at any width. */
+.pipeline-steps { display: none; }
+
+@media (max-width: 620px) {
+  .pipeline-svg { display: none; }
+  .pipeline-steps {
+    display: flex; flex-direction: column; gap: var(--s2);
+    list-style: none; margin: 0; padding: 0;
+  }
+  .ps-band {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.05em;
+    color: var(--green); padding: var(--s1) 0;
+  }
+  .ps-step {
+    display: flex; gap: var(--s3); align-items: flex-start;
+    border: 1px solid var(--line); border-radius: var(--radius);
+    padding: var(--s3); background: #fff;
+  }
+  .ps-step.device { background: var(--green-bg); border-color: #c5e6d3; }
+  .ps-step.gate { background: var(--amber-bg); border-color: #f0d9a0; }
+  .ps-step.result { background: var(--indigo-050); border-color: var(--indigo-100); }
+  .ps-n {
+    flex: none; width: 24px; height: 24px; border-radius: 50%;
+    background: var(--indigo); color: #fff;
+    display: grid; place-items: center;
+    font-size: 12px; font-weight: 700;
+  }
+  .ps-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .ps-text strong { font-size: 14px; font-weight: 650; color: var(--ink); }
+  .ps-text span { font-size: 12.5px; line-height: 1.5; color: var(--ink-3); }
+  .ps-boundary {
+    font-size: 12px; font-style: italic; color: var(--ink-4);
+    text-align: center; padding: var(--s2) 0;
+    border-top: 1px dashed #c5e6d3;
+  }
+  .ps-foot { font-size: 12px; color: var(--ink-4); text-align: center; padding-top: var(--s2); }
+}
+
+/* ---------- eligibility criteria on the card ----------
+   Collapsed by default: reference material, not something to force on someone
+   scanning a list. Exclusions are tinted amber because they are what rules a
+   person out, and that is the half most worth noticing first. */
+.criteria { margin-top: var(--s3); }
+.criteria-toggle {
+  background: none; border: 0; padding: 0; font: inherit; font-size: var(--t-sm);
+  font-weight: 600; color: var(--indigo); cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.criteria-toggle:hover { color: var(--indigo-900); }
+.criteria-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); }
+.excl-open { margin-top: var(--s3); }
+.criteria-toggle .chev { font-size: 11px; }
+.criteria-body {
+  margin-top: var(--s3); border: 1px solid var(--line); border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.55); padding: var(--s4);
+}
+.criteria-intro {
+  font-size: 12.5px; line-height: 1.6; color: var(--ink-3);
+  margin: 0 0 var(--s3); padding-bottom: var(--s3); border-bottom: 1px solid var(--line);
+}
+.criteria-group + .criteria-group { margin-top: var(--s4); }
+.criteria-group .lbl {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+  margin-bottom: var(--s2);
+}
+.criteria-group.inclusion .lbl { color: var(--green); }
+.criteria-group.exclusion .lbl { color: #8a6100; }
+.criteria-group.plain .lbl { color: var(--ink-3); }
+.criteria-group ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 5px; }
+.criteria-group li { font-size: 12.5px; line-height: 1.55; color: var(--ink-2); }
+.criteria-group.exclusion li { color: #6b4a00; }
+.criteria-full { display: block; margin-top: var(--s3); font-size: 12px; }
+
+/* ---------- exclusion self-check ----------
+   The chip reports a count and nothing more. It is deliberately not coloured
+   as pass/fail: a flagged item is something to raise, not a rejection, and an
+   unflagged trial has not been judged eligible by anyone. */
+.excl-chip {
+  font-size: 12px; line-height: 1.4; color: var(--ink-3);
+  background: rgba(255, 255, 255, 0.6); border: 1px solid var(--line);
+  border-radius: 999px; padding: 4px 10px;
+}
+.excl-chip.flagged { color: #6b4a00; background: var(--amber-bg); border-color: #f0d9a0; }
+
+.excl-progress {
+  margin: var(--s4) 0 var(--s2); font-size: 12px; font-weight: 600;
+  letter-spacing: 0.03em; text-transform: uppercase; color: var(--ink-3);
+}
+.excl-list {
+  margin: 0 0 var(--s4); padding: 0; list-style: none;
+  display: flex; flex-direction: column; gap: var(--s3);
+}
+.excl-list li {
+  border: 1px solid var(--line); border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.55); padding: var(--s3);
+}
+.excl-text { margin: 0 0 var(--s3); font-size: 13px; line-height: 1.55; color: var(--ink-2); }
+.excl-choices { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.excl-choice {
+  flex: 1 1 auto; min-width: 104px; cursor: pointer;
+  font: inherit; font-size: 12.5px; font-weight: 600;
+  padding: 7px 10px; border-radius: 8px;
+  border: 1px solid var(--line-2); background: #fff; color: var(--ink-3);
+}
+.excl-choice:hover { border-color: var(--ink-4); color: var(--ink); }
+.excl-choice.on.applies { background: var(--amber-bg); border-color: #f0d9a0; color: #6b4a00; }
+.excl-choice.on.unsure { background: var(--indigo-050); border-color: var(--indigo-100); color: var(--indigo-900); }
+.excl-choice.on.does_not_apply { background: var(--green-bg); border-color: #c5e6d3; color: var(--green); }
+
+/* ---------- result groups ----------
+   A heading between cards, not a card itself: it labels the run of trials
+   beneath it rather than competing with them for attention. */
+.group-head { margin: var(--s6) 0 var(--s2); }
+.group-head:first-child { margin-top: var(--s4); }
+.results-bar + .group-head { margin-top: var(--s4); }
+.group-head h2 {
+  font-size: var(--t-md); font-weight: 700; margin: 0 0 2px;
+  letter-spacing: -0.01em; color: var(--ink);
+}
+.group-head p { margin: 0; font-size: var(--t-xs); color: var(--ink-3); line-height: 1.5; }
+
+/* ---------- saved searches (local only) ---------- */
+.saved-list { list-style: none; margin: var(--s3) 0 0; padding: 0; display: flex; flex-direction: column; gap: var(--s2); }
+.saved-list li {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2) var(--s3);
+  border: 1px solid var(--line); border-radius: var(--radius); background: rgba(255, 255, 255, 0.55);
+  padding: var(--s3);
+}
+.saved-what { display: flex; flex-direction: column; gap: 2px; min-width: 0; font-size: var(--t-sm); }
+.saved-what strong { overflow-wrap: anywhere; }
+.saved-what .muted { font-size: 12px; }
+.saved-actions { display: flex; gap: var(--s2); }
+.saved-chip { font-size: 12.5px; font-weight: 650; color: var(--green); padding: 0 var(--s2); }
+.saved-note { font-size: 12.5px; margin-top: var(--s2); }
+.new-badge {
+  display: inline-block; margin-right: 8px; padding: 1px 7px; border-radius: 999px;
+  background: var(--indigo); color: #fff; font-size: 10.5px; font-weight: 700;
+  letter-spacing: 0.04em; text-transform: uppercase; vertical-align: 1px;
+}
+.screen.stale { color: #7a5a00; }
+@media print { .saved-chip, .saved-note, .new-since { display: none; } }
+
+/* ---------- floating contact / feedback ----------
+   Same glass as the header so it reads as part of the app chrome, not an ad.
+   The page reserves room at the bottom so the buttons never cover the last
+   line of content. */
+.fab-wrap {
+  position: fixed; right: 20px; bottom: 20px; z-index: 40;
+  display: flex; flex-direction: column; align-items: flex-end; gap: var(--s2);
+  max-width: calc(100vw - 32px);
+}
+.fab {
+  display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+  font: inherit; width: 52px; height: 52px; border-radius: 999px; padding: 0; font-size: 20px;
+  background: var(--indigo); color: #fff; border: 1px solid var(--indigo); box-shadow: var(--glass-e);
+}
+.fab:hover, .fab.on { background: var(--indigo-900); }
+.fab:focus-visible { outline: 2px solid var(--indigo); outline-offset: 3px; }
+.fab-panel {
+  position: relative; width: 320px; max-width: 100%;
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg);
+  box-shadow: var(--e3); padding: var(--s4) var(--s4) var(--s3);
+}
+.fab-panel h3 { margin: 0 24px 6px 0; font-size: 15px; }
+.fab-panel .muted { font-size: 13px; line-height: 1.55; }
+.fab-panel .x { position: absolute; top: 10px; right: 12px; border: 0; background: transparent; font-size: 18px; cursor: pointer; color: var(--ink-3); }
+.fab-privacy { margin: var(--s2) 0 0; font-size: 12px; color: #6b4a00; }
+.fab-actions { display: flex; gap: var(--s2); margin-top: var(--s3); flex-wrap: wrap; }
+.fab-address { margin: var(--s2) 0 0; font-size: 12px; color: var(--ink-3); overflow-wrap: anywhere; }
+body { padding-bottom: 72px; }
+@media (max-width: 520px) {
+  .fab-wrap { right: 12px; bottom: 12px; }
+  .fab { width: 46px; height: 46px; font-size: 18px; }
+}
+@media print { .fab-wrap { display: none; } body { padding-bottom: 0; } }
+
+/* ---------- comparison table ----------
+   Scrolls sideways inside its own box on narrow screens; the page never does. */
+.hiw-table-wrap { overflow-x: auto; margin: var(--s4) 0; border: 1px solid var(--line); border-radius: var(--radius); background: rgba(255, 255, 255, 0.7); }
+.hiw-compare { width: 100%; min-width: 720px; border-collapse: collapse; font-size: 13px; line-height: 1.5; }
+.hiw-compare th, .hiw-compare td { padding: 10px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.hiw-compare tbody tr:last-child th, .hiw-compare tbody tr:last-child td { border-bottom: 0; }
+.hiw-compare thead th { font-size: 12px; font-weight: 700; color: var(--ink-2); background: rgba(255, 255, 255, 0.6); }
+.hiw-compare tbody th { font-weight: 650; color: var(--ink); width: 18%; }
+.hiw-compare td { color: var(--ink-2); }
+.hiw-compare .ours { background: var(--indigo-050); color: var(--indigo-900); }
+.hiw-compare thead .ours { color: var(--indigo); }
+
+/* ---------- walkthrough video ---------- */
+.walkthrough { display: grid; grid-template-columns: 1fr 1.15fr; gap: var(--s5); align-items: center; }
+@media (max-width: 760px) { .walkthrough { grid-template-columns: 1fr; } }
+.wt-text h3 { font-size: 17px; margin: 0 0 6px; }
+.wt-text .muted { font-size: 14px; line-height: 1.6; }
+.wt-need { margin: var(--s3) 0 0; font-size: 13px; line-height: 1.6; color: var(--ink-2); }
+.wt-poster {
+  position: relative; display: block; width: 100%; padding: 0; cursor: pointer;
+  border: 1px solid var(--glass-border); border-radius: var(--radius); overflow: hidden;
+  background: var(--indigo-900); box-shadow: var(--e2);
+}
+.wt-poster img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.wt-poster:hover .wt-play { transform: translate(-50%, -50%) scale(1.06); background: #fff; }
+.wt-play {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 76px; height: 76px; border-radius: 50%; background: rgba(255, 255, 255, 0.92);
+  color: var(--indigo); font-size: 26px; display: grid; place-items: center;
+  padding-left: 5px; box-shadow: 0 10px 30px rgba(16, 8, 48, 0.45); transition: transform 0.15s ease, background 0.15s ease;
+}
+.wt-badge {
+  position: absolute; left: 12px; bottom: 12px; padding: 5px 10px; border-radius: 999px;
+  background: rgba(20, 12, 50, 0.72); color: #fff; font-size: 11.5px; font-weight: 650;
+}
+.wt-player { width: 100%; aspect-ratio: 9 / 16; border-radius: var(--radius); background: #000; display: block; }
+
+/* ---------- sample reports, inline in the form ---------- */
+
+/* ---------- assurance chips ---------- */
+.assurance { padding: var(--s4) var(--s5); }
+.assure-grid {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s3);
+}
+@media (max-width: 760px) { .assure-grid { grid-template-columns: 1fr; } }
+.assure-grid li {
+  display: flex; align-items: flex-start; gap: 10px;
+  background: rgba(255, 255, 255, 0.55); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: var(--s3) var(--s3) var(--s3) var(--s3);
+}
+.assure-grid .ico { font-size: 17px; line-height: 1.3; }
+.assure-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.assure-text strong { font-size: 13.5px; color: var(--ink); }
+.assure-text span { font-size: 12.5px; line-height: 1.5; color: var(--ink-3); }
+.assure-toggle {
+  margin-top: var(--s3); background: none; border: 0; padding: 0; font: inherit;
+  font-size: 12.5px; font-weight: 600; color: var(--indigo); cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.assure-toggle:hover { color: var(--indigo-900); }
+.assure-detail { margin-top: var(--s3); }
+
+
+/* ---------- consolidated intro (mockup) ---------- */
+.intro {
+  padding: var(--s5) var(--s5) var(--s4);
+  /* Flex, not grid: a 1fr text column stretched to fill the card's full
+     width even though the paragraph itself caps at 74ch left a dead gap
+     between the text and the photo. Giving both sides flex-grow instead
+     (below) means once the text hits its own max-width cap, the leftover
+     growth goes to the photo instead of becoming empty space at the card's
+     edge — the pair fills the card instead of leaving a gap on either
+     side of the boundary between them. */
+  display: flex; gap: var(--s5); align-items: center;
+}
+.intro-text { flex: 1 1 auto; min-width: 0; max-width: 68ch; }
+.intro h2 { font-size: 20px; margin: 0 0 var(--s2); letter-spacing: -0.01em; }
+.intro p { margin: 0 0 var(--s2); font-size: 15px; line-height: 1.65; color: var(--ink-2); max-width: 68ch; }
+.intro-links { display: flex; gap: var(--s2); font-size: 13px; color: var(--ink-4); }
+
+/* Same photo as the Mission modal's .quote-photo, restyled for this card's
+   light background instead of the modal's dark one. Sized up from
+   .quote-photo's 170px — at that width it read as an afterthought next to
+   a much larger, denser text block; bigger it earns its place. Aspect
+   ratio preserved for the same reason as .quote-photo — it's a full-length
+   porch photo, not a headshot, and a square crop would lose what it shows. */
+.intro-photo { margin: 0; flex: 1 1 170px; max-width: 220px; width: auto; }
+.intro-photo img { width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid var(--line); }
+.intro-photo figcaption { font-size: 11.5px; color: var(--ink-4); margin-top: 7px; text-align: center; line-height: 1.35; }
+@media (max-width: 620px) {
+  .intro { flex-direction: column; }
+  .intro-text { max-width: none; }
+  .intro-photo { flex: none; width: 100%; max-width: 220px; align-self: center; }
+}
+
+/* ---------- differentiation section ---------- */
+.diff-section { margin-top: var(--s6); display: flex; flex-direction: column; gap: var(--s4); }
+/* Was a bare .chip (a small pill meant to sit beside a heading as a count
+   badge, e.g. Results' "12" next to its h2) doing double duty as the
+   section's only heading — at 12px on a pale indigo tint it read as a
+   minor label, easy to skip past entirely. A real heading now, sized and
+   weighted like the page's other section intros. */
+.diff-heading { font-size: 19px; font-weight: 700; letter-spacing: -0.01em; color: var(--ink); margin: 0; }
+/* 2-wide, not 4 — the grid lives inside .wrap, which caps at 980px
+   max-width regardless of screen size (by design, for readability), so a
+   4-across layout never actually gets more room on a wider monitor; it was
+   stuck at ~220px-wide cards even at 1920px, wrapping the bolder 17px
+   headers onto 2-3 lines no matter how wide the screen was. 2-wide gives
+   each card ~460px at .wrap's own max width, which is what the fix
+   actually needed — a viewport-based breakpoint back up to 4 columns
+   would never fire usefully, since .wrap's own cap is what's constraining
+   things, not the viewport. */
+.diff-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s4); }
+@media (max-width: 760px) { .diff-grid { grid-template-columns: 1fr; } }
+.diff-card {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg);
+  padding: var(--s5); display: flex; flex-direction: column; gap: var(--s3);
+}
+/* Was a plain 15.5px/normal-weight h3 that barely stood out from the body
+   copy beneath it — easy to skim past. A small icon tile, a bolder/colored
+   heading, and a divider below it now separate each card into a clear
+   header and body instead of one undifferentiated block. */
+.diff-card-head {
+  display: flex; align-items: center; gap: var(--s3);
+  padding-bottom: var(--s3); border-bottom: 1px solid var(--line);
+}
+.diff-icon {
+  flex: none; width: 32px; height: 32px; border-radius: var(--radius);
+  background: var(--indigo-050); color: var(--indigo);
+  display: flex; align-items: center; justify-content: center;
+}
+.diff-icon svg { width: 18px; height: 18px; }
+.diff-card h3 { font-size: 17px; font-weight: 700; margin: 0; color: var(--indigo-900); letter-spacing: -0.01em; }
+.diff-card .muted { font-size: 14px; line-height: 1.6; }
+.diff-card .muted strong { color: var(--ink); }
+
+/* ---------- "why this matters" — text beside clipped citations ---------- */
+.stat-card {
+  /* Same dark blue already used for the walkthrough video's poster
+     background (.wt-poster) — reused here rather than a new shade, so it
+     reads as one palette instead of a second accent color. */
+  background: var(--indigo-900); border-radius: var(--radius-lg);
+  padding: var(--s5); margin-top: var(--s4);
+  display: grid; grid-template-columns: 1.15fr 1fr; gap: var(--s5); align-items: center;
+}
+.stat-text h2 { font-size: 19px; margin: 0 0 4px; letter-spacing: -0.01em; color: #fff; }
+.stat-text p { margin: 0 0 var(--s3); font-size: 14.5px; line-height: 1.7; color: var(--indigo-100); max-width: 74ch; }
+.stat-text p:last-child { margin-bottom: 0; }
+.stat-card strong { color: #fff; }
+
+/* Two source studies rendered as clipped journal pages, standing in for the
+   old plain-text "Sources:" line — the citation becomes something worth
+   looking at, not a footnote to skip past. */
+.stat-clippings { position: relative; height: 220px; }
+.clipping {
+  position: absolute; width: 200px; background: #faf8f2; border: 1px solid var(--line-2);
+  padding: var(--s3) var(--s4); font-family: Georgia, 'Times New Roman', serif;
+  text-decoration: none; display: block; transition: transform 0.15s ease;
+}
+.clipping:hover, .clipping:focus-visible { transform: rotate(0deg) scale(1.03); }
+.clipping-1 { top: 0; left: 8px; transform: rotate(-3deg); }
+.clipping-2 { bottom: 0; right: 0; transform: rotate(2deg); }
+.clipping-journal {
+  display: block; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3);
+  border-bottom: 1px solid var(--line-2); padding-bottom: var(--s2); margin-bottom: var(--s2);
+}
+.clipping-headline { display: block; font-size: 14px; font-weight: 700; line-height: 1.35; color: var(--ink); margin-bottom: var(--s2); }
+.clipping-byline {
+  display: block; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 11px; line-height: 1.5; color: var(--ink-2); margin-bottom: var(--s2);
+}
+.clipping-doi {
+  display: block; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 10px; color: var(--ink-4);
+}
+@media (max-width: 760px) {
+  .stat-card { grid-template-columns: 1fr; }
+  .stat-clippings { height: auto; display: flex; flex-direction: column; gap: var(--s4); margin-top: var(--s2); }
+  .clipping { position: static; width: auto; transform: none !important; }
+}
+
+/* ---------- phone header ----------
+   Before this, the bar and header cost 310px on a 375px-wide phone: 38% of the
+   first screen spent before the app said anything. The tagline repeats what the
+   intro card says two inches below, the long nav labels forced a second row,
+   and the name itself was smaller than the intro heading. */
+@media (max-width: 620px) {
+  .brand { font-size: 24px; }
+  .brand-sub { display: none; }
+  .header-in { padding: 12px 16px; gap: 10px; }
+  .nav { gap: 5px; }
+  .nav { flex-wrap: nowrap; }
+  .navbtn { padding: 6px 9px; font-size: 13px; white-space: nowrap; }
+  .langtog { margin-left: 2px; }
+  .langtog button { padding: 4px 8px; }
+  .nav-full { display: none; }
+  .nav-short { display: inline; }
+}
+
+/* ---------- intake density ----------
+   Measured at 375px: the thirteen fields were 751px of a 1595px card, while
+   the travel radios and the acknowledgment were 469px between them. So the
+   savings come from the furniture, not from hiding what the app asks — the
+   questions themselves are most of what shows it understands oncology. */
+.grid1 { display: grid; grid-template-columns: 1fr; }
+.field-help { margin: 6px 0 0; font-size: 12.5px; }
+/* An asterisk, not a pill. The pill was wide enough to wrap onto its own
+   line in a half-width column, which stacked "Country" over "REQUIRED" and
+   left neighbouring fields at different heights. The section heading above
+   already says these are the required ones; the mark only has to point. */
+.req {
+  margin-left: 4px; color: var(--indigo); font-weight: 700; font-size: 15px;
+  line-height: 1;
+}
+/* The optional section announces itself; without a matching heading the
+   required fields were only distinguishable by reading each label. */
+.required-head { margin-bottom: 16px; }
+.required-head h3 { margin: 0 0 5px; font-size: var(--t-md); font-weight: 650; }
+.required-head p { margin: 0; font-size: 12.5px; line-height: 1.5; }
+/* The intro to this section needs room under it as well as over it: with no
+   bottom margin the first control sat straight onto the sentence explaining
+   the section, and the two read as one bunched block. */
+.optional-head {
+  margin: 26px 0 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.optional-head h3 { margin: 0 0 5px; font-size: var(--t-md); font-weight: 650; }
+.optional-head p { margin: 0; font-size: 12.5px; line-height: 1.5; }
+/* Short controls keep sharing a row on a phone; only wide ones stack. */
+@media (max-width: 720px) {
+  .grid2.grid-tight { grid-template-columns: 1fr 1fr; gap: 10px; }
+}
+/* The two travel choices are one decision, not two paragraphs. */
+.radios .radio .d { font-size: 12px; line-height: 1.4; }
+.ack .d { font-size: 12px; line-height: 1.45; }
+
+/* The consent sentence is a second obligation, not a continuation of the
+   first, so it gets its own line rather than running on from the caution. */
+.ack-consent { margin-top: 8px; }
+.ack-link { margin: 8px 0 0; font-size: 12.5px; }
+
+/* Registry attribution on a trial card. Quiet: it answers "where did this come
+   from" for a reader who asks, without competing with the trial's own name. */
+.meta .src { color: var(--ink-4); }
+
+/* ---------- why-first hero ----------
+   Fonts are self-hosted, not loaded from Google: a Google Fonts request would
+   hand every visitor's IP to a third party the privacy page does not list. */
+@font-face {
+  font-family: 'Newsreader'; font-style: normal; font-weight: 500; font-display: swap;
+  src: url('/fonts/newsreader-500-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Caveat'; font-style: normal; font-weight: 600; font-display: swap;
+  src: url('/fonts/caveat-600-latin.woff2') format('woff2');
+}
+.hero-why {
+  display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr);
+  gap: clamp(24px, 5vw, 56px); align-items: center;
+  background: var(--glass-bg); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border); border-radius: var(--radius-lg); box-shadow: var(--glass-e-lead);
+  padding: clamp(24px, 4vw, 48px); margin-top: var(--s4);
+}
+.hero-eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--indigo-600); margin-bottom: 12px; }
+.hero-title {
+  font-family: 'Newsreader', Georgia, 'Times New Roman', serif; font-weight: 500;
+  font-size: clamp(30px, 4.4vw, 46px); line-height: 1.08; letter-spacing: -0.015em;
+  margin: 0 0 18px; color: var(--ink); text-wrap: balance;
+}
+/* On phones, balance split the headline into three short, equal lines with
+   the right side empty. Pretty fills each line and only avoids a lone last
+   word. */
+@media (max-width: 620px) { .hero-title { text-wrap: pretty; } }
+.hero-why-text p { font-family: 'Newsreader', Georgia, serif; font-size: 18.5px; line-height: 1.6; color: var(--ink-2); margin: 0 0 12px; max-width: 54ch; }
+.hero-why-text p.intro-links { font-family: inherit; font-size: 13px; margin: 14px 0 0; }
+.hero-sig { display: flex; align-items: center; gap: 12px; margin: 18px 0 22px; }
+.hero-faces { display: flex; }
+.hero-faces img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; box-shadow: var(--e1); }
+.hero-faces img + img { margin-left: -10px; }
+.hero-hand { display: block; font-family: 'Caveat', 'Bradley Hand', cursive; font-size: 30px; line-height: 1; color: var(--indigo-600); }
+.hero-sig small { display: block; font-size: 12px; color: var(--ink-3); margin-top: 3px; }
+.hero-ctas { display: flex; gap: var(--s2); flex-wrap: wrap; }
+.hero-ctas .btn { font-size: 15px; padding: 12px 20px; }
+.btn.soft { background: var(--indigo-050); color: var(--indigo); text-decoration: none; }
+.btn.soft:hover { background: var(--indigo-100); }
+.hero-why-text p.hero-privacy { font-family: inherit; font-size: 13px; margin: 14px 0 0; }
+.hero-privacy a { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-3); text-decoration: none; }
+.hero-privacy a:hover { color: var(--indigo); text-decoration: underline; }
+.hero-print {
+  margin: 0; justify-self: center; width: 100%; max-width: 290px;
+  background: #fff; padding: 10px 10px 36px; border-radius: 4px; position: relative;
+  box-shadow: 0 2px 4px rgba(0,0,0,.08), 0 18px 40px rgba(22,21,31,.18);
+  transform: rotate(2deg);
+}
+.hero-print img { width: 100%; height: auto; display: block; }
+.hero-print figcaption { position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; font-family: 'Caveat', 'Bradley Hand', cursive; font-size: 20px; color: #4a4658; }
+.hero-print-inline { display: none; }
+@media (max-width: 760px) {
+  .hero-why { grid-template-columns: 1fr; }
+  /* Phones: the photo and the first paragraph sit side by side (see
+     App.tsx). Photo on the left so the text beside it starts on a straight
+     edge (on the right, the ragged line endings ran along it), and two
+     columns rather than a float so no stray line ("its own fight.") ever
+     wraps under the photo, whatever the phone's width. */
+  .hero-print-side { display: none; }
+  /* Phones: eyebrow and headline on the left, the photo on the right
+     beside them (Connor's chosen layout, 2026-10-06). The paragraphs below
+     run full width, so no ragged text edge runs along the photo. */
+  .hero-head { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+  .hero-head > div { flex: 1 1 auto; min-width: 0; }
+  .hero-head .hero-title { margin-bottom: 0; }
+  .hero-print-inline {
+    display: block; flex: none; width: 80px; max-width: none;
+    margin: 2px 2px 0 0; padding: 5px 5px 22px; transform: rotate(2.5deg);
+  }
+  /* 11.5px is what fits "Connor and his dad" on one line in an 80px print
+     (77.5px measured); the photo can't be wider without pushing "can" off
+     the headline's first line. */
+  .hero-print-inline figcaption { font-size: 11.5px; bottom: 4px; white-space: nowrap; }
+  /* Tighter rhythm so "Start a free search" lands above Safari's bottom bar
+     on a 402x874 iPhone (measured, not guessed). */
+  /* 16px sides (was 24) and slightly tighter tracking let the headline
+     break as "The right trial can exist / and still feel out of reach."
+     on two lines at 390px and wider; it needs 305px at 30px. */
+  .hero-why { padding: 20px 16px 24px; margin-top: 10px; }
+  .hero-eyebrow { margin-bottom: 8px; }
+  .hero-title { margin-bottom: 12px; letter-spacing: -0.02em; }
+  .hero-why-text p { font-size: 16px; line-height: 1.5; margin-bottom: 10px; }
+  .hero-sig { margin: 12px 0 16px; }
+  /* The search button gets the full width and the most weight; "Our
+     story" and "How it works" share the row under it, equal widths. */
+  .hero-ctas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .hero-ctas .btn { padding: 12px 10px; font-size: 15px; white-space: nowrap; min-height: 48px; }
+  .hero-ctas .hero-cta-main { grid-column: 1 / -1; min-height: 56px; font-size: 17px; border-radius: 12px; }
+  .hero-why-text p.hero-privacy { text-align: center; margin-top: 12px; }
+  /* "Co-creators" beside the names when it fits, under them when not. */
+  .hero-sig > span:last-child { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px; }
+  .hero-sig small { margin-top: 0; font-size: 13px; }
+  .hero-hand { font-size: 28px; }
+}
+@media (prefers-reduced-motion: reduce) { .hero-print { transform: none; } }
+
+.proof-strip {
+  display: grid; grid-template-columns: repeat(5, 1fr); margin-top: var(--s4);
+  background: var(--glass-bg); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border); border-radius: var(--radius-lg); box-shadow: var(--glass-e); overflow: hidden;
+}
+.proof-strip > div { padding: 16px 18px; border-right: 1px solid var(--line); }
+.proof-strip > div:last-child { border-right: none; }
+.proof-strip strong { display: block; font-family: 'Newsreader', Georgia, serif; font-weight: 500; font-size: 20px; color: var(--ink); margin-bottom: 3px; }
+.proof-strip span { display: block; font-size: 12.5px; line-height: 1.45; color: var(--ink-3); }
+.proof-strip strong { line-height: 1.2; }
+.proof-strip .proof-long { display: none; }
+/* Equal fifths leave ~150px of text width at full size, and the longest
+   English title, "20 travel programs", needs 157px at 20px. Slightly less
+   side padding and a 19px title leave it ~8px of slack on one line. */
+@media (min-width: 1000px) {
+  .proof-strip > div { padding-left: 14px; padding-right: 14px; }
+  .proof-strip strong { font-size: 19px; }
+}
+@media (max-width: 760px) {
+  .proof-strip { grid-template-columns: 1fr 1fr; }
+  /* Five items in a 2-up grid: "Free and independent" (first on desktop)
+     moves to the end and spans the full width, so its longer phone copy
+     has room. The 2x2 grid above it is DOM children 2-5. */
+  .proof-strip > .proof-free { order: 5; grid-column: 1 / -1; border-top: 1px solid var(--line); border-right: none; }
+  .proof-strip > div:nth-child(3), .proof-strip > div:nth-child(5) { border-right: none; }
+  .proof-strip > div:nth-child(2), .proof-strip > div:nth-child(3) { border-bottom: 1px solid var(--line); }
+  .proof-strip .proof-short { display: none; }
+  .proof-strip .proof-long { display: block; }
+}
+.search-start { scroll-margin-top: 130px; }
+/* Linked headings ("Full disclaimer" -> #terms) clear the sticky header. */
+.hiw-section h2[id] { scroll-margin-top: 130px; }
+/* The one-row phone nav needs ~320px; on the few narrower screens, wrapping
+   beats a nav that runs off the edge. */
+@media (max-width: 352px) { .nav { flex-wrap: wrap; } }
+/* Under 390px the column beside the photo is ~200px, and at 30px the
+   headline breaks into four lines ending on a lone "reach."; 28px keeps
+   it to three. */
+@media (max-width: 389px) { .hero-head .hero-title { font-size: 28px; } }
+
+/* Walkthrough link at the top of the search form (replaces the big video
+   card), and the popup it opens. */
+.watch-link {
+  display: inline-flex; align-items: center; gap: 10px; margin: 14px 0 0;
+  border: 1px solid var(--indigo-100); background: var(--indigo-050);
+  border-radius: 999px; padding: 6px 16px 6px 6px; cursor: pointer;
+  color: var(--indigo); font-size: 13.5px; font-weight: 600; text-align: left; line-height: 1.3;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+.watch-link:hover { background: #e9e2fb; border-color: #cfc1f3; }
+.watch-link:focus-visible { outline: 2px solid var(--indigo); outline-offset: 3px; }
+.watch-play {
+  width: 26px; height: 26px; border-radius: 50%; background: var(--indigo); flex: none; position: relative;
+}
+.watch-play::after {
+  content: ""; position: absolute; left: 10px; top: 8px;
+  border-left: 8px solid #fff; border-top: 5px solid transparent; border-bottom: 5px solid transparent;
+}
+/* The walkthrough is upright, phone-shaped (2026-10-29), so the popup is
+   sized by the screen's height: the whole video fits without scrolling on a
+   laptop as well as a phone. */
+.video-modal { padding: 44px 14px 14px; max-width: min(460px, calc((100dvh - 100px) * 9 / 16 + 28px)); }
+.video-modal .wt-player { width: 100%; display: block; border-radius: 10px; }
+.beta-welcome p, .beta-welcome li, .beta-welcome h2 { text-wrap: balance; }
+.ct-suggest { margin: 8px 0 0; }

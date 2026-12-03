@@ -1,0 +1,76 @@
+# Environment / secrets — never commit real key values
+.env
+.env.local
+.env.*.local
+functions/.env
+functions/.env.local
+functions/.env.*.local
+*.key
+service-account*.json
+
+# Dependencies
+node_modules/
+functions/node_modules/
+
+# Build output
+dist/
+build/
+functions/lib/
+
+# Firebase
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+firebase-export-*/
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Test / coverage
+coverage/
+
+# Local reference screenshots (about 33MB): kept out of the repo.
+docs/IMG_*.jpeg
+docs/IMG_*.jpg
+
+# Walkthrough video: large binary, kept out of the repo (deployed as a hosting asset).
+public/*.mp4
+video-source/
+
+# Curated grants data: this project's own verified research (real orgs, real
+# contact info), not public registry data — kept out of the repo ahead of
+# going open source, same reasoning as the screenshots above. Note this does
+# NOT remove it from git history: it's already in two prior commits (see
+# `git log -- src/data/realGrants.ts`). Scrubbing history is a separate,
+# deliberate decision for whenever the repo actually goes public, not
+# something done as a side effect of gitignoring it now. Forks/fresh clones
+# use src/data/realGrants.example.ts instead — copy it to realGrants.ts to
+# run locally with synthetic data.
+src/data/realGrants.ts
+
+# Private beta feedback exports (scripts/betaFeedback.ts): testers' words, never committed
+private/
+
+# Screenshots taken during review sessions (not source)
+docs/preview-shots/
+public/ocr/
+
+# Walkthrough video builds (scripts/walkthrough/make.sh): frames and temp audio
+scripts/walkthrough/work/
+
+# Private working notes: session log, business filings and drafts. Kept locally,
+# never published (personal details and approval history, not source).
+progress.md
+docs/llc-filing-notes-*.md
+docs/tgn-session-summary-*.md
+docs/who-ictrp-outreach-email-draft-*.md
+docs/trialgrant-navigator-design-doc.pdf
+# Claude's working instructions (local context, not source).
+CLAUDE.md
+
+# Walkthrough program snapshot: same curated data as realGrants.ts.
+scripts/walkthrough/data/grants.json

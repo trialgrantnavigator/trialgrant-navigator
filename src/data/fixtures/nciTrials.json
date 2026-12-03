@@ -1,0 +1,166 @@
+[
+  {
+    "nci_id": "NCI-2021-06619",
+    "nct_id": "NCT05040360",
+    "brief_title": "Testing the Use of Chemotherapy after Surgery for High-Risk Pancreatic Neuroendocrine Tumors",
+    "official_title": "Randomized Phase II Trial of Postoperative Adjuvant Capecitabine and Temozolomide Versus Observation in High-Risk Pancreatic Neuroendocrine Tumors",
+    "brief_summary": "This phase II trial studies the effect of capecitabine and temozolomide after surgery in treating patients with high-risk well-differentiated pancreatic neuroendocrine tumors. Chemotherapy drugs, such as capecitabine and temozolomide, work in different ways to stop the growth of tumor cells, either by killing the cells, by stopping them from dividing, or by stopping them from spreading. Giving cap",
+    "phase": "II",
+    "study_protocol_type": "Interventional",
+    "primary_purpose": "TREATMENT",
+    "current_trial_status": "Active",
+    "record_verification_date": "2024-08-24",
+    "min_age_in_years": 18.0,
+    "max_age_in_years": 999.0,
+    "sex": "ALL",
+    "eligibility_text": "Inclusion: Participants must have a histologic diagnosis of well-differentiated pancreatic neuroendocrine tumor (pNET) that was resected between 14 and 120 days prior to registration. Participants must have a scan within 90 days prior to registration without evidence of metastatic disease, unless liver oligo-metastatic disease was deemed to be resected/ablated at time of surgery. If longer than 90 days, updated scans are recommended for grade 3 tumors or metastatic tumors. Acceptable scans are multiphase CT abdomen, MRI with intravenous (IV) contrast of the abdomen; Multiphasic CT of the abdomen should include arterial-phase imaging of the liver in addition to the portal venous phase. The most recent scan should be submitted\nInclusion: Resection must have been an R0 or R1 per treating investigator\u2019s assessment and/or pathology report\nInclusion: Participants may have received resection/ab",
+    "diseases": [
+      "Stage I Pancreatic Neuroendocrine Tumor",
+      "Stage II Pancreatic Neuroendocrine Tumor",
+      "Stage III Pancreatic Neuroendocrine Tumor",
+      "Pancreatic Neuroendocrine Tumor",
+      "Metastatic Malignant Neoplasm to the Liver",
+      "Pancreatic Neoplasm",
+      "Endocrine Disorder",
+      "Other Neoplasm"
+    ],
+    "biomarkers": [
+      "Finding",
+      "Expression Positive",
+      "Clinical Test Result",
+      "Gene",
+      "Pathology Result",
+      "Immunohistochemical Test Result",
+      "Histopathology Result",
+      "Cell Cycle Gene"
+    ],
+    "central_contact": {
+      "name": "",
+      "phone": "",
+      "email": ""
+    },
+    "sites": [
+      {
+        "org_name": "PeaceHealth Saint Joseph Medical Center",
+        "org_city": "Bellingham",
+        "org_state_or_province": "WA",
+        "org_country": "United States",
+        "org_postal_code": "98225",
+        "recruitment_status": "ACTIVE",
+        "lat": 48.7531,
+        "lon": -122.5024,
+        "contact_name": "Site Public Contact",
+        "contact_phone": "360-788-8223",
+        "contact_email": "achapman1@peacehealth.org"
+      },
+      {
+        "org_name": "PeaceHealth United General Medical Center",
+        "org_city": "Sedro-Woolley",
+        "org_state_or_province": "WA",
+        "org_country": "United States",
+        "org_postal_code": "98284",
+        "recruitment_status": "ACTIVE",
+        "lat": 48.514,
+        "lon": -121.9901,
+        "contact_name": "Site Public Contact",
+        "contact_phone": "360-788-8239",
+        "contact_email": "achapman1@peacehealth.org"
+      },
+      {
+        "org_name": "Mercy Medical Center",
+        "org_city": "Baltimore",
+        "org_state_or_province": "MD",
+        "org_country": "United States",
+        "org_postal_code": "21202",
+        "recruitment_status": "ACTIVE",
+        "lat": 39.2974,
+        "lon": -76.6074,
+        "contact_name": "Site Public Contact",
+        "contact_phone": "410-951-7956",
+        "contact_email": "acline@mdmercy.com"
+      }
+    ]
+  },
+  {
+    "nci_id": "NCI-2025-03014",
+    "nct_id": "NCT06998940",
+    "brief_title": "Studying Chemotherapy with or without Panitumumab for Unresectable, Locally Advanced, or Metastatic Pancreatic Cancer Without KRAS Mutations",
+    "official_title": "Randomized Phase III Study of Second-Line Chemotherapy with or Without Panitumumab for KRAS Wild Type, Locally Advanced or Metastatic Pancreatic Adenocarcinoma",
+    "brief_summary": "This phase III trial compares the effect of adding panitumumab to standard chemotherapy (with nanoliposomal Irinotecan, leucovorin, and 5-fluorouracil [5-FU] or irinotecan, leucovorin, and 5-FU or nab-paclitaxel and gemcitabine) versus standard chemotherapy alone in treating patients with KRAS wild type (WT) pancreatic ductal adenocarcinoma that cannot be removed by surgery (unresectable) or that ",
+    "phase": "III",
+    "study_protocol_type": "Interventional",
+    "primary_purpose": "TREATMENT",
+    "current_trial_status": "Active",
+    "record_verification_date": "2026-05-14",
+    "min_age_in_years": 18.0,
+    "max_age_in_years": 999.0,
+    "sex": "ALL",
+    "eligibility_text": "Inclusion: Participants must have a histologically or cytologically confirmed diagnosis of ductal adenocarcinoma of the pancreas\nInclusion: Participants must have previously documented KRAS wild type (i.e., absence of any KRAS mutation) and BRAF V600E wild type (i.e., absence of a BRAF V600E mutation) status determined by tumor tissue-based NGS assay. The testing must be done within a laboratory with Clinical Laboratory Improvement Act (CLIA), International Organization for Standardization (ISO)/International Electrotechnical Commission (IEC), College of American Pathologists (CAP), or similar certification status\r\n* NOTE: Blood-based next generation sequencing (NGS) assays, such as circulating tumor deoxyribonucleic acid (DNA) (ctDNA) or liquid biopsies, will not be accepted for meeting eligibility criteria\nInclusion: Participants must have documented unresectable and/or metastatic dise",
+    "diseases": [
+      "Stage II Pancreatic Cancer",
+      "Stage III Pancreatic Cancer",
+      "Stage IV Pancreatic Cancer",
+      "Locally Advanced Pancreatic Adenocarcinoma",
+      "Unresectable Pancreatic Adenocarcinoma",
+      "Metastatic Pancreatic Adenocarcinoma",
+      "Digestive System Adenocarcinoma",
+      "Metastatic Adenocarcinoma"
+    ],
+    "biomarkers": [
+      "Signaling Pathway Gene",
+      "Laboratory Test Result",
+      "Oncogene Deregulation",
+      "Genetic Finding",
+      "NTRK3 Gene",
+      "Esterase Gene",
+      "Hydrolase Gene",
+      "G Protein Gene"
+    ],
+    "central_contact": {
+      "name": "",
+      "phone": "",
+      "email": ""
+    },
+    "sites": [
+      {
+        "org_name": "PeaceHealth Saint Joseph Medical Center",
+        "org_city": "Bellingham",
+        "org_state_or_province": "WA",
+        "org_country": "United States",
+        "org_postal_code": "98225",
+        "recruitment_status": "ACTIVE",
+        "lat": 48.7531,
+        "lon": -122.5024,
+        "contact_name": "Site Public Contact",
+        "contact_phone": "360-788-8223",
+        "contact_email": "achapman1@peacehealth.org"
+      },
+      {
+        "org_name": "PeaceHealth United General Medical Center",
+        "org_city": "Sedro-Woolley",
+        "org_state_or_province": "WA",
+        "org_country": "United States",
+        "org_postal_code": "98284",
+        "recruitment_status": "ACTIVE",
+        "lat": 48.514,
+        "lon": -121.9901,
+        "contact_name": "Site Public Contact",
+        "contact_phone": "360-788-8239",
+        "contact_email": "achapman1@peacehealth.org"
+      },
+      {
+        "org_name": "Anchorage Associates in Radiation Medicine",
+        "org_city": "Anchorage",
+        "org_state_or_province": "AK",
+        "org_country": "United States",
+        "org_postal_code": "98508",
+        "recruitment_status": "ACTIVE",
+        "lat": 47.0153,
+        "lon": -122.8742,
+        "contact_name": "Site Public Contact",
+        "contact_phone": "907-212-6871",
+        "contact_email": "AKPAMC.OncologyResearchSupport@providence.org"
+      }
+    ]
+  }
+]

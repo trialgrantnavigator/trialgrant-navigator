@@ -1,0 +1,51 @@
+rules_version = '2';
+
+// Reference data flows one direction only: Firestore -> client.
+// No client write path exists anywhere in this ruleset. Seeding and admin
+// tooling use the Admin SDK, which bypasses rules. Design doc §5.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Public read-only reference data.
+    match /supplemental_trials/{trialId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Not public: this is the project's own curated research (real
+    // organizations, contact info, verification work), unlike
+    // supplemental_trials, which just mirrors public registry data. The
+    // client never reads this collection directly — the proxy's
+    // /grants/search route (Admin SDK, bypasses these rules) is the only
+    // path, gated by the site's origin and rate limiting (not App Check since
+    // 2026-10-09, so blocked browsers still get the programs). See
+    // functions/src/index.ts, handleGrantsSearch.
+    match /grants/{grantId} {
+      allow read: if false;
+      allow write: if false;
+    }
+
+    // Aggregate counters (§11). Written only by the proxy via the Admin SDK.
+    // Readable so the public transparency page can show running totals.
+    match /metrics/{counterId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Private-beta feedback (functions/src/betaFeedback.ts): written only
+    // by the proxy, read only with admin access (scripts/betaFeedback.ts).
+    // No browser can read anyone's submission. Covered by the rule below;
+    // named here so nobody opens it up by accident.
+    match /beta_feedback/{id} {
+      allow read, write: if false;
+    }
+    match /beta_searches/{id} {
+      allow read, write: if false;
+    }
+
+    // No patient session data is ever written back. Deny everything else.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

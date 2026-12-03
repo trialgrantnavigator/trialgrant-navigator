@@ -1,0 +1,1097 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<allTrials xmlns="http://www.67bricks.com/isrctn">
+<fullTrial>
+  <trial lastUpdated="2026-09-23T10:16:25.888736725Z" version="21" isPublished="true" publicIdentifierType="isrctn" publicIdentifierCanonical="ISRCTN62918594" publicIdentifierDateAssigned="2026-06-25T15:29:43.155978Z">
+    <isrctn dateAssigned="2026-06-25T15:29:43.155978Z">62918594</isrctn>
+    <trialDescription thirdPartyFilesAcknowledgement="false">
+      <acknowledgment>true</acknowledgment>
+      <title>A Phase I/IIa trial of HMBD-001 in advanced HER3-positive solid tumours</title>
+      <scientificTitle>A Cancer Research UK Phase I/IIa open-label, dose escalation and expansion trial of HMBD-001 (an anti-HER3 monoclonal antibody) given intravenously as a single agent and in combination in patients with advanced HER3-positive solid tumours</scientificTitle>
+      <acronym/>
+      <studyHypothesis>Primary Objectives:
+1.	To propose a recommended dose and schedule for Phase II evaluation (RP2D) of HMBD-001 as a single agent
+2.	To establish the maximum tolerated dose or maximum administered dose of HMBD 001 in patients with advanced HER3 positive solid tumours
+3.	To assess the safety and tolerability profile of HMBD-001 in patients with advanced HER3 positive solid tumours
+4.	To establish a recommended dose and schedule of HMBD-001 to be given with the selected combination agent(s)
+5.	To assess the safety and tolerability profile of HMBD-001 in combination with selected agent(s) in the chosen expansion tumour types
+6.	To evaluate preliminary evidence of anti-tumour activity of HMBD-001 in combination in the chosen expansion tumour types
+
+Secondary Objectives:
+1.	To evaluate the preliminary anti-tumour activity of HMBD-001 when given as a single agent
+2.	To characterise the pharmacokinetic (PK) profile or determine limited PK parameters of HMBD-001 when given as a single agent and in combination
+3.	To evaluate the preliminary anti-tumour activity of HMBD-001 when given as a single agent and in combination
+4.	To determine progression free survival and overall survival in the selected tumour types</studyHypothesis>
+      <plainEnglishSummary>Background and study aims
+This clinical trial is evaluating a drug called HMBD-001, a type of targeted cancer drug called a monoclonal antibody. It works by finding a protein on cancer cells called HER3, which is found in high numbers in some types of cancers including those that contain fusions in a gene called NRG1. By attaching itself to this HER3, it may then work to kill the cancer cells or to stop them from growing. The main aims are to find out the best dose of HMBD-001 that can be given to patients alone and in combination with other anti-cancer agents, more about the potential side effects of HMBD-001 and how they can be treated, and what happens to HMBD-001 inside the body and how it affects cancer cells.
+Part A is a ‘dose escalation’ phase where small groups of patients will receive increasing doses of HMBD-001 on its own (as a single agent) to find the safest dose that best targets cancer cells. 
+Part B is a ‘dose expansion’ phase where larger groups of patients with specific cancer types that are known to have high levels of the protein HER3 or that have a confirmed NRG1 gene fusion will receive the highest doses of HMBD-001 considered to be safe as monotherapy from Part A in combination with other anti-cancer drugs that are already licensed for use. 
+In Part B Arm 1, patients will receive HMBD-001 in combination with enzalutamide. Enzalutamide is a drug used to treat prostate cancer. Prostate cancer is known to be sensitive to androgens (hormones associated with male characteristics), and enzalutamide blocks the action of androgens by limiting the binding of androgens to androgen receptors. This slows the growth of prostate cancer cells and may kill them.
+
+Who can participate?
+Part A: Patients aged 16 years and over with advanced solid tumours or with a NRG1 fusion rearrangement or HER amplification. 
+Part B: Patients aged 18 years and over with metastatic castration-resistant prostate cancer (mCRPC) confirmed as HER3 positive with no PTEN loss or with a NRG1 fusion rearrangement.
+
+What does the study involve?
+There are two parts to this trial, a dose escalation part and a dose expansion part.
+In the dose escalation part of the trial, the first few patients joining have a low dose of HMBD-001. If they don’t have any serious side effects, the next few patients have a higher dose. This process continues until the doctors find the best dose to give to patients to target cancer cells. 
+In the dose expansion part, patients with mCRPC will receive the highest dose of HMBD-001 considered to be safe found in Part A as well as enzalutamide.
+Blood samples will be taken to find out what happens to HMBD-001 in the body and to check how HMBD-001 is working.
+
+What are the possible benefits and risks of participating?
+This is the first time that HMBD-001 is being used in humans. The possible direct benefit is that study drug may help treat the patient's cancer, although the chances of this are unknown. The trial may reveal information which may help improve the treatment for patients with cancer in the future.
+
+The information we have on potential side effects is based on laboratory tests and experience with similar drugs which have been given to patients.
+
+Possible side effects include:
+
+•	feeling or being sick
+•	diarrhoea
+•	changes to your heartbeat
+•	changes to the levels of magnesium or potassium in your blood
+•	a drop in red blood cells causing tiredness and breathlessness
+•	liver changes
+•	skin rash
+•	tiredness (fatigue)
+•	fertility problems
+
+Where is the study run from?
+Cancer Research UK
+
+When is the study starting and how long is it expected to run for?
+The trial started recruiting in November 2021 and completed in September 2025.
+
+Who is funding the study? 
+Cancer Research UK
+
+Who is the main contact?
+Cancer Research UK Centre for Drug Development; drugdev@cancer.org.uk
+
+https://www.cancerresearchuk.org/about-cancer/find-a-clinical-trial/a-trial-of-hmbd-001-for-solid-cancers-that-have-spread</plainEnglishSummary>
+      <primaryOutcomes/>
+      <primaryOutcome>1.	Number of patients who experienced Dose Limiting Toxicities (DLTs) (Part A)
+DLTs graded for severity using the National Cancer Institute (NCI) Common Terminology Criteria for Adverse Events (CTCAE) version (v) 5.0, measured by count of patients per arm. 
+[Time Frame: From first dose onwards until completion of Cycle 1 (28 days)] 
+
+2.	Number of patients who experienced DLTs (Part B Arm 1) 
+DLTs graded for severity using the NCI CTCAE v5.0, measured by count of patients per arm.
+[Time Frame: From first dose of combination therapy onwards until completion of Cycle 1 (28 days)] 
+
+3.	Number of adverse events (AEs) by arm considered to be at least possibly related to HMBD-001 (Part A and Part B Arm 1)
+Number of AEs related to HMBD-001 given as a single agent and in combination with enzalutamide, graded according to NCI CTCAE v5.0. 
+[Time Frame: From the date of written informed consent until the end of the safety follow-up period (maximum [max] 42 weeks per patient)] 
+
+4.	Number of Grade 3, 4 and 5 AEs by arm considered to be at least possibly related to HMBD-001 (Part A and Part B Arm 1) 
+Number of Grade 3, 4 and 5 AEs related to HMBD-001 given as a single agent and in combination with enzalutamide, graded according to NCI CTCAE v5.0. 
+[Time Frame: From the date of written informed consent until the end of the safety follow-up period (max 42 weeks per patient)]
+
+5.	Overall response rate (ORR) within six cycles of HMBD-001 (Part B Arm 1) 
+Proportion of patients who achieve a best response of complete response (CR) or partial response (PR), based on Response Evaluation Criteria in Solid Tumours (RECIST) v1.1 and/or Prostate Cancer Working Group 3 (PCWG3) Criteria as applicable, within six cycles of HMBD-001 in combination with enzalutamide.
+[Time Frame: From baseline radiological disease assessment until 28 days after last dose of HMBD-001 (max 36 weeks per patient)]</primaryOutcome>
+      <secondaryOutcomes/>
+      <secondaryOutcome>1.	ORR within six cycles of HMBD-001 (Part A) 
+Proportion of patients who achieve a best response of CR or PR, based on RECIST v1.1 and/or PCWG3 Criteria as applicable, within six cycles of HMBD-001 monotherapy.
+[Time Frame: From baseline radiological disease assessment until 28 days after last dose of HMBD-001 (max 32 weeks per patient)] 
+
+2.	Maximum observed serum concentration (Cmax) of HMBD-001 (Part A and Part B Arm 1) 
+Cmax of HMBD-001 in serum, analysed via enzyme linked immunosorbent assay (ELISA). Not all patients will be analysed at all timepoints. 
+[Time Frame: Up to 31 timepoints from first dose until 28 days after the last dose of HMBD-001 (max 28 weeks per patient)] 
+
+3.	Minimum observed serum concentration (Cmin) of HMBD-001 (Part A and Part B Arm 1) 
+Cmin of HMBD-001 in serum, analysed via ELISA. Not all patients will be analysed at all timepoints. 
+[Time Frame: Up to 31 timepoints from first dose until 28 days after the last dose of HMBD-001 (max 28 weeks per patient)] 
+
+4.	Area under the serum concentration-time curve (AUC) of HMBD-001 (Part A and Part B Arm 1) 
+AUC of HMBD-001, analysed via ELISA. Not all patients will be analysed at all timepoints. 
+[Time Frame: Up to 31 timepoints from first dose until 28 days after the last dose of HMBD-001 (max 28 weeks per patient)] 
+
+5.	Terminal elimination half-life (t½) of HMBD-001 (Part A and Part B Arm 1)
+t½ of HMBD-001 in serum, analysed via ELISA. Not all patients will be analysed at all timepoints. 
+[Time Frame: Up to 31 timepoints from first dose until 28 days after the last dose of HMBD-001 (max 28 weeks per patient)] 
+
+6.	Steady state volume of distribution of HMBD-001 in serum (Part A and Part B Arm 1)
+Volume of distribution of HMBD-001 in serum at steady state, analysed via ELISA. Not all patients will be analysed at all timepoints. 
+[Time Frame: Up to 31 timepoints from first dose until 28 days after the last dose of HMBD-001 (max 28 weeks per patient)] 
+
+7.	Total body clearance of HMBD-001 (Part A and Part B Arm 1) 
+Total body clearance of HMBD-001 measured in serum, analysed via ELISA. Not all patients will be analysed at all timepoints. 
+[Time Frame: Up to 31 timepoints from first dose until 28 days after the last dose of HMBD-001 (max 28 weeks per patient)] 
+
+8.	ORR within 8 and 16 weeks of commencing HMBD-001 (Part A and Part B Arm 1)
+Proportion of patients achieving a best response of CR or PR, according to RECIST v1.1 and/or PCWG3 Criteria as applicable, within 8 and 16 weeks of commencing HMBD-001 as monotherapy and in combination with enzalutamide.
+ [Time Frame: From baseline radiological disease assessment up to 16 weeks post first HMBD-001 administration (max 24 weeks per patient)] 
+
+9.	Disease control rate within six cycles of HMBD-001 (Part A and Part B Arm 1) 
+Proportion of patients achieving a best response of CR, PR or stable disease (SD), based on RECIST v1.1 and/or PCWG3 Criteria as applicable, within six cycles of HMBD-001 as monotherapy and in combination with enzalutamide. 
+[Time Frame: From baseline radiological disease assessment up to 28 days post last HMBD-001 administration (max 36 weeks per patient)] 
+
+10.	Duration of response (Part A and Part B Arm 1) 
+The median duration in days from the first observation of a CR or PR, according to RECIST v1.1 and/or PCWG3 Criteria as applicable, until either progressive disease (PD) or death from any cause, in patients with a confirmed CR or PR. 
+[Time Frame: From the date of first recorded response until 24 months after the last enrolled patient's first dose of HMBD-001 (max 48 months per patient)] 
+
+11.	Duration of clinical benefit (Part A and Part B Arm 1) 
+The median duration in days from the first administration of HMBD-001 until either PD or death from any cause, in patients who achieve a CR, PR, or SD for at least 24 weeks, according to RECIST v1.1 and/or PCWG3 Criteria as applicable. 
+[Time Frame: From the date of first recorded response until 24 months after the last enrolled patient's first dose of HMBD-001(max 48 months per patient)] 
+
+12.	Progression free survival (Part B Arm 1) 
+The median duration in days from first dose of HMBD-001 to death from any cause or PD according to RECIST v1.1 and/or PCWG3 Criteria as applicable. 
+[Time Frame: From first dose of HMBD-001 until 24 months after the last enrolled patient's first dose of HMBD-001 (max 48 months per patient)] 
+
+13.	Overall survival (Part B Arm 1)
+The median time from first dose of HMBD-001 to death from any cause. 
+[Time Frame: From first dose of HMBD-001 until 24 months after the last enrolled patient's first dose of HMBD-001 (max 48 months per patient)]</secondaryOutcome>
+      <ethicsApprovalRequired>Ethics approval required</ethicsApprovalRequired>
+      <ethicsCommittees>
+	<ethicsCommittee id="c3274b1f-89f9-427c-ba75-c66f3f0956d8" approvalStatus="approved" statusDate="2021-09-09T00:00:00.000Z">
+	  <committeeName>London Surrey Borders Research Ethics Committee</committeeName>
+	  <contactDetails>
+	    <address>Skipton House, 80 London Road</address>
+	    <city>London</city>
+	    <state/>
+	    <country>United Kingdom</country>
+	    <zip>SE1 6LH</zip>
+	    <telephone xmlns:ssb="http://www.67bricks.com/isrctn/functions"/>
+	    <email xmlns:ssb="http://www.67bricks.com/isrctn/functions"/>
+	  </contactDetails>
+	  <committeeReference>21/LO/0477</committeeReference>
+	</ethicsCommittee>
+      </ethicsCommittees>
+    </trialDescription>
+    <externalRefs>
+      <doi>10.1186/ISRCTN62918594</doi>
+      <eudraCTNumber>2020-005891-36</eudraCTNumber>
+      <irasNumber>298897</irasNumber>
+      <clinicalTrialsGovNumber>NCT05057013</clinicalTrialsGovNumber>
+      <protocolSerialNumber>CPMS: 49816, CRUKD/22/002</protocolSerialNumber>
+      <secondaryNumbers>
+	<secondaryNumber id="8562b532-a363-4436-a84d-10354259b06f" numberType="nct" canonicalSecondaryNumber="NCT05057013">NCT05057013</secondaryNumber>
+	<secondaryNumber id="17fa6467-c004-4f5c-8e3e-d5a84682467a" numberType="ctis" canonicalSecondaryNumber="CTIS2020-005891-36-00">2020-005891-36</secondaryNumber>
+	<secondaryNumber id="36d8f496-d5a0-45fc-bb35-7567a58b825d" numberType="iras" canonicalSecondaryNumber="IRAS298897">298897</secondaryNumber>
+	<secondaryNumber id="ab8b22a7-fc99-4555-aed3-770b3c4a3b35" numberType="cpms" canonicalSecondaryNumber="CPMS49816">49816</secondaryNumber>
+	<secondaryNumber id="2838db7c-b732-42aa-be0f-b497dea1a79e" numberType="Protocol serial number">CRUKD/22/002</secondaryNumber>
+      </secondaryNumbers>
+    </externalRefs>
+    <trialDesign>
+      <studyDesign/>
+      <primaryStudyDesign>Interventional</primaryStudyDesign>
+      <interventionalTrialDesign>
+	<allocation>Non-randomized controlled trial</allocation>
+	<masking>Open (masking not used)</masking>
+	<control>Active</control>
+	<assignment>Parallel</assignment>
+	<purposes>
+	  <purpose>Treatment</purpose>
+	</purposes>
+      </interventionalTrialDesign>
+      <secondaryStudyDesign>Not applicable</secondaryStudyDesign>
+      <trialTypes>
+	<trialType>Treatment</trialType>
+      </trialTypes>
+      <overallEndDate>2025-09-10T00:00:00.000Z</overallEndDate>
+    </trialDesign>
+    <participants>
+      <recruitmentCountries>
+	<country>United Kingdom</country>
+	<country>England</country>
+      </recruitmentCountries>
+      <trialCentres>
+	<trialCentre id="04931bfa-220c-41d1-b430-571b00c4e299">
+	  <name>Royal Marsden NHS Foundation Trust</name>
+	  <address>-</address>
+	  <city>London</city>
+	  <state/>
+	  <country>England</country>
+	  <zip>SM2 5PT</zip>
+	</trialCentre>
+	<trialCentre id="c287dcb9-9117-440d-ac67-2bb09a8164ef">
+	  <name>Churchill Hospital</name>
+	  <address>-</address>
+	  <city>Oxford</city>
+	  <state/>
+	  <country>England</country>
+	  <zip>OX3 7LE</zip>
+	</trialCentre>
+	<trialCentre id="0944751b-4cc4-4868-b1d6-ffd96702e336">
+	  <name>Freeman Hospital</name>
+	  <address>-</address>
+	  <city>Newcastle</city>
+	  <state/>
+	  <country>England</country>
+	  <zip>NE7 7DN</zip>
+	</trialCentre>
+	<trialCentre id="ae1d5b21-b082-444b-a6b4-d4071f62b07e">
+	  <name>The Christie NHS Foundation Trust</name>
+	  <address>-</address>
+	  <city>Manchester</city>
+	  <state/>
+	  <country>England</country>
+	  <zip>M20 4BX</zip>
+	</trialCentre>
+      </trialCentres>
+      <participantTypes>
+	<participantType>Patient</participantType>
+      </participantTypes>
+      <healthyVolunteersAllowed>false</healthyVolunteersAllowed>
+      <inclusion>1.	Written (signed and dated) informed consent and be capable of co-operating with HMBD-001 administration and follow-up. 
+
+2.	Part A: Monotherapy Dose Escalation 
+Histologically confirmed advanced or metastatic solid tumours resistant or refractory to conventional treatment, or for which no conventional therapy exists or is not considered appropriate by the Investigator or is declined by the patient. 
+Patients with tumour types known to overexpress HER3 including: 
+• Bladder cancer 
+• Triple negative breast cancer 
+• Castration-resistant prostate cancer 
+• Cervical cancer 
+• RAS wild type colorectal cancer 
+• Endometrial cancer 
+• Gastric cancer 
+• Hepatocellular carcinoma 
+• Melanoma 
+• Non-small cell lung cancer  
+• Oesophageal cancer 
+• Ovarian cancer 
+• Pancreatic cancer 
+• Squamous cell cancers of the head and neck 
+
+Patients with a confirmed existing NRG1 fusion rearrangement or HER amplification will also be considered eligible. 
+
+Part B Arm 1: HMBD-001 and Enzalutamide Combination 
+• Histologically confirmed metastatic castration-resistant prostate adenocarcinoma without neuroendocrine differentiation or small-cell features
+• Serum testosterone concentration ≤50 ng/dL sustained by medical or surgical castration 
+• Patients must have progressive disease prior to study enrolment. 
+• PSA at screening &gt;1 ng/mL 
+• Confirmed high HER3 expression 
+• Absence of PTEN loss 
+• Patients with confirmed existing NRG1 fusion rearrangement will also be considered eligible.
+
+3.	Life expectancy of at least 12 weeks. 
+4.	Eastern Cooperative Oncology Group performance status of 0 or 1. 
+5.	Haematological and biochemical indices within the protocol specified ranges. 
+6.	Patients with advanced prostate cancer must have castrate levels of testosterone and have received a next generation hormonal agent (at least one of abiraterone, enzalutamide, apalutamide or darolutamide). 
+7.	Part A: Aged 16 years or over at the time consent is given. 
+8.	Part B Arm 1: Aged 18 years or over at the time consent is given.</inclusion>
+      <ageRange>Mixed</ageRange>
+      <lowerAgeLimit unit="years" value="16.0">16 Years</lowerAgeLimit>
+      <upperAgeLimit unit="years" value="110.0">110 Years</upperAgeLimit>
+      <gender>All</gender>
+      <targetEnrolment>81</targetEnrolment>
+      <totalFinalEnrolment>25</totalFinalEnrolment>
+      <exclusion>1.	Radiotherapy (except for palliative reasons), chemotherapy, endocrine therapy (with the exceptions of life-long hormone suppression such as luteinising hormone-releasing hormone [LHRH] agents in prostate cancer and patients that are being re-screened for the trial who are continuing to receive enzalutamide, having previously responded to enzalutamide during Cycle 0), immunotherapy or investigational medicinal products (IMPs) during the previous 4 weeks before first dose of IMP.
+2.	Patients with ongoing toxic manifestations of previous treatments greater than NCI CTCAE Grade 1. Exceptions apply. 
+3.	Patients with symptomatic brain or leptomeningeal metastases should be excluded. Exceptions apply. 
+4.	Women of child-bearing potential (or are already pregnant or lactating). Exceptions apply. 
+5.	Male patients with partners of child-bearing potential. Exceptions apply. 
+6.	Major surgery from which the patient has not yet recovered. 
+7.	At high medical risk because of non-malignant systemic disease including active uncontrolled infection. 
+8.	Known to be serologically positive for hepatitis B, hepatitis C or human immunodeficiency virus infection. Patients with previous hepatitis C exposure but no current infection are eligible to participate.
+9.	Known or suspected hypersensitivity reaction to previous biological therapy that in the opinion of the Investigator is a contraindication for their participation in this study.
+10.	Concurrent congestive heart failure, prior history of ≥ Class II cardiac disease (New York Heart Association), clinically significant cardiac ischaemia or clinically significant cardiac arrhythmia. Patients with significant cardiovascular disease as defined in the protocol are excluded. 
+11.	Active autoimmune disease. Exceptions apply. 
+12.	Patients receiving doses of prednisolone 10 mg daily (or equipotent doses of other corticosteroids) within 7 days prior to the first dose of study drug are not eligible unless administered as pre-medication. 
+13.	Patients having received a live vaccination within 4 weeks prior to first dose of HMBD-001. 
+14.	Is a patient or plans to participate in another interventional clinical trial, whilst taking part in this Phase 1/2a trial of HMBD-001. Participation in an observational trial or interventional clinical trial which does not involve administration of an IMP and which would not place an unacceptable burden on the patient in the opinion of the Investigator and Medical Advisor would be acceptable. 
+15.	Any other condition which in the Investigator’s opinion would not make the patient a good candidate for the clinical trial. 
+16.	Current or prior malignancy which could affect safety or efficacy assessment of the IMP or compliance with the protocol or interpretation of results. Patientts with curatively-treated non-melanoma skin cancer, non-muscle-invasive bladder cancer, or carcinomas-in-situ are generally eligible. 
+
+Part B Arm 1: HMBD-001 and Enzalutamide Combination.
+17.	Patients receiving warfarin or coumarin-like anti-coagulants.
+18.	History of seizures or other risk factors for the development of seizures e.g. prior history of stroke, brain injury, brain metastases, leptomeningeal disease. 
+19.	Patients with hypersensitivity to enzalutamide or any of the excipients. 
+20.	Patients who have received prior enzalutamide or other next generation hormonal agent that has been stopped due to toxicities or intolerance or required a dose reduction during administration due to toxicity or intolerance.</exclusion>
+      <recruitmentStart>2021-10-07T00:00:00.000Z</recruitmentStart>
+      <recruitmentEnd>2024-08-19T00:00:00.000Z</recruitmentEnd>
+      <recruitmentStartStatusOverride/>
+      <recruitmentStatusOverride/>
+    </participants>
+    <conditions>
+      <condition>
+	<description>Bladder Cancer
+Triple Negative Breast Cancer 
+Castration-resistant Prostate Cancer (metastatic) 
+Cervical Cancer
+RAS Wild Type Colorectal Cancer 
+Endometrial Cancer 
+Gastric Cancer 
+Hepatocellular Carcinoma 
+Melanoma 
+Non-small Cell Lung Cancer
+Oesophageal Cancer 
+Ovarian Cancer
+Pancreatic Cancer 
+Squamous Cell Cancers of the Head and Neck</description>
+	<diseaseClass1>Cancer</diseaseClass1>
+	<diseaseClass2/>
+      </condition>
+    </conditions>
+    <interventions>
+      <intervention>
+	<description>This is an open label, multi-centre, first in human, Phase I/IIa adaptive design trial with initial single patient intrapatient dose escalation followed by inter-patient dose escalation to determine the recommended Phase II dose (RP2D) of HMBD-001 as a single agent.
+
+The clinical trial's two parts consist of: Part A (the dose escalation phase), and Part B (the dose expansion phase).
+
+In Part A, patients with advanced solid tumours will receive HMBD-001 diluted in 0.9% sodium chloride, administered once a week as a 120-minute intravenous (IV) infusion. The starting dose will be 150 mg. Each cycle of HMBD-001 will consist of 
+
+28 days with no break in between and patients may continue for up to six cycles. If the patient is showing benefit, they may continue beyond six cycles.
+
+In Part B, patients with metastatic castration-resistant prostate cancer (mCRPC) confirmed as HER3 positive with no PTEN loss or with a NRG1 fusion rearrangement will receive the HMBD-001 recommended Phase 2 dose (RP2D) as determined in Part A, diluted in 0.9% sodium chloride and administered once a week as a 120-minute IV infusion, in combination with enzalutamide administered at a fixed dose of 160 mg once daily, in 28-day cycles with no break between cycles. Prior to commencing combination therapy, patients may receive one 28-day cycle of enzalutamide monotherapy to confirm that their disease does not respond to enzalutamide alone. HMBD-001 may be administered for up to six cycles; enzalutamide may be continued until disease progression or unacceptable toxicity.</description>
+	<interventionType>Drug</interventionType>
+	<phase>Phase I/II</phase>
+	<drugNames>HMBD-001</drugNames>
+      </intervention>
+    </interventions>
+    <results>
+      <ipdSharingStatement>Data from this trial and the final clinical study protocol will be submitted to a public registry and will be available immediately following publication, with no end date. Individual deidentified patient data that underlie the results reported will be shared with researchers whose proposed use of the data is approved by a review committee of the Sponsor. All requests made within 5 years from the end of trial will be considered; requests made subsequently will be considered where possible. Requests should be submitted to drugdev@cancer.org.uk.</ipdSharingStatement>
+      <dataPolicies>
+	<dataPolicy>Available on request</dataPolicy>
+      </dataPolicies>
+      <publicationDetails/>
+      <publicationStage>Results</publicationStage>
+      <basicReport>Basic results see attached file ISRCTN62918594_BasicResults_12Aug2026.pdf (added 01/09/2026)</basicReport>
+      <plainEnglishReport/>
+    </results>
+    <outputs>
+      <output id="1adafa8f-4407-4bbc-8aeb-3d8fd3ab0449" outputType="basicresults" artefactType="LocalFile" dateCreated="2026-08-12T00:00:00.000Z" dateUploaded="2026-09-01T00:00:00.000Z" peerReviewed="false" patientFacing="false" createdBy="">
+	<localFile fileId="05eff96a-5483-44b1-9990-40e0b9b13da8" originalFilename="ISRCTN62918594_BasicResults_12Aug2026.pdf" downloadFilename="ISRCTN62918594_BasicResults_12Aug2026.pdf" version="" mimeType="application/pdf" length="430405" md5sum="2fa71efacf1cb0b504b2f9eec11f6715"/>
+	<description/>
+	<productionNotes/>
+      </output>
+      <output id="2097ad44-df20-4d7f-8361-e7095ead788c" outputType="plainenglishresults" artefactType="ExternalLink" dateCreated="2026-09-09T00:00:00.000Z" dateUploaded="2026-09-23T00:00:00.000Z" peerReviewed="false" patientFacing="true" createdBy="">
+	<externalLink url="https://www.cancerresearchuk.org/about-cancer/find-a-clinical-trial/a-trial-of-hmbd-001-for-solid-cancers-that-have-spread"/>
+	<description/>
+	<productionNotes/>
+      </output>
+      <output id="163d9aee-a825-45bc-9de8-973fdea3dd0e" outputType="protocolfile" artefactType="LocalFile" dateCreated="2026-08-04T00:00:00.000Z" dateUploaded="2026-09-01T00:00:00.000Z" peerReviewed="false" patientFacing="false" createdBy="">
+	<localFile fileId="e412df5f-718c-441e-b2cf-ddd290769329" originalFilename="ISRCTN62918594_Protocol_V7.0_04Aug2026.pdf" downloadFilename="ISRCTN62918594_Protocol_V7.0_04Aug2026.pdf" version="7.0" mimeType="application/pdf" length="4520080" md5sum="ab7c0821c9e7cd0382d06b402724ae29"/>
+	<description/>
+	<productionNotes/>
+      </output>
+    </outputs>
+    <parties xmlns:ssb="http://www.67bricks.com/isrctn/functions">
+      <funderId>ffeef156-c094-4c52-a8d3-a22c2a7ade0a</funderId>
+      <contactId>41c66c04-3ce0-4eb9-add8-090592ec2947</contactId>
+      <contactId>c2dd8cf0-1b7d-4a86-b847-05da1ec5bc13</contactId>
+      <contactId>0b1c5226-42c9-4d52-9638-c082bb04aef5</contactId>
+      <sponsorId>69a1ab93-7d0c-4f79-ae62-790c46e4948b</sponsorId>
+    </parties>
+    <miscellaneous xmlns:ssb="http://www.67bricks.com/isrctn/functions">
+      <ipdSharingPlan>Yes</ipdSharingPlan>
+    </miscellaneous>
+    <attachedFiles>
+      <attachedFile downloadUrl="https://www.isrctn.com/editorial/retrieveFile/05eff96a-5483-44b1-9990-40e0b9b13da8/48796">
+	<description>Basic results</description>
+	<name>ISRCTN62918594_BasicResults_12Aug2026.pdf</name>
+	<id>05eff96a-5483-44b1-9990-40e0b9b13da8</id>
+	<public>true</public>
+	<mimeType>application/pdf</mimeType>
+	<length>430405</length>
+	<md5sum>2fa71efacf1cb0b504b2f9eec11f6715</md5sum>
+      </attachedFile>
+      <attachedFile downloadUrl="https://www.isrctn.com/editorial/retrieveFile/e412df5f-718c-441e-b2cf-ddd290769329/48796">
+	<description>Protocol file</description>
+	<name>ISRCTN62918594_Protocol_V7.0_04Aug2026.pdf</name>
+	<id>e412df5f-718c-441e-b2cf-ddd290769329</id>
+	<public>true</public>
+	<mimeType>application/pdf</mimeType>
+	<length>4520080</length>
+	<md5sum>ab7c0821c9e7cd0382d06b402724ae29</md5sum>
+      </attachedFile>
+    </attachedFiles>
+  </trial>
+  <contact id="41c66c04-3ce0-4eb9-add8-090592ec2947">
+    <title>Prof</title>
+    <forename>Johann</forename>
+    <surname>De Bono</surname>
+    <orcid/>
+    <contactTypes>
+      <contactType>Principal investigator</contactType>
+    </contactTypes>
+    <contactDetails>
+      <address>Royal Marsden NHS Foundation Trust</address>
+      <city>Surrey</city>
+      <state/>
+      <country>United Kingdom</country>
+      <zip>SM2 5PT</zip>
+      <telephone xmlns:ssb="http://www.67bricks.com/isrctn/functions">+44 0208 722 4029</telephone>
+      <email xmlns:ssb="http://www.67bricks.com/isrctn/functions">Johann.DeBono@icr.ac.uk</email>
+    </contactDetails>
+    <privacy>Public</privacy>
+  </contact>
+  <contact id="c2dd8cf0-1b7d-4a86-b847-05da1ec5bc13">
+    <title>Mr</title>
+    <forename>Derrick</forename>
+    <surname>Spencer-Briggs</surname>
+    <orcid/>
+    <contactTypes>
+      <contactType>Scientific</contactType>
+    </contactTypes>
+    <contactDetails>
+      <address>2 Redman Place</address>
+      <city>London</city>
+      <state/>
+      <country>United Kingdom</country>
+      <zip>E20 1JQ</zip>
+      <telephone xmlns:ssb="http://www.67bricks.com/isrctn/functions">+44 030 0123 1022</telephone>
+      <email xmlns:ssb="http://www.67bricks.com/isrctn/functions">drugdev@cancer.org.uk</email>
+    </contactDetails>
+    <privacy>Public</privacy>
+  </contact>
+  <contact id="0b1c5226-42c9-4d52-9638-c082bb04aef5">
+    <title>Mrs</title>
+    <forename>Lesley</forename>
+    <surname>McGuigan</surname>
+    <orcid/>
+    <contactTypes>
+      <contactType>Public</contactType>
+    </contactTypes>
+    <contactDetails>
+      <address>2 Redman Place</address>
+      <city>London</city>
+      <state/>
+      <country>United Kingdom</country>
+      <zip>E20 IJQ</zip>
+      <telephone xmlns:ssb="http://www.67bricks.com/isrctn/functions">+44 030 0123 1022</telephone>
+      <email xmlns:ssb="http://www.67bricks.com/isrctn/functions">drugdev@cancer.org.uk</email>
+    </contactDetails>
+    <privacy>Public</privacy>
+  </contact>
+  <sponsor id="69a1ab93-7d0c-4f79-ae62-790c46e4948b">
+    <organisation>Cancer Research UK</organisation>
+    <sponsorType>Charity</sponsorType>
+    <rorId>https://ror.org/054225q67</rorId>
+    <commercialStatus>Non-commercial</commercialStatus>
+  </sponsor>
+  <funder id="ffeef156-c094-4c52-a8d3-a22c2a7ade0a">
+    <name>Cancer Research UK</name>
+  </funder>
+</fullTrial>
+<fullTrial>
+  <trial lastUpdated="2025-06-11T13:34:25.852582866Z" version="91" isPublished="true" publicIdentifierType="isrctn" publicIdentifierCanonical="ISRCTN53212600" publicIdentifierDateAssigned="2023-03-31T13:27:20.279231Z">
+    <isrctn dateAssigned="2023-03-31T13:27:20.279231Z">53212600</isrctn>
+    <trialDescription thirdPartyFilesAcknowledgement="false">
+      <acknowledgment>true</acknowledgment>
+      <title>Trial to investigate if the addition of two novel immunotherapy agents in combination with a chemotherapy agent can reduce the size of the cancer and how long they can delay the growth of the cancer in patients with metastatic pancreatic cancer.</title>
+      <scientificTitle>PRIMUS-006: A phase II trial of gemcitabine, pembrolizumab and IMM-101 as first-line treatment in patients with metastatic pancreatic cancer</scientificTitle>
+      <acronym>PRIMUS 006</acronym>
+      <studyHypothesis>To determine the objective response rates of gemcitabine in combination with IMM-101 and pembrolizumab in patients with metastatic pancreatic cancer
+1. To explore the safety and tolerability of this regimen in patients with metastatic pancreatic cancer 
+2. To describe the Duration of Response, Progression – Free Survival (PFS), Disease Control Rate (DCR), and Overall Survival (OS) of patients with metastatic pancreatic cancer treated with this combination</studyHypothesis>
+      <plainEnglishSummary>Background and study aims
+The prognosis for patients with advanced pancreatic cancer (when potentially curative surgery is not a possibility) is extremely poor, with most patients dying within one year of diagnosis or earlier. Combinations of two or three chemotherapy agents are the standard of care for metastatic pancreatic cancer patients with good performance status only, due to the potential side effects. However, almost 50% of the patients presenting with advanced disease have lower performance status and have limited options in terms of active treatment, which is in general single agent chemotherapy such as gemcitabine or 5-FU. Even then this offers modest benefits with the trade-off of the limited quality of life for patients. Due to this, a large proportion of patients in this category end up receiving the best supportive care only. In addition, this subgroup of patients is traditionally poorly served in the clinical trial setting as they are excluded due to lower performance status. Therefore, novel tolerable combination therapies are urgently needed for these patients. Despite the early success of novel agents that “modulate” the immune system (immunotherapy) to fight cancers such as melanoma and lung, the results for the single-agent approach in pancreatic cancer has been disappointing to date. The main aim of the study will be to determine how much this drug combination reduces the size and how long it can delay the growth of cancer.
+
+Who can participate?
+Up to 50 patients with metastatic pancreatic ductal adenocarcinoma will be treated in the study from approximately 25 hospital sites in the UK.
+
+What does the study involve?
+This study will be testing the effects of two novel immunotherapy agents that work together to “re-wire” the immune system to fight cancer cells, IMM-101 and pembrolizumab in combination with gemcitabine.
+
+What are the possible benefits and risks of participating?
+There may or may not be direct medical benefits to patients from taking part in this study. A potential benefit is that patients may respond well to the study treatment and their cancer may be controlled for longer. The study may also provide information on the treatment of pancreatic cancer which will benefit others in the future. Patients who agree to take part in this study may benefit from closer monitoring and regular contact with the study team, as they will have extra scans and blood tests. Participants will give written informed consent. The patient information sheet will outline all potential risks and burdens associated with trial participation. The main risks are the potential side -effects of the drug treatments which include: low white blood cells, decrease in platelets, anaemia, nausea and sickness, hair loss, diarrhoea, constipation, skin rash, feeling tired, pain in muscles and bones, and fever.
+Patients will be seen regularly during the study to make sure they are tolerating the study treatment. All participants in the trial will be closely monitored for side effects and, where required, additional treatment may be given to control any side effects that develop. Participants will be advised they can stop the trial at any time if they feel the side effects are a problem to them.
+There may be pain/discomfort experienced at the time of taking blood samples.
+Although some additional blood samples are being collected from patients in the study, these are scheduled to be taken when patients would be attending the hospitals to avoid additional visits for patients.
+Overall the potential inconvenience and adverse effects are thought to be balanced by the potential benefit that participants may gain from receiving treatment in this trial.
+
+Where is the study run from? 
+Glasgow Clinical Trials Unit, The University of Glasgow (UK)
+
+When is the study starting and how long is it expected to run for?
+March 2023 to December 2026
+
+Who is funding the study?
+Immodulon Therapeutics Ltd (UK)
+Merck Sharp and Dohme (UK)
+
+Who is the main contact?
+Karen Carty (Project Manager), karen.carty@glasgow.ac.uk (UK)
+
+https://www.cancerresearchuk.org/about-cancer/find-a-clinical-trial/a-trial-looking-at-gemcitabine-pembrolizumab-and-imm-101-for-pancreatic-cancer-primus-006</plainEnglishSummary>
+      <primaryOutcomes/>
+      <primaryOutcome>The proportion of patients achieving an objective response, defined by RECIST 1.1, measured using CT scans for radiological assessment of disease until disease progression at baseline, 6 weekly (eg., weeks 6, 12, 18, 24, 30, 36, 42 and 48) during year 1 of treatment then 12 weekly during the second year of treatment and until progression after discontinuation of study treatment for reasons other than disease progression.</primaryOutcome>
+      <secondaryOutcomes/>
+      <secondaryOutcome>1. Evaluation of safety and tolerability of gemcitabine in combination with IMM-101 and pembrolizumab, (Occurrence and frequency of grade 1-5 adverse events) measured using NCI-CTCAE Version 5.0 during combination treatment and for up to at least 30 days after the last dose of study therapies. In addition, immune-mediated adverse events that occur up to 90 days after the last dose of pembrolizumab will also be recorded.
+2. Evaluation of progression-free survival (PFS), disease control rate (DCR) and overall survival (OS) rates of gemcitabine in combination with IMM-101 and pembrolizumab; PFS and DCR are defined by RECIST V1.1. and measured using CT scans for radiological assessment of disease until disease progression at baseline, 6 weekly (eg., weeks 6, 12, 18, 24, 30, 36, 42 and 48) during year 1 of treatment then 12 weekly during the second year of treatment and until progression after discontinuation of study treatment for reasons other than disease progression. OS is assessed every 3 months after discontinuation of study treatment.</secondaryOutcome>
+      <ethicsApprovalRequired>Old ethics approval format</ethicsApprovalRequired>
+      <ethicsCommittees/>
+      <ethicsApproval>Approved 22/09/2023, North East - Newcastle &amp; North Tyneside 2 Research Ethics Committee (NHSBT Newcastle Blood Donor Centre, Holland Drive, Newcastle upon Tyne, Newcastle, NE2 4NQ, United Kingdom; +44 (0)207 104 8086; NewcastleNorthTyneside2.REC@hra.nhs.uk), ref: 23/NE/0079</ethicsApproval>
+    </trialDescription>
+    <externalRefs>
+      <doi>10.1186/ISRCTN53212600</doi>
+      <eudraCTNumber>2020-004701-31</eudraCTNumber>
+      <irasNumber>1005296</irasNumber>
+      <clinicalTrialsGovNumber/>
+      <protocolSerialNumber>PRIMUS006-2022</protocolSerialNumber>
+      <secondaryNumbers>
+	<secondaryNumber id="a85ebca9-0641-46b0-9109-61bda5689b12" numberType="ctis" canonicalSecondaryNumber="CTIS2020-004701-31-00">2020-004701-31</secondaryNumber>
+	<secondaryNumber id="279a2c56-d2e4-4565-9ce5-df0ad58d9d5c" numberType="iras" canonicalSecondaryNumber="IRAS1005296">1005296</secondaryNumber>
+	<secondaryNumber id="d6516d24-d404-4b6e-904f-84b3f589428c" numberType="Protocol serial number">PRIMUS006-2022</secondaryNumber>
+      </secondaryNumbers>
+    </externalRefs>
+    <trialDesign>
+      <studyDesign>Interventional study</studyDesign>
+      <primaryStudyDesign>Interventional</primaryStudyDesign>
+      <secondaryStudyDesign>Non randomised study</secondaryStudyDesign>
+      <trialTypes>
+	<trialType>Treatment</trialType>
+      </trialTypes>
+      <overallStatusOverride>Stopped</overallStatusOverride>
+      <reasonAbandoned>Lack of staff/facilities/resources</reasonAbandoned>
+      <overallEndDate>2026-12-01T00:00:00.000Z</overallEndDate>
+    </trialDesign>
+    <participants>
+      <recruitmentCountries>
+	<country>United Kingdom</country>
+	<country>England</country>
+	<country>Scotland</country>
+      </recruitmentCountries>
+      <trialCentres>
+	<trialCentre id="7a5ef77a-b813-4f6b-a1f8-aed326a05288">
+	  <name>Beatson West of Scotland Cancer Centre</name>
+	  <address>1053 Great Western Road</address>
+	  <city>Glasgow</city>
+	  <state/>
+	  <country>United Kingdom</country>
+	  <zip>G12 0YN</zip>
+	  <rtsId>G517H@2.16.840.1.113883.2.1.3.8.2.16.2</rtsId>
+	</trialCentre>
+	<trialCentre id="17376d2d-a39f-4844-b60d-b2793227f4ef">
+	  <name>Christie Hospital</name>
+	  <address>Wilmslow Road</address>
+	  <city>Manchester</city>
+	  <state/>
+	  <country>United Kingdom</country>
+	  <zip>M20 4BX</zip>
+	  <rtsId>RM582@2.16.840.1.113883.2.1.3.2.4.18.48</rtsId>
+	</trialCentre>
+	<trialCentre id="7af95a80-7a7d-4ad7-8711-9fc0381da095">
+	  <name>Addenbrookes Hospital</name>
+	  <address>Hills Road</address>
+	  <city>Cambridge</city>
+	  <state/>
+	  <country>United Kingdom</country>
+	  <zip>CB2 0QQ</zip>
+	</trialCentre>
+	<trialCentre id="b7185615-e944-43e3-a158-fa22d90c9b2d">
+	  <name>Bristol Haematology and Oncology Centre</name>
+	  <address>Horfield Road</address>
+	  <city>Bristol</city>
+	  <state/>
+	  <country>United Kingdom</country>
+	  <zip>BS2 8ED</zip>
+	</trialCentre>
+	<trialCentre id="1c19002e-225c-433d-91e0-2fba9dfa446c">
+	  <name>Castle Hill Hospital</name>
+	  <address>Castle Road</address>
+	  <city>Cottingham</city>
+	  <state/>
+	  <country>United Kingdom</country>
+	  <zip>HU16 5JQ</zip>
+	</trialCentre>
+	<trialCentre id="e843a6d8-f1d2-4db2-8ca3-5ca8efa49e0c">
+	  <name>Churchill Hospital</name>
+	  <address>Churchill Hospital
+Old Road
+Headington</address>
+	  <city>Oxford</city>
+	  <state/>
+	  <country>United Kingdom</country>
+	  <zip>OX3 7LE</zip>
+	  <rtsId>RTH02@2.16.840.1.113883.2.1.3.2.4.18.48</rtsId>
+	</trialCentre>
+	<trialCentre id="4d03542a-7f23-4751-9b32-1188fa210386">
+	  <name>Dorset Cancer Centre</name>
+	  <address>Longfleet Road</address>
+	  <city>Dorset</city>
+	  <state/>
+	  <country>United Kingdom</country>
+	  <zip>BH15 2JB</zip>
+	</trialCentre>
+	<trialCentre id="e993c142-6a4c-44e1-9dcc-2a83e061ebd1">
+	  <name>Royal Free Hospital</name>
+	  <address>Pond Street</address>
+	  <city>London</city>
+	  <state/>
+	  <country>United Kingdom</country>
+	  <zip>NW3 2QG</zip>
+	</trialCentre>
+	<trialCentre id="f3a9cab2-4398-446d-94eb-097edfad025b">
+	  <name>Weston Park Hospital</name>
+	  <address>Whitham Road</address>
+	  <city>Sheffield</city>
+	  <state/>
+	  <country>United Kingdom</country>
+	  <zip>S10 2SJ</zip>
+	</trialCentre>
+	<trialCentre id="abb56ebd-4239-4502-8ecf-ac54ed432442">
+	  <name>Queen Elizabeth Hospital</name>
+	  <address>Mindelsohn Way
+Edgbaston</address>
+	  <city>Birmingham</city>
+	  <state/>
+	  <country>United Kingdom</country>
+	  <zip>B15 2GW</zip>
+	</trialCentre>
+      </trialCentres>
+      <participantTypes>
+	<participantType>Patient</participantType>
+      </participantTypes>
+      <inclusion>The principal inclusion criteria are noted below:
+1. Patients aged &gt; or = 18 years for age
+2. Patient has given written informed consent to participate in the trial
+3. Histologically or cytologically confirmed metastatic pancreatic ductal adenocarcinoma or its variants
+4. Patient has been enrolled in the Precision-Panc Master Protocol and their tissue has been deemed suitable for NGS analysis
+5. No prior systemic anti-cancer therapy for metastatic pancreatic cancer. Patients may have received prior pre-, peri-, or post-operative systemic anti-cancer therapy for operable disease with curative intent provided that the last dose of systemic anti-cancer therapy was completed &gt; 6 months before the recurrent disease was documented
+6. ECOG performance status 1, but not sufficiently fit to potentially tolerate treatment with a combination treatment regimen consisting of two or more cytotoxic chemotherapy agents in the opinion of the investigator
+7. Measurable disease by RECIST 1.1 
+8. Estimated life expectancy &gt; 3 months
+9. Adequate haematological and biochemical function
+10. Willingness to comply with study procedures including administration of study therapies
+11. Females of childbearing potential must have a negative pregnancy test within 72 hours of the first dose of study treatment and agree to use highly effective contraceptive measures during the study and for 6 months after the last administration of the study drug
+12. Male patients with partners of childbearing potential must agree to use highly effective contraceptive measures during the study and for 6 months after the last administration of the study drug
+13. Patients with a history of HCV infection are eligible for the study if HCV viral load is undetectable at screening. Patients who have been treated for HCV infection must have completed curative anti-viral therapy at least 4 weeks before registration to the trial.
+14. Patients who are hepatitis B positive will be eligible as long as they meet the following criteria:
+14.1. Patients who are HBsAg positive are eligible if they have received HBV antiviral therapy for at least 4 weeks and have an undetectable HBV viral load before registration to the trial
+14.2. Patients should remain on anti-viral therapy throughout study treatment and follow local guidelines for HBV anti-viral therapy post-completion of study treatment</inclusion>
+      <ageRange>Adult</ageRange>
+      <lowerAgeLimit unit="years" value="18.0">18 Years</lowerAgeLimit>
+      <gender>All</gender>
+      <targetEnrolment>50</targetEnrolment>
+      <totalFinalEnrolment>0</totalFinalEnrolment>
+      <exclusion>The principal exclusion criteria are noted below:
+1. Pregnant or breast-feeding women.
+2. Patients with cardiovascular disease defined as Stage II to IV congestive heart failure (CHF) as determined by the New York Heart Association (NYHA) classification system, or history of myocardial infarction (MI), or cardiac arrhythmia associated with haemodynamic instability, or unstable angina, or cerebral vascular accident, or transient ischemia, if any have occurred within the previous 12 months prior to study treatment.
+3. Any other serious medical or psychiatric disorder that would be, in the opinion of the investigator, a contra-indication to either the trial procedures or to therapy with gemcitabine, IMM-101 or pembrolizumab.
+4. Any prior therapy with IMM-101 or an immune checkpoint inhibitor.
+5. Major surgery within 28 days of starting study treatment and patients must have recovered from any effects of major surgery.
+6. Patients with a known hypersensitivity to gemcitabine, IMM-101, or pembrolizumab or any of the excipients of the products, including patients who have previously experienced an allergic reaction to any mycobacterial product.
+7. Current or prior use of immunosuppressive medication within 14 days before the first dose of IMM-101 or pembrolizumab. The following are exceptions to this criterion:
+7.1. Intranasal, inhaled, or topical steroids; or local steroid injections (e.g., intra-articular injection)
+7.2. Systemic corticosteroids at physiologic doses not to exceed 10 mg/day of prednisolone or equivalent
+7.3. Steroids as premedication for hypersensitivity reactions (e.g., CT scan premedication) and chemotherapy-induced nausea and vomiting
+8. History of allogenic organ transplant.
+9. Previous severe or life-threatening skin adverse reaction with other immune-stimulatory anticancer agents.
+10. Active autoimmune disorders, or prior documented severe autoimmune or inflammatory disorders requiring immunosuppressive treatment in the last 2 years (including inflammatory bowel disease [e.g., colitis, Crohn’s disease], diverticulitis with the exception of diverticulosis, coeliac disease, irritable bowel syndrome, or other serious gastrointestinal chronic conditions associated with diarrhoea); systemic lupus erythematosus; Wegener syndrome (granulomatosis with polyangiitis), Graves’ disease; rheumatoid arthritis, hypophysitis, uveitis or other evidenced autoimmune disorders. The following are exceptions to this criterion:
+10.1. Patients with vitiligo or alopecia
+10.2. Diabetes mellitus type I or resolved childhood asthma/atopy
+10.3. Patients with hypothyroidism (e.g., following Hashimoto syndrome) stable on hormone replacement
+10.4. Any chronic skin condition that does not require systemic therapy
+10.5. Patients with coeliac disease controlled by diet alone
+11. History of (non-infectious) interstitial lung disease or pneumonitis that required steroids or current pneumonitis.
+12. Patients with an active infection requiring systemic therapy.
+13. Concurrent active Hepatitis B (defined as HBsAG positive and/or detectable HBV/DNA) or Hepatitis C virus (defined as anti-HCV Ab positive and detectable HCV RNA) infection.
+14. History of (non-infectious) interstitial lung disease or pneumonitis that required steroids or current pneumonitis.
+15. Patients with an active infection requiring systemic therapy.
+16. Receipt of the last dose of an approved (marketed) anticancer therapy (chemotherapy, targeted therapy, biologic therapy, monoclonal antibodies, etc.) or radiotherapy within 28 days or 5 half-lives, whichever is the longest, prior to the first dose of study treatment.
+17. Received prior radiotherapy within 2 weeks of the start of the study intervention. Participants must have recovered from all radiation-related toxicities, not require corticosteroids, and not have had radiation pneumonitis. A 1-week washout is permitted for palliative radiation (≤2 weeks of radiotherapy) to non-CNS disease.
+18. Other malignancy within 3 years except for non-invasive malignancies such as cervical carcinoma in situ, non-melanoma carcinoma of the skin, or ductal carcinoma in situ of the breast that has/have been surgically cured or treated/biochemically-stable, organ-confined prostate cancer (patients can remain on treatment for this indication as long as not contraindicated with study treatment).
+19. Receipt of a live attenuated vaccine within 30 days prior to the first dose of study therapy.</exclusion>
+      <recruitmentStart>2024-06-17T00:00:00.000Z</recruitmentStart>
+      <recruitmentEnd>2026-06-30T00:00:00.000Z</recruitmentEnd>
+      <recruitmentStartStatusOverride/>
+      <recruitmentStatusOverride>Stopped</recruitmentStatusOverride>
+    </participants>
+    <conditions>
+      <condition>
+	<description>Metastatic pancreatic cancer</description>
+	<diseaseClass1>Cancer</diseaseClass1>
+	<diseaseClass2/>
+      </condition>
+    </conditions>
+    <interventions>
+      <intervention>
+	<description>This study is a single-arm phase II study. All patients registered for the study will receive the study intervention which is the following three drugs in combination: IMM-101, pembrolizumab and gemcitabine. 
+
+Details of the treatment regimen are provided below:
+1. IMM-101: will be administered at a dose of 1mg intra-dermal (ID) between 2 to 7 days before the first cycle of pembrolizumab (MK-3475)/gemcitabine then 1mg ID on day 8 of cycle 1, 1mg on day 1 of cycle 2, 1mg on day 8 of cycle 3 then 1mg on day 8 of each cycle thereafter.
+2. Pembrolizumab (MK-3475): will be administered at a dose of 200mg by IV infusion every 3 weeks starting from cycle 1, day 1.
+3. Gemcitabine: will be administered at a dose of 1000mg/m2 by IV infusion on day 1 and day 8 of every 3 week-cycle starting from cycle 1, day 1.
+
+Treatment will continue for all patients until the patient decides to withdraw, progressive disease, unacceptable toxicity, or at the investigator’s discretion, and up to a maximum of 2 years
+</description>
+	<interventionType>Biological/Vaccine</interventionType>
+	<phase>Phase II</phase>
+	<drugNames>Gemcitabine, pembrolizumab (MK-3475) and IMM-101</drugNames>
+      </intervention>
+    </interventions>
+    <results>
+      <ipdSharingStatement>The datasets generated during and/or analysed during the current study are/will be available upon request from the Clinical Trials Unit (CTU). The CTU is committed to furthering cancer research by sharing de-identified individual-patient data (IPD) from its studies with others in the field who wish to use the data for high-quality science. They are happy to consider proposals from researchers and will share IPD to the maximum extent, subject to individual study constraints relating to:
+1. Ethical approval and informed consent
+2. Contractual and legal obligations
+3. Publication timelines (data will not normally be shared before the publication of the primary results)
+In addition, all proposals will be reviewed for their scientific merit by the CTU and the study Chief Investigator. Only data relevant to the objectives of a particular proposal will be provided. An independent review process will be undertaken in cases of disagreement between the applicant and the CTU/Chief Investigator.
+</ipdSharingStatement>
+      <dataPolicies>
+	<dataPolicy>Available on request</dataPolicy>
+      </dataPolicies>
+      <publicationDetails/>
+      <publicationStage/>
+      <basicReport/>
+      <plainEnglishReport/>
+    </results>
+    <outputs>
+      
+    </outputs>
+    <parties xmlns:ssb="http://www.67bricks.com/isrctn/functions">
+      <funderId>3e134ff7-211a-4b7a-9df2-d4265a7f5e5c</funderId>
+      <funderId>749247f6-410b-4d21-a82a-0d66913dbb6f</funderId>
+      <contactId>b8c0d646-0d46-4782-89dd-3f5e171fc6ba</contactId>
+      <contactId>32ab3145-61e5-4420-bdfe-9453f329adca</contactId>
+      <contactId>c837f2bc-635d-46f5-96fc-82df2375ea0d</contactId>
+      <sponsorId>9c2e04fa-f4a5-4e79-8cc1-09fb6562f6ef</sponsorId>
+    </parties>
+    <miscellaneous xmlns:ssb="http://www.67bricks.com/isrctn/functions">
+      <ipdSharingPlan>Yes</ipdSharingPlan>
+    </miscellaneous>
+    <attachedFiles/>
+  </trial>
+  <contact id="b8c0d646-0d46-4782-89dd-3f5e171fc6ba">
+    <title>Dr</title>
+    <forename>David</forename>
+    <surname>Chang</surname>
+    <orcid/>
+    <contactTypes>
+      <contactType>Principal investigator</contactType>
+    </contactTypes>
+    <contactDetails>
+      <address>Wolfson Wohl Cancer Research Centre
+The University of Glasgow
+Garscube Estate
+Switchback Road</address>
+      <city>Glasgow</city>
+      <state/>
+      <country>United Kingdom</country>
+      <zip>G61 1QH</zip>
+      <telephone xmlns:ssb="http://www.67bricks.com/isrctn/functions">+44) (0)141 3307589 ext 7589</telephone>
+      <email xmlns:ssb="http://www.67bricks.com/isrctn/functions">david.chang@glasgow.ac.uk</email>
+    </contactDetails>
+    <privacy>Public</privacy>
+  </contact>
+  <contact id="32ab3145-61e5-4420-bdfe-9453f329adca">
+    <title>Dr</title>
+    <forename>David</forename>
+    <surname>Chang</surname>
+    <orcid/>
+    <contactTypes>
+      <contactType>Scientific</contactType>
+    </contactTypes>
+    <contactDetails>
+      <address>Wolfson Wohl Cancer Research Centre
+The University of Glasgow
+Garscube Estate
+Switchback Road</address>
+      <city>Glasgow</city>
+      <state/>
+      <country>United Kingdom</country>
+      <zip>G61 1QH</zip>
+      <telephone xmlns:ssb="http://www.67bricks.com/isrctn/functions">+44) (0)141 3307589 ext 7589</telephone>
+      <email xmlns:ssb="http://www.67bricks.com/isrctn/functions">david.chang@glasgow.ac.uk</email>
+    </contactDetails>
+    <privacy>Public</privacy>
+  </contact>
+  <contact id="c837f2bc-635d-46f5-96fc-82df2375ea0d">
+    <title>Mrs</title>
+    <forename>Karen </forename>
+    <surname>Carty</surname>
+    <orcid/>
+    <contactTypes>
+      <contactType>Public</contactType>
+    </contactTypes>
+    <contactDetails>
+      <address>CRUK Glasgow Clinical Trials Unit
+Beatson West of Scotland Cancer Centre
+1053 Great Western Road</address>
+      <city>Glasgow</city>
+      <state/>
+      <country>United Kingdom</country>
+      <zip>G12 OYN</zip>
+      <telephone xmlns:ssb="http://www.67bricks.com/isrctn/functions">+44 (0)141 301 7197</telephone>
+      <email xmlns:ssb="http://www.67bricks.com/isrctn/functions">karen.carty@glasgow.ac.uk</email>
+    </contactDetails>
+    <privacy>Public</privacy>
+  </contact>
+  <sponsor id="9c2e04fa-f4a5-4e79-8cc1-09fb6562f6ef">
+    <organisation>NHS Greater Glasgow and Clyde</organisation>
+    <sponsorType>Hospital/treatment centre</sponsorType>
+    <rorId>https://ror.org/05kdz4d87</rorId>
+    <commercialStatus>Non-commercial</commercialStatus>
+  </sponsor>
+  <funder id="3e134ff7-211a-4b7a-9df2-d4265a7f5e5c">
+    <name>Immodulon Therapeutics Ltd</name>
+  </funder>
+  <funder id="749247f6-410b-4d21-a82a-0d66913dbb6f">
+    <name>Merck Sharp and Dohme</name>
+    <fundRef>http://dx.doi.org/10.13039/100009947</fundRef>
+  </funder>
+</fullTrial>
+<fullTrial>
+  <trial lastUpdated="2026-03-23T10:58:22.83418944Z" version="93" isPublished="true" publicIdentifierType="isrctn" publicIdentifierCanonical="ISRCTN38972074" publicIdentifierDateAssigned="2025-01-29T08:16:23.797878Z">
+    <isrctn dateAssigned="2025-01-29T08:16:23.797878Z">38972074</isrctn>
+    <trialDescription thirdPartyFilesAcknowledgement="false">
+      <acknowledgment>true</acknowledgment>
+      <title>A Phase 1-2 Master Protocol to Study Intravenous ATTR-01 in Adult Participants with Select Epithelial Solid Tumours Under Multiple sub-protocols (ATTEST)</title>
+      <scientificTitle>A Phase 1-2 Master Protocol to Study Intravenous ATTR-01 in Adult Participants with Select Epithelial Solid Tumours Under Multiple Sub-protocols (ATTEST)</scientificTitle>
+      <acronym>ATTEST</acronym>
+      <studyHypothesis>Master protocol primary objectives :
+1. Primary: To evaluate the safety and tolerability of ATTR-01 in participants with select
+epithelial solid tumours.
+2. To evaluate the anti-tumour activity of ATTR-01 in participants with select epithelial solid tumours.
+3. To determine the optimal dose of ATTR-01 for further development of ATTR-01 in participants with select epithelial solid tumours.
+
+Master protocol secondary objectives:
+1. To evaluate the viral persistence and immunogenicity of ATTR-01 in participants with select epithelial solid tumours.	
+2. To further evaluate the anti-tumour activity of ATTR-01 in participants with select epithelial solid tumours.
+
+Objectives may differ per sub-protocol.</studyHypothesis>
+      <plainEnglishSummary>Background and study aims
+This is a Phase 1-2 trial which is testing a new drug called ATTR-01 to find out if it may work to treat different types of cancer. ATTR-01 has not been approved as a medicine by any health authority. 
+
+What is ATTR-01 and how does it work?
+ATTR-01 is a new drug designed to target cancer. ATTR-01 is made from a weakened adenovirus (Ad5). An Ad5 is a common human virus that causes cold like symptoms. Normally, an Ad5 will infect many cells in the body. ATTR-01 has been developed so that it should infect and only replicate (multiplies itself) in cancer cells. The drug is designed so that it does not kill healthy cells. This should make the drug better at killing cancer and cause fewer drug side effects. ATTR-01 is a type of immunotherapy (it stimulates the body’s immune system). ATTR-01 is injected into a patient participants’ blood stream. Once in the blood, ATTR-01 circulates and should infect cancer cells.
+ATTR-01 may kill cancer cells in two ways:
+1. Inside the cancer cell, ATTR-01 may force the cancer cell to make and release a potent (strong) drug. This drug can kill cancer cells by activating the body’s immune system to fight the cancer. 
+2. ATTR-01 may kill cancer cells when the virus replicates (it bursts the cancer cell). 
+
+Who can use ATTR-01?
+ATTR-01 has been developed to bind to a receptor (a type of 'hook') on cancer cells. Not all cancer types have this receptor on their surface. Only people with cancers that usually have this receptor may receive ATTR-01. 
+
+Who can participate?
+Adult patients with solid epithelial tumours who meet the inclusion criteria.
+
+What does the study involve?
+Trial visits will take place at hospitals taking part in the trial. This may require more visits to the hospital than are usual for cancer care, but expenses will be paid for by Accession Therapeutics. A participant may be followed up for up to approximately five years in total. In the last four years, most follow-up can be as phone calls with the trial doctor. Participants can have other cancer treatments after ATTR-01, without having to leave trial follow-up. Participants can withdraw from the trial at any time, without giving any reason. Medical care or legal rights of a participant will not be affected if they choose to withdraw.
+The trial will involve having tests and procedures to check health and find out about the cancer. The tests will include blood and urine samples, tumour biopsies and scans. Participants who receive ATTR-01 will have swabs to see how ATTR-01 leaves the body (mouth and rectal swabs). 
+Accession Therapeutics will collect and use information (data) needed for the trial from the participants medical records and the samples they supply. Participant’s data will be de-identified to protect their privacy (this means data is linked to a unique study code, and not the participant’s actual name). The data that is held by Accession Therapeutics will be safely and securely stored on databases that are managed by it and the companies that work for Accession Therapeutics.
+
+What are the possible benefits and risks of participating?
+This is the first time that ATTR-01 has been tested in humans. It is not yet known if the drug works or what the side effects may be. Participants that receive the drug may have mild cold-like symptoms, similar to receiving a vaccine. These could include fever, loss of appetite, tiredness, weakness, difficulty breathing, diarrhoea or inflamed bowel, feeling or being sick, skin changes (dryness, itching, rash), joint pains, urine infections and headaches. Taking part in a trial involves having more tests and hospital visits than in usual care. Taking part in research like this may not help you but may help other people with cancer in the future. There is no placebo drug in this trial. 
+It is not known if the virus may spread by sexual activity. The effect of ATTR-01 on unborn children or nursing infants is not known. For these reasons, participants must agree to the contraceptive requirements for the trial for up to a year after receiving the last dose of the drug.
+
+Where is the study run from?
+Accession Therapeutics Limited (UK)
+
+When is the study starting and how long is it expected to run for?
+August 2024 to December 2034
+
+Who is funding the study?
+Accession Therapeutics Limited (UK)
+
+Who is the main contact?
+Recruitment enquiries: clinicaloperations@accessiontherapeutics.com</plainEnglishSummary>
+      <primaryOutcomes/>
+      <primaryOutcome>Main Protocol (MP):
+1. Incidence of adverse events (AEs), serious adverse events (SAEs), dose-limiting toxicities (DLTs), discontinuation of the investigational medicinal product(s) (IMP) due to toxicity and clinically significant alterations in vital signs or other clinical safety assessments
+2. Objective Response Rate (ORR) from the first scan onwards, per RECIST V1.1
+3. Duration of Response (DoR)</primaryOutcome>
+      <secondaryOutcomes/>
+      <secondaryOutcome>Main Protocol per RECIST V1.1 from the first scan onwards:
+1. Disease Control Rate (DCR)
+2. Time To Response (TTR)
+3. Progression Free Survival (PFS)
+4. Overall Survival (OS)
+5. Maximum reduction in tumour size
+Individual sub-protocols may have modified outcome measures</secondaryOutcome>
+      <ethicsApprovalRequired>Ethics approval required</ethicsApprovalRequired>
+      <ethicsCommittees>
+	<ethicsCommittee id="4124b498-cdda-44fd-a53b-d69a2aec8da6" approvalStatus="approved" statusDate="2024-12-30T00:00:00.000Z">
+	  <committeeName>London - West London &amp; GTAC Research Ethics Committee</committeeName>
+	  <contactDetails>
+	    <address>2 Redman Place, Stratford</address>
+	    <city>London</city>
+	    <state/>
+	    <country>United Kingdom</country>
+	    <zip>E20 1JQ</zip>
+	    <telephone xmlns:ssb="http://www.67bricks.com/isrctn/functions"/>
+	    <email xmlns:ssb="http://www.67bricks.com/isrctn/functions"/>
+	  </contactDetails>
+	  <committeeReference>24/LO/0686</committeeReference>
+	</ethicsCommittee>
+      </ethicsCommittees>
+    </trialDescription>
+    <externalRefs>
+      <doi>10.1186/ISRCTN38972074</doi>
+      <eudraCTNumber>2024-516722-59-00</eudraCTNumber>
+      <irasNumber>1010660</irasNumber>
+      <clinicalTrialsGovNumber/>
+      <protocolSerialNumber>CPMS: 57739, ATTR-01-01</protocolSerialNumber>
+      <secondaryNumbers>
+	<secondaryNumber id="be0c319d-0d93-4f1a-b25c-d19920168f71" numberType="ctis" canonicalSecondaryNumber="CTIS2024-516722-59-00">2024-516722-59-00</secondaryNumber>
+	<secondaryNumber id="96fb62b3-57eb-46e3-85dd-4bf2871db3c6" numberType="iras" canonicalSecondaryNumber="IRAS1010660">1010660</secondaryNumber>
+	<secondaryNumber id="053010ae-6403-4056-9479-778c23d721c7" numberType="cpms" canonicalSecondaryNumber="CPMS57739">57739</secondaryNumber>
+	<secondaryNumber id="51478fb9-eb3a-4cb4-a7d6-8b5d156fbe4e" numberType="Protocol serial number">ATTR-01-01</secondaryNumber>
+      </secondaryNumbers>
+    </externalRefs>
+    <trialDesign>
+      <studyDesign>Interventional non randomized</studyDesign>
+      <primaryStudyDesign>Interventional</primaryStudyDesign>
+      <secondaryStudyDesign>Non randomised study</secondaryStudyDesign>
+      <trialTypes>
+	<trialType>Efficacy</trialType>
+	<trialType>Safety</trialType>
+      </trialTypes>
+      <overallEndDate>2034-12-31T00:00:00.000Z</overallEndDate>
+    </trialDesign>
+    <participants>
+      <recruitmentCountries>
+	<country>United Kingdom</country>
+	<country>England</country>
+	<country>Scotland</country>
+	<country>Wales</country>
+	<country>Spain</country>
+      </recruitmentCountries>
+      <trialCentres>
+	<trialCentre id="018e969a-c02a-4f5a-85da-d3101059516f">
+	  <name>St James University Hospital</name>
+	  <address>Beckett Street
+Bexley Wing</address>
+	  <city>Leeds</city>
+	  <state/>
+	  <country>England</country>
+	  <zip>LS9 7TF</zip>
+	</trialCentre>
+	<trialCentre id="d6c0e748-1f17-42e1-a267-32a668db642b">
+	  <name>Churchill Hospital</name>
+	  <address>Old Road
+Headington</address>
+	  <city>Oxford</city>
+	  <state/>
+	  <country>England</country>
+	  <zip>OX3 7LE</zip>
+	</trialCentre>
+	<trialCentre id="36f5c5db-17d7-40e5-831c-fe1437a57959">
+	  <name>Velindre Cancer Centre</name>
+	  <address>Velindre Road</address>
+	  <city>Cardiff</city>
+	  <state/>
+	  <country>Wales</country>
+	  <zip>CF14 2TL</zip>
+	</trialCentre>
+	<trialCentre id="17d9fd41-a440-49c6-8d38-42ad85d9a134">
+	  <name>Beatson West of Scotland Cancer Centre</name>
+	  <address>1053 Great Western Rd</address>
+	  <city>Glasgow</city>
+	  <state/>
+	  <country>Scotland</country>
+	  <zip>G61 1BD</zip>
+	</trialCentre>
+      </trialCentres>
+      <participantTypes>
+	<participantType>Patient</participantType>
+      </participantTypes>
+      <inclusion>Main Protocol (MP): The following is applicable to all Sub-Protocols (SPs). Additional SP criteria may apply.
+1. Consenting male and female adults (18 years of age) with select solid epithelial tumour indications known to have high frequency (75%) of αvβ6 integrin receptor expression as detailed in the applicable SP.
+2. Received and failed/intolerant of Standard of Care (SoC) therapy where eligible (not including neoadjuvant).
+3. Tumour lesion (not previously irradiated), suitable for safe pre- and post-treatment biopsies.
+4. Measurable disease by Response Evaluation Criteria in Solid Tumours (RECIST) Version 1.1.
+5. Eastern Cooperative Oncology Group (ECOG) Performance Status (PS) of 0 or 1.
+6. Minimum life expectancy anticipated to be greater than three months
+7. Willing to undertake appropriate measures of hygiene to prevent any spread of virus and protection of vulnerable individuals.
+8. Adequate organ function.
+9. Compliant with requirements for prior treatment washout and contraceptive measures applicable to genetically modified organisms (GMOs) and cancer therapies
+10. Prior immune checkpoint antibody therapies as single agents or in combination with other anti-cancer agents is permissible.</inclusion>
+      <ageRange>Mixed</ageRange>
+      <lowerAgeLimit unit="years" value="18.0">18 Years</lowerAgeLimit>
+      <upperAgeLimit unit="years" value="99.0">99 Years</upperAgeLimit>
+      <gender>All</gender>
+      <targetEnrolment>72</targetEnrolment>
+      <totalFinalEnrolment>0</totalFinalEnrolment>
+      <exclusion>Master Protocol key exclusion criteria (additional sub-protocol specific criteria may apply):
+1. Significant degree of fibrotic disease, including autoimmune diseases (e.g. systemic lupus, rheumatoid arthritis) or idiopathic and occupation-related pulmonary fibrosis.
+2. Known prior history of intolerance to anti-programmed cell death protein 1 (PD-1) and/or anti-PD-L1 immunotherapy due to toxicity.
+3. Has any of the comorbid conditions listed in the detailed exclusion criteria (MP or applicable SP).</exclusion>
+      <recruitmentStart>2025-02-24T00:00:00.000Z</recruitmentStart>
+      <recruitmentEnd>2029-11-15T00:00:00.000Z</recruitmentEnd>
+      <recruitmentStartStatusOverride/>
+      <recruitmentStatusOverride/>
+    </participants>
+    <conditions>
+      <condition>
+	<description>Select solid epithelial tumour; Pancreatic cancer; Lung cancer; Bladder cancer; Head and neck cancer; Endometrial cancer; Cholangiocarcinoma</description>
+	<diseaseClass1>Cancer</diseaseClass1>
+	<diseaseClass2/>
+      </condition>
+    </conditions>
+    <interventions>
+      <intervention>
+	<description>ATTR-01, the investigational medicinal product (IMP), is a Category 1/Biological Safety Level 1 genetically modified adenovirus type-5 (Ad5), which is targeted to specifically infect and replicate in tumour cells that express the protein alpha v beta 6 (αvβ6) integrin. ATTR-01 has been engineered to express a licensed anti-Programmed Death-Ligand 1 (PD-L1) human antibody
+cancer immune therapy, in cells expressing αvβ6 integrin. The proposed tumour types of participants to be enrolled in this study are epithelial solid tumours which typically demonstrate a high frequency (≥ 75%) of αvβ6 integrin expression.
+
+The IMP is delivered intravenously. Multiple doses will be tested.
+
+Trial ATTR-01-01 will study the IMP under a Master Protocol design whereby sub-protocol A is a first in human dose escalation.
+
+The UK will only participate in sub-protocol A.</description>
+	<interventionType>Drug</interventionType>
+	<phase>Phase I/II</phase>
+	<drugNames>ATTR-01</drugNames>
+      </intervention>
+    </interventions>
+    <results>
+      <ipdSharingStatement>The datasets generated and/or analysed during this study will be included in the subsequent results publication</ipdSharingStatement>
+      <dataPolicies>
+	<dataPolicy>Published as a supplement to the results publication</dataPolicy>
+      </dataPolicies>
+      <publicationDetails/>
+      <publicationStage/>
+      <basicReport/>
+      <plainEnglishReport/>
+    </results>
+    <outputs>
+      
+    </outputs>
+    <parties xmlns:ssb="http://www.67bricks.com/isrctn/functions">
+      <funderId>31a475f0-c266-45f5-a069-64aacdee00fe</funderId>
+      <contactId>34caebe0-eea8-4f22-9d13-aec1860e334a</contactId>
+      <contactId>fd2a347c-90e0-4f1f-be53-d94cd59a7337</contactId>
+      <sponsorId>8644525f-c600-47dc-90a6-194d00f622ee</sponsorId>
+    </parties>
+    <miscellaneous xmlns:ssb="http://www.67bricks.com/isrctn/functions">
+      <ipdSharingPlan>Yes</ipdSharingPlan>
+    </miscellaneous>
+    <attachedFiles/>
+  </trial>
+  <contact id="34caebe0-eea8-4f22-9d13-aec1860e334a">
+    <title>Prof</title>
+    <forename>Hardev</forename>
+    <surname>Pandha</surname>
+    <orcid/>
+    <contactTypes>
+      <contactType>Scientific</contactType>
+      <contactType>Public</contactType>
+    </contactTypes>
+    <contactDetails>
+      <address>Building 7600c, The Quorum, Alec Issigonis Way, ARC Oxford</address>
+      <city>Oxford</city>
+      <state/>
+      <country>United Kingdom</country>
+      <zip>OX4 2JZ</zip>
+      <telephone xmlns:ssb="http://www.67bricks.com/isrctn/functions">+44 1865-950220</telephone>
+      <email xmlns:ssb="http://www.67bricks.com/isrctn/functions">clinicaloperations@accessiontherapeutics.com</email>
+    </contactDetails>
+    <privacy>Public</privacy>
+  </contact>
+  <contact id="fd2a347c-90e0-4f1f-be53-d94cd59a7337">
+    <title>Prof</title>
+    <forename>Adel</forename>
+    <surname>Samson</surname>
+    <orcid/>
+    <contactTypes>
+      <contactType>Principal investigator</contactType>
+    </contactTypes>
+    <contactDetails>
+      <address>Beckett Street</address>
+      <city>Leeds</city>
+      <state/>
+      <country>United Kingdom</country>
+      <zip>LS9 7TF</zip>
+      <telephone xmlns:ssb="http://www.67bricks.com/isrctn/functions">+44 113 2068362</telephone>
+      <email xmlns:ssb="http://www.67bricks.com/isrctn/functions">adel.samson@nhs.net</email>
+    </contactDetails>
+    <privacy>Public</privacy>
+  </contact>
+  <sponsor id="8644525f-c600-47dc-90a6-194d00f622ee">
+    <organisation>Accession Therapeutics Limited</organisation>
+    <sponsorType>Industry</sponsorType>
+    <commercialStatus>Commercial</commercialStatus>
+  </sponsor>
+  <funder id="31a475f0-c266-45f5-a069-64aacdee00fe">
+    <name>Accession Therapeutics Limited</name>
+  </funder>
+</fullTrial>
+</allTrials>

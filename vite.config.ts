@@ -5,9 +5,6 @@ import { configDefaults } from 'vitest/config';
 
 export default defineConfig({
   plugins: [react()],
-  // While paused, ship only the icons: public/ holds the walkthrough video and
-  // the search tool's data files.
-  publicDir: 'public-paused',
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),

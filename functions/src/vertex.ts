@@ -20,6 +20,8 @@ const RETRYABLE = new Set([429, 503]);
 
 const auth = new GoogleAuth({ scopes: ['https://www.googleapis.com/auth/cloud-platform'] });
 
+export type ThinkingLevel = 'LOW' | 'MEDIUM' | 'HIGH';
+
 export interface VertexGenerateResult {
   text: string;
   usage: Record<string, number>;
@@ -43,8 +45,12 @@ function endpoint(project: string, location: string, model: string): string {
 export async function generateMatch(
   systemInstruction: string,
   prompt: string,
-  /** Gemini 3 thinking level; unset keeps the model's default (MEDIUM). */
-  options: { thinkingLevel?: 'LOW' | 'MEDIUM' | 'HIGH' } = {},
+  options: {
+    /** Gemini 3 thinking level; unset keeps the model's default (MEDIUM). */
+    thinkingLevel?: ThinkingLevel;
+    /** Cancels the request, e.g. when a parallel call has already answered. */
+    signal?: AbortSignal;
+  } = {},
 ): Promise<VertexGenerateResult> {
   const project = gcpProject();
   const location = vertexLocation();
@@ -57,8 +63,9 @@ export async function generateMatch(
   // short, jittered retry recovers most of those without holding the request
   // anywhere near the client's 60s timeout.
   let response = await callOnce();
-  if (RETRYABLE.has(response.status)) {
+  if (RETRYABLE.has(response.status) && !options.signal?.aborted) {
     await new Promise((resolve) => setTimeout(resolve, 1000 + Math.random() * 1000));
+    if (options.signal?.aborted) throw new VertexError('Vertex request cancelled', 0);
     response = await callOnce();
   }
 
@@ -90,6 +97,7 @@ export async function generateMatch(
       // Surface the status rather than throwing, so the caller can distinguish a
       // quota rejection from a malformed request.
       validateStatus: () => true,
+      signal: options.signal,
     });
   }
 }

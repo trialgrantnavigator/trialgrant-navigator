@@ -27,6 +27,7 @@ import { cleanFeedback } from './feedback.js';
 import { cleanClientError } from './clientError.js';
 import { cleanBetaFeedback, cleanBetaSearch } from './betaFeedback.js';
 import { VertexError, generateMatch } from './vertex.js';
+import { generateMatchHedged } from './hedgedMatch.js';
 import { applyCors, sendError, verifyAppCheck } from './http.js';
 import {
   SYSTEM_INSTRUCTION,
@@ -86,7 +87,10 @@ async function handleMatch(req: Request, res: Response): Promise<void> {
 
   let generated;
   try {
-    generated = await generateMatch(SYSTEM_INSTRUCTION, prompt);
+    generated = await generateMatchHedged({
+      generate: (options) => generateMatch(SYSTEM_INSTRUCTION, prompt, options),
+      reserveExtraCall: async () => (await reserveModelCall()).allowed,
+    });
   } catch (error) {
     const status = error instanceof VertexError ? error.status : 0;
     logger.error('Vertex request failed', { status });
@@ -99,7 +103,15 @@ async function handleMatch(req: Request, res: Response): Promise<void> {
     // How many trials the model picked (2026-10-12): an empty list makes the
     // browser fall back to the local ranker, and without this count a
     // fallback after a 200 could not be told apart from a lost reply.
-    logger.info('Match completed', { usage: generated.usage, budgetUsed: budget.used, matched: parsed.matchedTrials.length });
+    // thinkingLevel and hedged (2026-12-02) show how often the time limit
+    // fell back to LOW; watch them after a model change.
+    logger.info('Match completed', {
+      usage: generated.usage,
+      budgetUsed: budget.used,
+      matched: parsed.matchedTrials.length,
+      thinkingLevel: generated.thinkingLevel,
+      hedged: generated.hedged,
+    });
     res.json(parsed);
   } catch (error) {
     if (error instanceof MatchResponseParseError) {
@@ -157,7 +169,12 @@ async function handleDraft(req: Request, res: Response): Promise<void> {
 
   let generated;
   try {
-    generated = await generateMatch(DRAFT_SYSTEM_INSTRUCTION, buildDraftPrompt(context));
+    // LOW: a short message, not a ranking, and the browser waits only 45 s for
+    // it. gemini-3.8-flash's default thinking took over a minute on some
+    // matches (2026-12-02).
+    generated = await generateMatch(DRAFT_SYSTEM_INSTRUCTION, buildDraftPrompt(context), {
+      thinkingLevel: 'LOW',
+    });
   } catch (error) {
     const status = error instanceof VertexError ? error.status : 0;
     logger.error('Vertex draft request failed', { status });

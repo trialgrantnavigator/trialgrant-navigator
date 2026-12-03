@@ -82,7 +82,7 @@ function reportGates(label: string, matched: LlmMatchedTrial[], pool: TrialCandi
 
 async function main(): Promise<void> {
   const env = loadFunctionsEnv();
-  const model = env.GEMINI_MODEL ?? 'gemini-3.7-flash';
+  const model = env.GEMINI_MODEL ?? 'gemini-3.8-flash';
   const project = env.GOOGLE_CLOUD_PROJECT ?? 'trialgrant-navigator';
   const location = env.VERTEX_LOCATION ?? 'global';
 

@@ -58,6 +58,12 @@ const STAGE_PLAN = (t: Strings): Array<{ key: PipelineStage; label: string; sub:
 ];
 const STAGE_ORDER: PipelineStage[] = ['extracting', 'querying', 'pairing', 'auditing', 'done'];
 
+/** The walkthrough video's file in public/, or null to hide the link.
+ *  Re-recorded 2026-12-02 from the current site (the 2026-10-30 cut showed
+ *  the old founder signature). Use a new dated name for a new recording:
+ *  videos are cached for 7 days. */
+const WALKTHROUGH_VIDEO: string | null = '/walkthrough-2026-12-02.mp4';
+
 export function App() {
   const [lang, setLang] = useState<Lang>('en');
   const t = STRINGS[lang];
@@ -793,10 +799,12 @@ export function App() {
             <div className="card search-start" id="search-start">
               <h2>{t.profileTitle}</h2>
               <p className="muted">{t.profileSubtitle}</p>
-              <button type="button" className="watch-link" onClick={() => setWatching(true)}>
-                <span className="watch-play" aria-hidden="true" />
-                {t.watchLink}
-              </button>
+              {WALKTHROUGH_VIDEO && (
+                <button type="button" className="watch-link" onClick={() => setWatching(true)}>
+                  <span className="watch-play" aria-hidden="true" />
+                  {t.watchLink}
+                </button>
+              )}
 
               {/* First thing in the form for beta testers, above the file drop
                   (Connor: below it, testers saw the upload first). */}
@@ -1458,7 +1466,7 @@ export function App() {
       {/* Opened from the search form's "watch a walkthrough" link rather than
           sitting as its own card. Nothing downloads until it's opened: the
           file is tens of megabytes. */}
-      {watching && (
+      {watching && WALKTHROUGH_VIDEO && (
         <div className="overlay" onClick={() => setWatching(false)}>
           <div className="modal video-modal" onClick={(e) => e.stopPropagation()} role="dialog" aria-label={t.watchTitle}>
             <button className="x" onClick={() => setWatching(false)} aria-label={t.close}>×</button>
@@ -1466,7 +1474,7 @@ export function App() {
                 (firebase.json), so a new video under the old name kept
                 playing the old one on a phone that had watched it
                 (2026-10-29). Give each new recording a new name. */}
-            <video className="wt-player" src="/walkthrough-2026-10-30b.mp4" poster="/walkthrough-2026-10-29-poster.jpg" controls autoPlay playsInline preload="none" />
+            <video className="wt-player" src={WALKTHROUGH_VIDEO} poster="/walkthrough-2026-10-29-poster.jpg" controls autoPlay playsInline preload="none" />
           </div>
         </div>
       )}

@@ -4,9 +4,7 @@ A free, non-commercial tool for finding cancer clinical trials a patient may
 qualify for, and programs that help pay for the travel and lodging to get
 there. It runs at [trialgrantnavigator.org](https://trialgrantnavigator.org).
 
-> **Status:** in development. The live site currently shows a placeholder
-> page (`src/PausedPage.tsx`) while the search tool is prepared for launch.
-> The full app is in this repository.
+> **Status:** an early version, still being tested and improved.
 
 > **Not medical advice.** Results are a starting point to discuss with an
 > oncologist. The tool cannot decide whether anyone is eligible for a trial.
@@ -79,9 +77,6 @@ npm run dev
 - The curated assistance-program list isn't part of this repository. The
   second `cp` puts made-up sample programs in its place; tests about the
   real programs skip when the sample list is in use.
-- `npm run dev` serves the placeholder page. To run the full app, render
-  `<App />` instead of `<PausedPage />` in `src/main.tsx`, and set
-  `publicDir` back to `public` in `vite.config.ts`.
 - Without your own Firebase project and proxy settings in `.env`, the AI
   ranking step falls back to the local ranker. Set `VITE_ENABLE_MODEL=false`
   to use the local ranker directly.

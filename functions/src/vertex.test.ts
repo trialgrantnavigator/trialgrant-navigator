@@ -54,6 +54,29 @@ describe('generateMatch retry', () => {
   // Temperature 0 since 2026-10-03: the same patient should get the same
   // results (see MATCH_TEMPERATURE in config.ts). Pinned here so a change
   // to it is deliberate, not a side effect.
+  it('passes the thinking level and the cancel signal to the request', async () => {
+    request.mockResolvedValue(ok);
+    const { generateMatch } = await import('./vertex.js');
+    const controller = new AbortController();
+    await generateMatch('sys', 'prompt', { thinkingLevel: 'LOW', signal: controller.signal });
+    const sent = request.mock.calls[0]?.[0];
+    expect(sent?.data?.generationConfig?.thinkingConfig).toEqual({ thinkingLevel: 'LOW' });
+    expect(sent?.signal).toBe(controller.signal);
+  });
+
+  it('does not retry a request that was cancelled during the pause', async () => {
+    request.mockResolvedValueOnce({ status: 429, data: {} }).mockResolvedValueOnce(ok);
+    const { generateMatch } = await import('./vertex.js');
+    const controller = new AbortController();
+    const pending = generateMatch('sys', 'prompt', { signal: controller.signal });
+    pending.catch(() => {});
+    await vi.advanceTimersByTimeAsync(0);
+    controller.abort();
+    await vi.runAllTimersAsync();
+    await expect(pending).rejects.toMatchObject({ status: 0 });
+    expect(request).toHaveBeenCalledTimes(1);
+  });
+
   it('asks the model for temperature 0', async () => {
     request.mockResolvedValue(ok);
     await run();

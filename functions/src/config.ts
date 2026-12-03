@@ -53,11 +53,15 @@ export function rateLimitWindowSeconds(): number {
 }
 
 /**
- * Confirmed against the live model list rather than assumed. `gemini-3.7-flash`
- * is the model the matching was first tested against; `gemini-3.8-flash` is
- * also available and newer. Overridable from functions/.env via GEMINI_MODEL.
+ * gemini-3.8-flash since 2026-12-02. gemini-3.7-flash, which the site ran on
+ * until then, retires 2027-01-28; 3.8 is listed to 2027-09-02 or later at the
+ * same price (Google's model lifecycle page). Tested on 10 profiles first:
+ * same #1 trial as 3.7 in 9 of 10 at MEDIUM thinking, but slow on some
+ * patients, hence the time limit in hedgedMatch.ts. gemini-4-hydrogen
+ * refused 13 of 20 calls that day. Overridable from functions/.env via
+ * GEMINI_MODEL.
  */
-export const GEMINI_MODEL = 'gemini-3.7-flash';
+export const GEMINI_MODEL = 'gemini-3.8-flash';
 
 /**
  * Sampling temperature for every model call (matching and drafts). One

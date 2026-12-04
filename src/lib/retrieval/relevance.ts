@@ -112,6 +112,25 @@ const NON_ACTIONABLE_MARKERS = [
   /negative$/i,
 ];
 
+/** "HER2-low", "HER2 low", "low HER2", "HER2-low expression". */
+const HER2_LOW_MENTION = /\b(?:her2|erbb2)[\s-]?low\b|\blow\s+(?:to\s+intermediate\s+)?her2\b/gi;
+/** A no-word just before it in the same sentence: "never previously
+ *  HER2-positive ... or HER2-low" (NCT06750484) excludes HER2-low rather
+ *  than naming it. */
+const NEGATED_IN_SENTENCE = /\b(?:never|not|no|without|exclud\w*|ineligible)\b|\bnon[-\s]?$/i;
+
+function namesHer2Low(text: string): boolean {
+  for (const match of text.matchAll(HER2_LOW_MENTION)) {
+    const start = match.index ?? 0;
+    // The words just before it in its own sentence: "not fully elucidated,
+    // moreover ... patients with HER2-low" (NCT07653893) and "but not
+    // limited to: ... (if HER2-low)" (NCT07743723) name it, not exclude it.
+    const sentence = (text.slice(0, start).split(/[.;\n]/).pop() ?? '').slice(-70).replace(/\bnot\s+limited\s+to\b/gi, '');
+    if (!NEGATED_IN_SENTENCE.test(sentence)) return true;
+  }
+  return false;
+}
+
 function isActionable(marker: string): boolean {
   const value = marker.trim();
   if (value.length < 3) return false;
@@ -337,6 +356,12 @@ export function matchedBiomarkers(patientBiomarkers: string[], candidate: TrialC
     if (!isActionable(marker)) return false;
     const needle = marker.toLowerCase().trim();
     if (needle.length === 0) return false;
+    // HER2-low (2026-12-03) is its own group: a match only where the trial
+    // names it. Falling through to the gene rule below would count every
+    // HER2-positive trial as a HER2-low match.
+    if (/^(?:her2|erbb2)-low$/.test(needle)) {
+      return namesHer2Low(tagged) || (inclusion !== null && namesHer2Low(inclusion));
+    }
     if (tagged.includes(needle) && positivelyMentions(tagged, needle)) return true;
 
     const gene = needle.split(/[\s-]/)[0] ?? '';

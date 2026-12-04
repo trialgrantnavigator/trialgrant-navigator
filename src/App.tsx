@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import './ui/styles.css';
 import { CANCER_TYPE_OPTIONS } from '@/data/cancerTypeOptions';
 import { COUNTRIES } from '@/data/countries';
-import { STAGES } from '@/data/stages';
+import { STAGES, stageLabel } from '@/data/stages';
 import { suggestCompletion } from '@/lib/inlineComplete';
 import { readReportFile, type FileReadFailure } from '@/lib/redaction/readFile';
 import { scrubReport } from '@/lib/redaction';
@@ -241,6 +241,17 @@ export function App() {
   function editSearch() {
     setStep('intake');
     requestAnimationFrame(() => document.getElementById('search-start')?.scrollIntoView());
+  }
+
+  /** The health note's link: back to the form at the description box, with
+   *  every field kept, so a heart or HIV detail can be added and read. */
+  function editDescription() {
+    setStep('intake');
+    requestAnimationFrame(() => {
+      const box = document.getElementById('report');
+      box?.scrollIntoView({ block: 'center' });
+      (box as HTMLTextAreaElement | null)?.focus({ preventScroll: true });
+    });
   }
 
   function startNewSearch() {
@@ -1206,7 +1217,7 @@ export function App() {
                         searched with, but had no option here: the box showed
                         "unknown" while the search used IIB, so the value could
                         not be checked or corrected. Shown as its own option. */}
-                    {stage && !STAGES.some((v) => v === stage) && <option value={stage}>{stage}</option>}
+                    {stage && !STAGES.some((v) => v === stage) && <option value={stage}>{stageLabel(stage, t.stageNames, lang)}</option>}
                     {STAGES.map((v) => <option key={v} value={v}>{t.stageNames[v] ?? v}</option>)}
                   </select>
                 </div>
@@ -1432,6 +1443,7 @@ export function App() {
                 newSince: newInfo?.since ?? null,
               }}
               onEdit={editSearch}
+              onEditDescription={editDescription}
               betaFeedbackSlotId={isBeta && lastProfile ? 'beta-fb-bottom' : undefined}
               topSlot={isBeta && lastProfile ? (
                 <BetaFeedbackLauncher

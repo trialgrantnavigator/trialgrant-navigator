@@ -14,6 +14,7 @@ import {
   type KeptTrial,
 } from '@/lib/gates';
 import { fetchPublicationSummary, nearSiteLabel, primarySite, type PublicationSummary } from '@/lib/retrieval';
+import { stageLabel } from '@/data/stages';
 import { parseCriteria, hasCriteria } from '@/lib/criteria';
 import { exclusionItems, summarizeExclusions, type ExclusionAnswers } from '@/lib/exclusionCheck';
 import {
@@ -767,6 +768,7 @@ export function Results({
   profile,
   saved,
   onEdit,
+  onEditDescription,
   topSlot,
   betaFeedbackSlotId,
   onRetryLocation,
@@ -791,6 +793,8 @@ export function Results({
   };
   /** Back to the form with every field still filled in. */
   onEdit?: () => void;
+  /** Back to the form at the description box (the health note's link). */
+  onEditDescription?: () => void;
   /** Shown under the travel card, e.g. the beta feedback button (2026-10-12). */
   topSlot?: ReactNode;
   /** Beta mode: an empty slot the beta feedback button fills, in place of
@@ -848,8 +852,8 @@ export function Results({
     profile.cancerType,
     ...profile.biomarkers.slice(0, 2),
     profile.biomarkers.length > 2 ? t.moreBiomarkers(profile.biomarkers.length - 2) : '',
-    profile.cancerStage,
-    profile.locationText || profile.country,
+    profile.cancerStage ? stageLabel(profile.cancerStage, t.stageNames, language) : '',
+    profile.locationText || (t.countryNames[profile.country] ?? profile.country),
   ]
     .filter(Boolean)
     .join(' · ');
@@ -933,7 +937,7 @@ export function Results({
 
   return (
     <>
-      <PrintSummary profile={profile} result={result} t={t} />
+      <PrintSummary profile={profile} result={result} t={t} language={language} />
 
       {draft && <DraftModal request={draft} t={t} onClose={() => setDraft(null)} />}
 
@@ -1092,7 +1096,17 @@ export function Results({
       {tab === 'trials' && (
         <>
           {/* Above the list, not in "How these were found", or nobody sees it. */}
-          <p className="muted health-coverage">{t.healthCoverageNote[healthCoverage(profile.healthFindings)]}</p>
+          <p className="muted health-coverage">
+            {t.healthCoverageNote[healthCoverage(profile.healthFindings)]}
+            {onEditDescription && t.healthAddLink[healthCoverage(profile.healthFindings)] && (
+              <>
+                {' '}
+                <button type="button" className="linklike" onClick={onEditDescription}>
+                  {t.healthAddLink[healthCoverage(profile.healthFindings)]}
+                </button>
+              </>
+            )}
+          </p>
 
           {/* A locality preference the patient set, reported out loud. Withheld
               rather than dropped, and never silent — see PipelineResult. */}

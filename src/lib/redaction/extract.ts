@@ -506,6 +506,14 @@ const ER_PR_TOGETHER =
  * to the band. ER and HR only; there is no formal PR-low band.
  */
 const STATED_LOW = /\b(ER|HR)[\s-]+low\b(?![\s-]+(?:risk|grade))/gi;
+/**
+ * HER2-low (Muse, 2026-12-03): "HER2-low", "HER2 low", "low HER2". A
+ * distinct group since trastuzumab deruxtecan, with trials of its own. It is
+ * also HER2-negative by the ASCO/CAP definition (IHC 1+, or 2+ with ISH not
+ * amplified), so the patient keeps every HER2-negative trial too. Not
+ * "HER2-ultralow" (IHC 0 with faint staining) and not "not HER2-low".
+ */
+const STATED_HER2_LOW = /(?<!\bnot\s|\bnon[-\s]?)\b(?:(?:HER2|ERBB2)(?:\s*\/\s*neu)?[\s-]+low\b(?![\s-]+(?:risk|grade))|low\s+HER2\b)/i;
 const LOW_WORD = /\blow\b|\bweak(?:ly)?\b(?!\s+to\b)/i;
 const PERCENT = /(\d{1,3})(?:\s*[-–]\s*(\d{1,3}))?\s*%/g;
 
@@ -536,23 +544,34 @@ const HER2_MENTION = /\b(?:HER2|ERBB2)(?:\s*\/\s*neu)?\b/gi;
 const IHC_SCORE = /(?:\bIHC\b|\bscore\b)\D{0,12}?\b([0-3])\b\s*(\+)?|\b([0-3])\s*\+/i;
 const ISH_RESULT = /\b(?:FISH|ISH|SISH|CISH|DISH)\b[^;\n]{0,25}?\b(not\s+amplified|non-?amplified|negative|amplified|positive)\b/i;
 
-function her2FromScore(text: string): 'HER2' | 'HER2-negative' | null {
+function her2FromScore(text: string): { verdict: 'HER2' | 'HER2-negative'; low: boolean } | null {
   const verdicts = new Set<string>();
+  // Scores that mean HER2-low: IHC 1+, or 2+ with ISH not amplified. Any
+  // IHC 0 alongside leaves "low" unread (blank beats wrong).
+  let lowScore = false;
+  let zeroScore = false;
   for (const match of text.matchAll(HER2_MENTION)) {
     const tail = text.slice((match.index ?? 0) + match[0].length, (match.index ?? 0) + match[0].length + 60)
       .split(/[;\n]|\.\s|\b(?:ER|PR|HR|Ki-?67|o?estrogen|progesterone)\b/i)[0] ?? '';
     const score = IHC_SCORE.exec(tail);
     const value = score?.[1] ?? score?.[3];
     if (!value) continue;
-    if (value === '0' || value === '1') verdicts.add('HER2-negative');
-    else if (value === '3') verdicts.add('HER2');
+    if (value === '0' || value === '1') {
+      verdicts.add('HER2-negative');
+      if (value === '1') lowScore = true;
+      else zeroScore = true;
+    } else if (value === '3') verdicts.add('HER2');
     else {
       const ish = ISH_RESULT.exec(tail)?.[1]?.toLowerCase();
       if (!ish) continue;
-      verdicts.add(/not|non|negative/.test(ish) ? 'HER2-negative' : 'HER2');
+      const notAmplified = /not|non|negative/.test(ish);
+      verdicts.add(notAmplified ? 'HER2-negative' : 'HER2');
+      if (notAmplified) lowScore = true;
     }
   }
-  return verdicts.size === 1 ? ([...verdicts][0] as 'HER2' | 'HER2-negative') : null;
+  if (verdicts.size !== 1) return null;
+  const verdict = [...verdicts][0] as 'HER2' | 'HER2-negative';
+  return { verdict, low: verdict === 'HER2-negative' && lowScore && !zeroScore };
 }
 
 function isLowPositive(result: string): boolean {
@@ -582,7 +601,8 @@ function receptorStatus(text: string): string[] {
   }
   if (HER2_NEGATIVE.test(text)) found.add('HER2-negative');
   const scored = her2FromScore(text);
-  if (scored) found.add(scored);
+  if (scored) found.add(scored.verdict);
+  if (scored?.low || STATED_HER2_LOW.test(text)) found.add('HER2-low').add('HER2-negative');
   // A stated low result is the more specific one: "ER positive" in a
   // summary line does not undo "ER: Low positive (4%)" below it.
   if (found.has('ER-low')) found.delete('ER-positive');
@@ -706,6 +726,7 @@ export function extractBiomarkers(text: string): string[] {
   if (all.has('HER2') && all.has('HER2-negative')) {
     all.delete('HER2');
     all.delete('HER2-negative');
+    all.delete('HER2-low');
   }
   return [...all];
 }

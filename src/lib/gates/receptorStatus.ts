@@ -21,6 +21,11 @@ import type { TrialCandidate } from '@/types';
 
 const PATIENT_TRIPLE_NEGATIVE = /triple[- ]negative/i;
 const TRIAL_TNBC = /triple[- ]negative|\bTNBC\b/i;
+/** A trial naming an HR-negative group is open to a triple-negative patient
+ *  even if it also names an HR-positive one: NCT05950945, "Hormone
+ *  Receptor-negative and Hormone Receptor-positive HER2-low or HER2 IHC 0"
+ *  (2026-12-03). Read from the title only (see below). */
+const TRIAL_NAMES_HR_NEGATIVE = /\b(?:hormone[\s-]+receptors?|HR)[\s-]*(?:negative|neg\b)/i;
 
 const TRIAL_REQUIRES_HR_POSITIVE = [
   /\bHR\s*\+\s*\/\s*HER2\s*-/i,
@@ -83,7 +88,7 @@ export function evaluateReceptorStatus(
     if (titleNamesGeneralBreastCancer(candidate.title)) return 'compatible';
     // "Triple-negative or HER2-positive": open to an HR+ patient who is
     // HER2-positive, not to one stated HER2-negative.
-    const patientHer2Positive = patientBiomarkers.some((m) => /^(?:HER2|ERBB2)\b/i.test(m.trim()) && !/negative$/i.test(m.trim()));
+    const patientHer2Positive = patientBiomarkers.some((m) => /^(?:HER2|ERBB2)\b/i.test(m.trim()) && !/(?:negative|low)$/i.test(m.trim()));
     if (TRIAL_HER2_POSITIVE_MENTION.test(trialText) && patientHer2Positive) return 'compatible';
     return 'mismatch';
   }
@@ -92,7 +97,10 @@ export function evaluateReceptorStatus(
 
   const trialText = [candidate.title, candidate.conditions.join(' ')].join(' \n ');
   if (!TRIAL_REQUIRES_HR_POSITIVE.some((pattern) => pattern.test(trialText))) return 'compatible';
-  if (TRIAL_TNBC.test(trialText)) return 'compatible';
+  // HR-negative only from the title: sponsors tag HR-positive trials with
+  // "Hormone Receptor Negative Breast Carcinoma" among their conditions
+  // (NCT05501704, NCT06805812).
+  if (TRIAL_TNBC.test(trialText) || TRIAL_NAMES_HR_NEGATIVE.test(candidate.title)) return 'compatible';
 
   return 'mismatch';
 }
@@ -145,10 +153,10 @@ export function evaluateHer2Status(
   candidate: TrialCandidate,
   patientBiomarkers: string[],
 ): ReceptorStatusVerdict {
-  // "HER2-negative" also starts with HER2: without the second test, an
-  // extracted HER2-negative result would hide every HER2-negative trial.
+  // "HER2-negative" and "HER2-low" also start with HER2: without the second
+  // test, either would hide every HER2-negative (and HER2-low) trial.
   const patientIsHer2Positive = patientBiomarkers.some(
-    (marker) => /^(?:HER2|ERBB2)\b/i.test(marker.trim()) && !/negative$/i.test(marker.trim()),
+    (marker) => /^(?:HER2|ERBB2)\b/i.test(marker.trim()) && !/(?:negative|low)$/i.test(marker.trim()),
   );
   if (!patientIsHer2Positive) return 'compatible';
 

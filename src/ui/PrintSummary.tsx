@@ -12,6 +12,7 @@ import { formatSiteDistance } from '@/lib/trialLogistics';
 import type { PatientProfile } from '@/types';
 import { primarySite } from '@/lib/retrieval';
 import { buildQuestions } from '@/lib/printSummary';
+import { stageLabel } from '@/data/stages';
 import type { PipelineResult } from '@/lib/pipeline';
 import type { Strings } from './strings';
 
@@ -19,12 +20,15 @@ export function PrintSummary({
   profile,
   result,
   t,
+  language,
 }: {
   profile: PatientProfile;
   result: PipelineResult;
   t: Strings;
+  /** The language on screen, not the one the search ran in (2026-12-03). */
+  language: 'en' | 'es';
 }) {
-  const groups = buildQuestions({ profile, result, language: profile.language });
+  const groups = buildQuestions({ profile, result, language });
   const printed = new Date().toISOString().slice(0, 10);
 
   return (
@@ -39,7 +43,7 @@ export function PrintSummary({
         <table className="print-kv">
           <tbody>
             <tr><th>{t.fieldCancerType}</th><td>{profile.cancerType || '—'}</td></tr>
-            <tr><th>{t.fieldStage}</th><td>{profile.cancerStage || '—'}</td></tr>
+            <tr><th>{t.fieldStage}</th><td>{profile.cancerStage ? stageLabel(profile.cancerStage, t.stageNames, language) : '—'}</td></tr>
             <tr><th>{t.fieldAge}</th><td>{profile.age ?? '—'}</td></tr>
             <tr>
               <th>{t.fieldBiomarkers}</th>
@@ -54,7 +58,7 @@ export function PrintSummary({
                 {profile.priorTreatments ? ` — ${profile.priorTreatments}` : ''}
               </td>
             </tr>
-            <tr><th>{t.fieldLocation}</th><td>{profile.locationText || profile.country}</td></tr>
+            <tr><th>{t.fieldLocation}</th><td>{profile.locationText || (t.countryNames[profile.country] ?? profile.country)}</td></tr>
           </tbody>
         </table>
         <p className="print-note">{t.printGeneratedOn(printed)}</p>

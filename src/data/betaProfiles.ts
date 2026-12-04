@@ -115,7 +115,7 @@ export const BETA_PROFILES: BetaProfile[] = [
       'Prior treatment: paclitaxel; cancer progressed.',
       'Country: United States.',
     ]),
-    expect: { age: 54, sex: 'female', cancerType: 'Invasive Ductal Carcinoma (Breast)', stage: 'Stage IV', biomarkers: ['ER-low', 'PR-negative', 'HER2-negative'] },
+    expect: { age: 54, sex: 'female', cancerType: 'Invasive Ductal Carcinoma (Breast)', stage: 'Stage IV', biomarkers: ['ER-low', 'PR-negative', 'HER2-negative', 'HER2-low'] },
   },
   {
     id: 'breast-tnbc-ihc', group: 'Breast', label: 'Breast, triple negative, came back after chemotherapy (45, Detroit)',
@@ -127,7 +127,7 @@ export const BETA_PROFILES: BetaProfile[] = [
       'Prior treatment: pembrolizumab with chemotherapy; cancer came back.',
       'Country: United States.',
     ]),
-    expect: { age: 45, sex: 'female', cancerType: 'Invasive Ductal Carcinoma (Breast)', stage: 'Stage IV', biomarkers: ['ER-negative', 'PR-negative', 'HER2-negative', 'triple-negative'] },
+    expect: { age: 45, sex: 'female', cancerType: 'Invasive Ductal Carcinoma (Breast)', stage: 'Stage IV', biomarkers: ['ER-negative', 'PR-negative', 'HER2-negative', 'HER2-low', 'triple-negative'] },
   },
   {
     id: 'breast-recurrence', group: 'Breast', label: 'Breast, HR+, came back years later (63, St. Louis)',

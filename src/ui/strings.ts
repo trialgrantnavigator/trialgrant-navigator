@@ -287,6 +287,14 @@ const en = {
     heart: 'Trials with a heart function limit you are below were left out. HIV and other health conditions were not checked, so ask each study team.',
     both: 'Trials that clearly exclude HIV, or have a heart function limit you are below, were left out. Other health conditions were not checked, so ask each study team.',
   },
+  // After the note, where heart or HIV wasn't checked (2026-12-03, instead
+  // of a line on the form everyone would see). Heart needs a number: the
+  // check reads an ejection fraction, not "heart failure" alone.
+  healthAddLink: {
+    none: 'Add heart function (EF %) or HIV to your description',
+    hiv: 'Add heart function (EF %) to your description',
+    heart: 'Add HIV to your description',
+  } as Record<string, string>,
   priorThreeOrMore: '3 or more',
   stageNames: {
     'Stage I': 'Stage I',
@@ -1212,6 +1220,11 @@ const es: typeof en = {
     hiv: 'Se omitieron los ensayos que excluyen claramente el VIH. No se comprobaron la función cardíaca ni otras afecciones, así que pregunte a cada equipo del estudio.',
     heart: 'Se omitieron los ensayos con un límite de función cardíaca por debajo del cual usted se encuentra. No se comprobaron el VIH ni otras afecciones, así que pregunte a cada equipo del estudio.',
     both: 'Se omitieron los ensayos que excluyen claramente el VIH o con un límite de función cardíaca por debajo del cual usted se encuentra. No se comprobaron otras afecciones, así que pregunte a cada equipo del estudio.',
+  },
+  healthAddLink: {
+    none: 'Añada a su descripción la función cardíaca (FEVI %) o el VIH',
+    hiv: 'Añada a su descripción la función cardíaca (FEVI %)',
+    heart: 'Añada el VIH a su descripción',
   },
   priorThreeOrMore: '3 o más',
   stageNames: {

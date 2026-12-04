@@ -52,7 +52,8 @@ describe('HER2 IHC score: left blank', () => {
 
 describe('HER2: unchanged wording', () => {
   it('keeps words and score agreeing', () => {
-    expect(out('- HER2 (IHC):                 NEGATIVE (Score 1+)')).toEqual(['HER2-negative']);
+    // IHC 1+ is HER2-low as well as HER2-negative (2026-12-03).
+    expect(out('- HER2 (IHC):                 NEGATIVE (Score 1+)')).toEqual(['HER2-negative', 'HER2-low']);
     expect(out('HER2 positive (IHC 3+)')).toEqual(['HER2']);
   });
 });

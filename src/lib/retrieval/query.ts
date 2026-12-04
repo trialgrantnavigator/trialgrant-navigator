@@ -90,7 +90,7 @@ function biomarkerTerm(biomarkers: string[]): string {
  * A triple-negative patient searches as "triple negative" instead: on
  * ClinicalTrials.gov "HER2-negative" mostly returns HR+/HER2- trials.
  */
-const RECEPTOR_STATUS = /^(?:(?:ER|PR|HR|HER2)-(?:positive|negative)|(?:ER|HR)-low|triple-negative)$/i;
+const RECEPTOR_STATUS = /^(?:(?:ER|PR|HR|HER2)-(?:positive|negative)|(?:ER|HR|HER2)-low|triple-negative)$/i;
 
 function organSearchMarkers(biomarkers: string[], cancerType: string): string[] {
   const other = biomarkers.filter((m) => !RECEPTOR_STATUS.test(m));

@@ -38,6 +38,7 @@ import { FloatingHelp } from './ui/FloatingHelp';
 import { SOURCE_CODE_URL, STRINGS, type Lang, type Strings } from './ui/strings';
 import { checkLocation, type LocationCheck } from '@/lib/retrieval/locationCheck';
 import { placeFromMention } from '@/lib/retrieval/placeFromText';
+import { Icon } from './ui/Icon';
 
 type Step = 'intake' | 'loading' | 'results';
 
@@ -713,14 +714,13 @@ export function App() {
                 founder's story, a signed note, and the search one click away. */}
             <div className="hero-why">
               <div className="hero-why-text">
-                {/* Phones only: the photo sits to the right of the eyebrow and
-                    headline, so both paragraphs run full width below and the
+                {/* Phones only: the photo sits to the right of the headline,
+                    so both paragraphs run full width below and the
                     search button comes up on the first screen. Desktop shows
                     the figure after this column instead; whichever is hidden
                     is display:none, so screen readers get the photo once. */}
                 <div className="hero-head">
                   <div>
-                    <div className="hero-eyebrow">{t.heroEyebrow}</div>
                     <h1 className="hero-title">{t.heroTitle}</h1>
                   </div>
                   <figure className="hero-print hero-print-inline">
@@ -806,7 +806,7 @@ export function App() {
                 </ul>
                 {savedNeedsAck && !acknowledged && (
                   <div className="note warn" style={{ marginTop: 12 }}>
-                    <span className="ico">⚠</span>
+                    <span className="ico"><Icon name="alert" /></span>
                     <span>{t.savedNeedsAck}</span>
                   </div>
                 )}
@@ -852,7 +852,7 @@ export function App() {
                   if (file) void ingestFile(file);
                 }}
               >
-                <div className="dz-icon" aria-hidden="true">📄</div>
+                <div className="dz-icon" aria-hidden="true"><Icon name="doc" size={26} /></div>
                 <div className="dz-main">
                   <strong>{fileReading ? t.dropReading : t.dropTitle}</strong>
                   <span className="dz-sub">{t.dropSubtitle} · {t.dropOr}</span>
@@ -871,17 +871,17 @@ export function App() {
                   />
                 </label>
               </div>
-              <p className="dz-privacy">🔒 {t.dropPrivacy}</p>
+              <p className="dz-privacy"><Icon name="lock" size={13} /> {t.dropPrivacy}</p>
               </>}
               {fileName && !fileError && unclearLines === null && (
                 <div className="note good" style={{ marginTop: 10 }}>
-                  <span className="ico">✓</span>
+                  <span className="ico"><Icon name="check" /></span>
                   <span>{t.dropLoaded(fileName)}</span>
                 </div>
               )}
               {fileName && !fileError && unclearLines !== null && (
                 <div className="note warn" role="status" style={{ marginTop: 10 }}>
-                  <span className="ico">✓</span>
+                  <span className="ico"><Icon name="check" /></span>
                   <span>
                     {t.dropLoadedPhoto(fileName)}
                     {unclearLines > 0 && <> {t.dropUnclearLines(unclearLines)}</>}
@@ -890,7 +890,7 @@ export function App() {
               )}
               {fileError && (
                 <div className="note bad" role="alert" style={{ marginTop: 10 }}>
-                  <span className="ico">⚠</span>
+                  <span className="ico"><Icon name="alert" /></span>
                   <span>
                     {fileError === 'unsupported_type' ? t.fileErrUnsupported
                       : fileError === 'no_text_found' ? t.fileErrNoText
@@ -945,7 +945,7 @@ export function App() {
                     wants a fresh check. */}
                 {scrub && scrubbedFor === reportText ? (
                   <button className="btn ghost" onClick={() => applyScrub(reportText)}>
-                    ✓ {t.scrubDoneCta}
+                    <Icon name="check" size={14} /> {t.scrubDoneCta}
                   </button>
                 ) : (
                   <button className="btn primary" disabled={!reportText.trim()} onClick={() => applyScrub(reportText)}>
@@ -969,7 +969,7 @@ export function App() {
                     (Connor); say what it is instead. */}
                 {betaSample && reportText === betaSample.text ? (
                   <div className="note good">
-                    <span className="ico">✓</span>
+                    <span className="ico"><Icon name="check" /></span>
                     <span>
                       <strong>{t.betaSampleLoaded}</strong> {t.betaSampleLoadedBody}
                     </span>
@@ -985,7 +985,7 @@ export function App() {
                   </div>
                 ) : scrub.outcome === 'format_unrecognized' ? (
                   <div className="note bad" role="alert">
-                    <span className="ico">⚠</span>
+                    <span className="ico"><Icon name="alert" /></span>
                     <span>
                       <strong>{t.scrubUnknownTitle}</strong>
                       {t.scrubUnknownBody}
@@ -1001,7 +1001,7 @@ export function App() {
                   </div>
                 ) : (
                   <div className="note good">
-                    <span className="ico">✓</span>
+                    <span className="ico"><Icon name="check" /></span>
                     <span>
                       <strong>{t.scrubCompleteTitle}</strong>
                       {t.scrubRedacted}: {scrub.redactedFields.join(', ')}
@@ -1012,7 +1012,7 @@ export function App() {
                   </div>
                 )}
                 <pre className="report" style={{ marginTop: 13 }} tabIndex={0} aria-label={t.scrubbedLabel}>{scrub.scrubbedText}</pre>
-                <p className="muted" style={{ marginTop: 9 }}>🔒 {t.scrubLocal}</p>
+                <p className="muted" style={{ marginTop: 9 }}><Icon name="lock" size={13} /> {t.scrubLocal}</p>
               </div>
             )}
 
@@ -1145,7 +1145,7 @@ export function App() {
                 </div>
               {shownLocationIssue && (
                 <div className="note warn location-issue" id="loc-issue" role="alert" style={{ marginTop: 8 }}>
-                  <span className="ico" aria-hidden="true">⚠</span>
+                  <span className="ico" aria-hidden="true"><Icon name="alert" /></span>
                   <span>
                     {shownLocationIssue.kind === 'choose' ? (
                       <>
@@ -1181,7 +1181,7 @@ export function App() {
               {/* §4.2 — the field the organ lock anchors to gets explicit confirmation. */}
               {scrub && !cancerTypeExtracted && (
                 <div className="note warn" style={{ marginTop: 12 }}>
-                  <span className="ico">⚠</span>
+                  <span className="ico"><Icon name="alert" /></span>
                   <span>{t.confirmCancerType}</span>
                 </div>
               )}
@@ -1311,7 +1311,7 @@ export function App() {
               <label className="ack" id="ack" style={{ marginTop: 16 }}>
                 <input type="checkbox" checked={acknowledged} onChange={(e) => setAcknowledged(e.target.checked)} />
                 <span>
-                  <span className="t">⚠ {t.ackTitle} ({t.required})</span>
+                  <span className="t"><Icon name="alert" size={14} /> {t.ackTitle} ({t.required})</span>
                   <span className="d">{t.ackBody}</span>
                   <span className="d ack-consent">{t.ackConsent}</span>
                 </span>
@@ -1327,13 +1327,13 @@ export function App() {
 
               {error && (
                 <div className="note bad" role="alert" style={{ marginTop: 12 }}>
-                  <span className="ico">⚠</span>
+                  <span className="ico"><Icon name="alert" /></span>
                   <span>{error}</span>
                 </div>
               )}
 
               <button className="btn primary full" style={{ marginTop: 16 }} disabled={!canSearch} onClick={() => void search()}>
-                🔍 {t.searchCta}
+                {t.searchCta}
               </button>
             </div>
 
@@ -1537,7 +1537,7 @@ export function App() {
               ))}
             </div>
             <div style={{ textAlign: 'right', marginTop: 16 }}>
-              <button className="btn primary" onClick={() => setShowMission(false)}>{t.missionClose} →</button>
+              <button className="btn primary" onClick={() => setShowMission(false)}>{t.missionClose}</button>
             </div>
         </ModalDialog>
       )}
@@ -1548,7 +1548,7 @@ export function App() {
             worse than not having it. The name is not translated. */}
         <p className="memorial">In memory of Terry Hankins</p>
         {/* Four lines, not eight (Connor, 2026-10-07: the footer had grown
-            busy). The email is behind "Contact" (the 💬 button shows it
+            busy). The email is behind "Contact" (the chat button shows it
             too), "open source soon" is on the homepage already, and the
             credits and legal lines share one line of small print. Required
             and kept: the GeoNames CC BY 4.0 credit, the not-affiliated

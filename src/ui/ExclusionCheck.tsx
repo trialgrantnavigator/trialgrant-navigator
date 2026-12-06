@@ -23,6 +23,7 @@ import {
   type ExclusionAnswers,
 } from '@/lib/exclusionCheck';
 import type { Strings } from './strings';
+import { Icon } from './Icon';
 
 const CHOICES: ExclusionAnswer[] = ['applies', 'unsure', 'does_not_apply'];
 
@@ -88,7 +89,7 @@ export function ExclusionCheck({
         <p className="muted">{t.exclIntro}</p>
 
         <div className="note warn" style={{ marginTop: 14 }}>
-          <span className="ico">⚠</span>
+          <span className="ico"><Icon name="alert" /></span>
           <span>
             <strong>{t.exclWarnTitle}</strong>
             {t.exclWarnBody}
@@ -130,7 +131,7 @@ export function ExclusionCheck({
 
         {summary.flagged > 0 && (
           <div className="note warn">
-            <span className="ico">✎</span>
+            <span className="ico"><Icon name="pencil" /></span>
             <span>
               <strong>{t.exclFlaggedTitle(summary.flagged)} </strong>
               {t.exclFlaggedBody}
@@ -168,7 +169,7 @@ export function ExclusionCheck({
             disabled={summary.flagged === 0}
             onClick={() => void copyQuestions()}
           >
-            {copied ? `✓ ${t.exclCopied}` : t.exclCopyQuestions}
+            {copied ? <><Icon name="check" size={14} /> {t.exclCopied}</> : t.exclCopyQuestions}
           </button>
           {summary.answered > 0 && (
             <button className="btn ghost" onClick={() => onAnswersChange({})}>

@@ -18,6 +18,7 @@
 
 import { useEffect, useState } from 'react';
 import type { Strings } from './strings';
+import { Icon } from './Icon';
 
 function mailto(address: string, subject: string, body: string): string {
   return `mailto:${address}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
@@ -56,10 +57,10 @@ export function FloatingHelp({ t }: { t: Strings }) {
           <p className="fab-privacy">{t.fabPrivacy}</p>
           <div className="fab-actions">
             <a className="btn primary sm" href={mailto(t.contactEmail, t.fabSubject, t.fabTemplate)} target="_blank" rel="noreferrer">
-              ✉ {t.fabEmailUs}
+              <Icon name="mail" size={14} /> {t.fabEmailUs}
             </a>
             <button className="btn ghost sm" onClick={() => void copyAddress()}>
-              {copied ? `✓ ${t.fabCopied}` : t.fabCopy}
+              {copied ? <><Icon name="check" size={14} /> {t.fabCopied}</> : t.fabCopy}
             </button>
           </div>
           <p className="fab-address">{t.contactEmail}</p>
@@ -73,7 +74,7 @@ export function FloatingHelp({ t }: { t: Strings }) {
         aria-label={t.fabLabel}
         title={t.fabLabel}
       >
-        <span aria-hidden="true">💬</span>
+        <Icon name="chat" size={22} />
       </button>
     </div>
   );

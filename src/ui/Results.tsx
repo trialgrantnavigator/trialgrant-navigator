@@ -15,6 +15,7 @@ import {
 } from '@/lib/gates';
 import { fetchPublicationSummary, nearSiteLabel, primarySite, type PublicationSummary } from '@/lib/retrieval';
 import { stageLabel } from '@/data/stages';
+import { Icon } from './Icon';
 import { parseCriteria, hasCriteria } from '@/lib/criteria';
 import { exclusionItems, summarizeExclusions, type ExclusionAnswers } from '@/lib/exclusionCheck';
 import {
@@ -48,19 +49,6 @@ import type { Strings } from './strings';
 
 const PAGE = 10;
 
-type IconName = 'pin' | 'phone' | 'mail' | 'route' | 'bookmark' | 'check' | 'print' | 'arrow';
-const ICON_PATHS: Record<IconName, ReactNode> = {
-  pin: (<><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></>),
-  phone: <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />,
-  mail: (<><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></>),
-  route: <path d="M3 11l18-8-8 18-2-8z" />,
-  bookmark: <path d="M6 3h12v18l-6-4-6 4z" />,
-  check: <path d="M5 12.5l4.5 4.5L19 7.5" />,
-  print: (<><path d="M6 9V3h12v6" /><rect x="3" y="9" width="18" height="8" rx="2" /><path d="M6 14h12v7H6z" /></>),
-  arrow: <path d="M5 12h14M13 6l6 6-6 6" />,
-};
-
-/** Stroke icons in place of emoji glyphs, which the site copy rules rule out. */
 /**
  * Internal diagnostic, shown only when the page address carries `?diag`.
  * Patients never see it: §6.1 (confirmed by Connor) reports removed trials
@@ -98,13 +86,6 @@ function DroppedDiagnostics({ dropped }: { dropped: PipelineResult['report']['dr
   );
 }
 
-function Icon({ name }: { name: IconName }) {
-  return (
-    <svg className="ico-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      {ICON_PATHS[name]}
-    </svg>
-  );
-}
 
 /** Dialable digits only; an extension is dropped rather than mis-dialed. */
 function telHref(phone: string): string {

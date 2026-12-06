@@ -13,6 +13,7 @@ import { loadImpactMetrics, type ImpactMetrics } from '@/lib/firestoreData';
 import { suppressSmall, SUPPRESSION_THRESHOLD } from '@/lib/metrics';
 import type { Strings } from './strings';
 import { FEEDBACK_QUESTIONS, type FeedbackQuestion } from '../../functions/src/feedback';
+import { Icon } from './Icon';
 
 const GROUP_LABELS: Record<string, string> = {
   lung: 'Lung',
@@ -162,7 +163,7 @@ export function Impact({ t }: { t: Strings }) {
         {(metrics.feedback.responses ?? 0) > 0 && <FeedbackTotals t={t} metrics={metrics} />}
 
         <div className="note info" style={{ marginTop: 22 }}>
-          <span className="ico">🔒</span>
+          <span className="ico"><Icon name="lock" /></span>
           <span>
             <strong>{t.impactPrivacyTitle}</strong>{' '}
             {t.impactPrivacyBody(SUPPRESSION_THRESHOLD)}

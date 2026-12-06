@@ -148,7 +148,6 @@ const en = {
   // Founder copy is Connor's story. If another founder's story is added,
   // it's two families: never word it as one shared family, and don't name
   // their relative without their say-so.
-  heroEyebrow: 'Why I built this',
   heroTitle: 'The right trial can exist and still feel out of reach.',
   heroBody1:
     'I learned this when cancer reached my family. Finding a trial was only half of it. Getting there was its own fight.',
@@ -1095,7 +1094,6 @@ const es: typeof en = {
     'TrialGrant Navigator nació de **la experiencia de una familia** y de lo difícil que resulta encontrar un ensayo clínico, incluso cuando el adecuado existe. Los registros están escritos para investigadores, los criterios de elegibilidad son densos y el coste del viaje deja fuera a personas que sí podrían participar. Y encontrar un ensayo resultó ser solo la mitad del camino: una vez encontrado, la logística y la carga financiera de llegar hasta él fueron una lucha aparte. Nuestro objetivo es **acercar ensayos que pueden cambiar una vida** y unirlos a los programas que ayudan con el viaje y el alojamiento.',
   introBody2:
     'Es **gratuito y siempre lo será**: sin cuentas, sin muros de pago, sin anuncios, sin acuerdos comerciales. Su informe de patología se anonimiza en su propio navegador y **nunca se sube**, y no se almacena nada de su búsqueda en nuestros servidores. Es **un primer paso para llevar a su oncólogo**, no consejo médico, y no puede decirle si usted es elegible.',
-  heroEyebrow: 'Por qué lo creé',
   heroTitle: 'El ensayo adecuado puede existir y aun así parecer inalcanzable.',
   heroBody1:
     'Lo aprendí cuando el cáncer llegó a mi familia. Encontrar un ensayo era solo la mitad del camino. Llegar hasta él fue una lucha aparte.',

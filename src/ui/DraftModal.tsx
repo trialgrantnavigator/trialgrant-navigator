@@ -14,6 +14,7 @@ import { buildMailto, requestDraft, type DraftFailure } from '@/lib/matching/dra
 import { getAppCheckToken } from '@/lib/firebase';
 import type { DraftRequest } from '@/types';
 import type { Strings } from './strings';
+import { Icon } from './Icon';
 
 export function DraftModal({
   request,
@@ -78,7 +79,7 @@ export function DraftModal({
 
         {!loading && failure && (
           <div className="note bad" role="alert" style={{ marginTop: 14 }}>
-            <span className="ico">⚠</span>
+            <span className="ico"><Icon name="alert" /></span>
             <span>
               <strong>{t.draftFailedTitle}</strong>{' '}
               {failure === 'rate_limited' || failure === 'too_many_requests'
@@ -91,7 +92,7 @@ export function DraftModal({
         {!loading && !failure && (
           <>
             <div className="note warn" style={{ marginTop: 14 }}>
-              <span className="ico">✎</span>
+              <span className="ico"><Icon name="pencil" /></span>
               <span>
                 <strong>{t.draftReviewTitle}</strong>{' '}
                 {t.draftReviewBody}
@@ -119,7 +120,7 @@ export function DraftModal({
 
             <div className="actions" style={{ marginTop: 14 }}>
               <button className="btn primary" onClick={() => void copy()}>
-                {copied ? `✓ ${t.draftCopied}` : t.draftCopy}
+                {copied ? <><Icon name="check" size={14} /> {t.draftCopied}</> : t.draftCopy}
               </button>
               <a className="btn ghost" href={buildMailto({ subject, body })} target="_blank" rel="noreferrer">
                 {t.draftOpenMail}

@@ -15,7 +15,7 @@ const en = {
   brand: 'TrialGrant Navigator',
   tagline: 'Free research prototype — clinical trial finder and financial grant assistant.',
 
-  syntheticTag: 'SYNTHETIC DATA',
+  syntheticTag: 'Synthetic data',
   syntheticGrantsBody:
     'Some assistance programs below are fabricated test records: their organizations, award amounts and application links are invented and do not exist. Treat every program here as unverified until you have checked it directly. The clinical trials above are live records from ClinicalTrials.gov and the NCI trials registry.',
   // Short on purpose (Connor's mockup, 2026-10-06); the link opens the full
@@ -205,12 +205,12 @@ const en = {
     'Most cancer patients **never have a trial available** where they’re treated, and families earning under $50,000 a year are **about a third less likely** to join one.',
   statBody:
     '**TrialGrant Navigator helps with both**: finding trials beyond your hospital, and funding the trip to get there.',
-  statClip1Journal: 'JNCI · March 2019',
+  statClip1Journal: 'JNCI, March 2019',
   statClip1Headline: 'No trial available for 55.6% of patients at their own institution',
   statClip1Byline: 'Unger, Vaidya, Hershman, Minasian, Fleury — meta-analysis of barriers to cancer trial participation',
   statClip1Url: 'https://academic.oup.com/jnci/article/111/3/245/5307078',
   statClip1UrlLabel: 'doi.org/10.1093/jnci/djy221',
-  statClip2Journal: 'JAMA Oncology · 2015',
+  statClip2Journal: 'JAMA Oncology, 2015',
   statClip2Headline: 'Income under $50,000 meant 32% lower odds of enrolling',
   statClip2Byline: 'Unger, Gralow, Albain, Ramsey, Hershman — prospective survey of newly diagnosed patients',
   statClip2Url: 'https://jamanetwork.com/journals/jamaoncology/fullarticle/2457394',
@@ -382,7 +382,7 @@ const en = {
 
   hiwTitle: 'How matching works',
   hiwLede: 'The method behind the matching and the checks around it: each step the service performs, what information leaves your device, and what it does not check.',
-  hiwOnDevice: 'ON YOUR DEVICE',
+  hiwOnDevice: 'On your device',
   hiwD1Title: 'Report entered',
   hiwD1Body: 'Pasted, typed, or opened from a PDF, photo or text file.',
   hiwD2Title: 'Details read, identifiers removed',
@@ -618,7 +618,7 @@ const en = {
     const clauses = [`${pool} trials reviewed`, matchedClause, safetyClause].filter(
       (clause): clause is string => clause !== null,
     );
-    return clauses.join(' · ');
+    return clauses.join(', ');
   },
   resultsTitle: 'Trials worth asking about',
   resultsSearchLabel: 'Your search',
@@ -633,8 +633,8 @@ const en = {
   resultsLede:
     'Treatment trials that fit this profile closely enough to bring to an oncologist. Only the trial team can say who is eligible.',
   howFound: 'How these were found',
-  tabTrials: (n: number) => `Trials · ${n}`,
-  tabTravel: (n: number) => (n > 0 ? `Travel & cost help · ${n}` : 'Travel & cost help'),
+  tabTrials: (n: number) => `Trials (${n})`,
+  tabTravel: (n: number) => (n > 0 ? `Travel & cost help (${n})` : 'Travel & cost help'),
   grantsTravelGroup: 'Travel and lodging',
   grantsCostGroup: 'Other help with costs',
   titleShowFull: 'Show full title',
@@ -901,7 +901,7 @@ const en = {
       : `Requires ${min}+ miles of travel, but your nearest trial site is about ${Math.round(miles)} miles away, so you may not qualify.`,
   distanceBelow: 'Requires a minimum travel distance; a trial site appears to be local to you, so you may not qualify.',
 
-  localRankerTag: 'SORTED WITHOUT AI',
+  localRankerTag: 'Sorted without AI',
   // Follows the reason above, so it says only what is true in every case.
   localRankerBody:
     'The trials below are still matched and safety-checked, but sorted by registry data (biomarker overlap and distance), and their text comes from those fields, not from the AI.',
@@ -970,7 +970,7 @@ const es: typeof en = {
   brand: 'TrialGrant Navigator',
   tagline: 'Prototipo de investigación gratuito — buscador de ensayos clínicos y asistencia financiera.',
 
-  syntheticTag: 'DATOS SINTÉTICOS',
+  syntheticTag: 'Datos sintéticos',
   syntheticGrantsBody:
     'Algunos programas de ayuda que figuran abajo son registros de prueba inventados: sus organizaciones, importes y enlaces no existen. Considere cada programa como no verificado hasta comprobarlo directamente. Los ensayos clínicos de arriba son registros en vivo de ClinicalTrials.gov y del registro de ensayos del NCI.',
   disclaimerShort: 'Solo informativo, no es consejo médico.',
@@ -1140,12 +1140,12 @@ const es: typeof en = {
     'La mayoría de los pacientes con cáncer **nunca tienen un ensayo disponible** donde reciben tratamiento, y las familias con ingresos menores a $50,000 tienen **alrededor de un tercio menos** de probabilidades de participar en uno.',
   statBody:
     '**TrialGrant Navigator ayuda con ambas partes**: encontrar ensayos más allá de su hospital, y financiar el viaje para llegar.',
-  statClip1Journal: 'JNCI · marzo de 2019',
+  statClip1Journal: 'JNCI, marzo de 2019',
   statClip1Headline: 'Sin ensayo disponible para el 55.6% de los pacientes en su propio centro',
   statClip1Byline: 'Unger, Vaidya, Hershman, Minasian, Fleury — metanálisis de barreras a la participación en ensayos oncológicos',
   statClip1Url: 'https://academic.oup.com/jnci/article/111/3/245/5307078',
   statClip1UrlLabel: 'doi.org/10.1093/jnci/djy221',
-  statClip2Journal: 'JAMA Oncology · 2015',
+  statClip2Journal: 'JAMA Oncology, 2015',
   statClip2Headline: 'Ingresos menores a $50,000 significaron 32% menos probabilidades de inscribirse',
   statClip2Byline: 'Unger, Gralow, Albain, Ramsey, Hershman — encuesta prospectiva de pacientes recién diagnosticados',
   statClip2Url: 'https://jamanetwork.com/journals/jamaoncology/fullarticle/2457394',
@@ -1306,7 +1306,7 @@ const es: typeof en = {
 
   hiwTitle: 'Cómo funciona el emparejamiento',
   hiwLede: 'El método del emparejamiento y las comprobaciones que lo rodean: cada paso que realiza el servicio, qué información sale de su dispositivo y qué no se comprueba.',
-  hiwOnDevice: 'EN SU DISPOSITIVO',
+  hiwOnDevice: 'En su dispositivo',
   hiwD1Title: 'Se introduce el informe',
   hiwD1Body: 'Pegado, escrito o abierto desde un PDF, una foto o un archivo de texto.',
   hiwD2Title: 'Se leen los datos y se eliminan los identificadores',
@@ -1517,7 +1517,7 @@ const es: typeof en = {
     const clauses = [`${pool} ensayos revisados`, matchedClause, safetyClause].filter(
       (clause): clause is string => clause !== null,
     );
-    return clauses.join(' · ');
+    return clauses.join(', ');
   },
   resultsTitle: 'Ensayos por los que vale la pena preguntar',
   resultsSearchLabel: 'Su búsqueda',
@@ -1527,8 +1527,8 @@ const es: typeof en = {
   resultsLede:
     'Ensayos de tratamiento que encajan con este perfil lo suficiente como para consultarlos con un oncólogo. Solo el equipo del ensayo puede decidir quién es elegible.',
   howFound: 'Cómo se encontraron',
-  tabTrials: (n: number) => `Ensayos · ${n}`,
-  tabTravel: (n: number) => (n > 0 ? `Ayuda con viajes y gastos · ${n}` : 'Ayuda con viajes y gastos'),
+  tabTrials: (n: number) => `Ensayos (${n})`,
+  tabTravel: (n: number) => (n > 0 ? `Ayuda con viajes y gastos (${n})` : 'Ayuda con viajes y gastos'),
   grantsTravelGroup: 'Viaje y alojamiento',
   grantsCostGroup: 'Otras ayudas con los gastos',
   titleShowFull: 'Ver título completo',
@@ -1736,7 +1736,7 @@ const es: typeof en = {
   screenNotRun: 'La comprobación de órgano no pudo ejecutarse porque no se reconoció el tipo de cáncer, así que pueden aparecer ensayos de otros cánceres.',
   registrySynced: (date: string) => `Registro sincronizado por última vez el ${date}`,
   syntheticNoRegistryLink: 'Registro sintético — sin enlace al registro',
-  inKindSupport: 'APOYO EN ESPECIE',
+  inKindSupport: 'Apoyo en especie',
   degradeAppCheckFailed:
     'Su navegador bloqueó una comprobación de seguridad que usamos para proteger la coincidencia por IA. Suele deberse a un bloqueador de anuncios o de contenido, o a la navegación privada. Si lo desactiva para este sitio y busca de nuevo, volverán las explicaciones de la IA.',
   degradePreview: 'Los enlaces de vista previa no pueden usar la IA, así que aquí es lo esperado. El sitio publicado sí la usa.',
@@ -1777,7 +1777,7 @@ const es: typeof en = {
       : `Exige más de ${min} millas de viaje, pero su centro más cercano está a unas ${Math.round(miles)} millas, por lo que quizá no cumpla el requisito.`,
   distanceBelow: 'Exige una distancia mínima de viaje; parece haber un centro cerca de usted, por lo que quizá no cumpla el requisito.',
 
-  localRankerTag: 'ORDENADO SIN IA',
+  localRankerTag: 'Ordenado sin IA',
   localRankerBody:
     'Los ensayos de abajo siguen emparejados y revisados, pero ordenados según los datos del registro (coincidencia de biomarcadores y distancia), y su texto sale de esos campos, no de la IA.',
 

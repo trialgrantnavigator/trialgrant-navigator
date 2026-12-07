@@ -855,7 +855,7 @@ export function App() {
                 <div className="dz-icon" aria-hidden="true"><Icon name="doc" size={26} /></div>
                 <div className="dz-main">
                   <strong>{fileReading ? t.dropReading : t.dropTitle}</strong>
-                  <span className="dz-sub">{t.dropSubtitle} · {t.dropOr}</span>
+                  <span className="dz-sub">{t.dropSubtitle}, {t.dropOr}</span>
                 </div>
                 <label className="btn ghost sm dz-browse">
                   {t.dropBrowse}
@@ -1376,7 +1376,7 @@ export function App() {
           const searched = lastProfile
             ? [lastProfile.cancerType, lastProfile.cancerStage, lastProfile.locationText || lastProfile.country]
                 .filter((part) => part && part !== t.stageUnknown)
-                .join(' · ')
+                .join(', ')
             : '';
           return (
             <div className="loading">

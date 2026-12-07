@@ -389,24 +389,24 @@ pre.report mark { background: #4a3a7a; color: #fff; border-radius: 3px; padding:
   background: linear-gradient(90deg, var(--indigo), var(--indigo-600));
 }
 .trial-top { display: flex; gap: var(--s2); align-items: center; flex-wrap: wrap; margin-bottom: var(--s3); }
-.meta { font-size: var(--t-xs); font-weight: 500; color: var(--ink-4); }
-.meta .dot { margin: 0 7px; color: var(--line); }
+/* Trial id and registry side by side with space between, not a dot
+   (design pass 2, 2026-12-06). */
+.meta { display: flex; flex-wrap: wrap; column-gap: 14px; row-gap: 2px; font-size: var(--t-xs); font-weight: 500; color: var(--ink-4); }
 .badge {
   margin-left: auto; background: var(--green-bg); color: var(--green);
   border-radius: 6px; padding: 4px 10px; font-size: 11px; font-weight: 650; letter-spacing: 0.01em; white-space: nowrap;
 }
 .trial h3 { font-size: var(--t-lg); line-height: 1.35; margin: 0 0 var(--s3); letter-spacing: -0.011em; font-weight: 650; }
+/* The nearest site as a plain row on the card, set off by a hairline above
+   it, not a box inside the card (design pass 2, 2026-12-06). */
 .site {
   display: flex; gap: var(--s3); align-items: center; flex-wrap: wrap;
-  background: rgba(255, 255, 255, 0.5); backdrop-filter: blur(10px) saturate(160%); -webkit-backdrop-filter: blur(10px) saturate(160%);
-  border: 1px solid var(--glass-border); border-radius: var(--radius);
-  padding: var(--s3) var(--s4);
+  border-top: 1px solid var(--line); padding: var(--s3) 0 0;
 }
-.site:has(.near) { background: rgba(233, 246, 239, 0.65); border-color: rgba(20, 102, 61, 0.22); }
 .site .lbl { font-size: 12px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--ink-3); }
 .site .val { font-size: 14px; font-weight: 600; }
 .site .near { background: var(--green); color: #fff; border-radius: 999px; padding: 3px 10px; font-size: 11px; font-weight: 650; }
-.site-miles { color: var(--ink-2); font-weight: 650; }
+.site-miles { display: block; color: var(--ink-2); font-weight: 650; }
 /* Full-width second row inside the site box: same object, not a new card. */
 .site-extra {
   flex-basis: 100%; display: flex; flex-direction: column; gap: 4px;

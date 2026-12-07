@@ -78,7 +78,7 @@ export function PrintSummary({
                   <div className="print-meta">
                     {[item.trial.nctId ?? item.candidate.localTrialId, item.trial.phase]
                       .filter(Boolean)
-                      .join(' · ')}
+                      .join(', ')}
                   </div>
                   {site && (
                     <div className="print-meta">

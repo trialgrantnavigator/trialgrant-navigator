@@ -267,7 +267,7 @@ function TrialCard({
         return (
           <p className="phase-line">
             <strong>{label}</strong>
-            {meaning && <> · {meaning}</>}
+            {meaning && <>: {meaning}</>}
           </p>
         );
       })()}
@@ -278,14 +278,10 @@ function TrialCard({
             was on every card and told the reader nothing. Shown only when it
             is something else, such as expanded access. */}
         {candidate.studyType && candidate.studyType !== 'INTERVENTIONAL' && (
-          <>
-            <span className="dot">•</span>
-            {candidate.studyType.replace(/_/g, ' ')}
-          </>
+          <span>{candidate.studyType.replace(/_/g, ' ')}</span>
         )}
         {/* Which registry this record came from; a trial listed in both is a
             stronger result than one listed in only one. */}
-        <span className="dot">•</span>
         <span className="src" title={t.srcLabel}>
           {sourceLabel(candidate, t)}
         </span>
@@ -299,10 +295,7 @@ function TrialCard({
             <div className="site-where">
               {[site.city, site.state, site.country].filter(Boolean).join(', ')}
               {miles !== null && (
-                <>
-                  {' · '}
-                  <strong className="site-miles">{formatSiteDistance(miles, t.siteSameCity)}</strong>
-                </>
+                <strong className="site-miles">{formatSiteDistance(miles, t.siteSameCity)}</strong>
               )}
             </div>
             {/* Only when a real program already matched to this patient
@@ -606,7 +599,7 @@ export function GrantCard({
         {t.grantVerified}: {grant.lastVerified}
         {grant.sourceUrl && (
           <>
-            {' · '}
+            {' '}
             <a href={grant.sourceUrl} target="_blank" rel="noreferrer">
               {t.grantSource}
             </a>
@@ -837,7 +830,7 @@ export function Results({
     profile.locationText || (t.countryNames[profile.country] ?? profile.country),
   ]
     .filter(Boolean)
-    .join(' · ');
+    .join(', ');
   // Grouped first, then paginated across the flattened order, so "show more"
   // keeps working and the group a trial belongs to never depends on how far
   // the reader has scrolled.
@@ -1067,7 +1060,7 @@ export function Results({
                 title={narrows ? undefined : count === 0 ? t.filterNone : t.filterEvery}
                 onClick={() => pickFilter(option)}
               >
-                {filterNames[option]} · {count}
+                {filterNames[option]} ({count})
               </button>
             ))}
           </div>

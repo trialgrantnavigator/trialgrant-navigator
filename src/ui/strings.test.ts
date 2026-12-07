@@ -19,13 +19,13 @@ describe('reviewedNote', () => {
   // read as a bug: the gap was real, just never said out loud.
   it('says how many the ranking step narrowed down to, when it narrowed', () => {
     expect(en.reviewedNote(7, 1, 0, true)).toBe(
-      "7 trials reviewed · 1 matched this patient's profile closely enough to show · every trial shown passed automated safety screening",
+      "7 trials reviewed, 1 matched this patient's profile closely enough to show, every trial shown passed automated safety screening",
     );
   });
 
   it('omits the narrowing clause when the ranking step kept everything', () => {
     expect(en.reviewedNote(7, 7, 0, true)).toBe(
-      '7 trials reviewed · every trial shown passed automated safety screening',
+      '7 trials reviewed, every trial shown passed automated safety screening',
     );
   });
 
@@ -33,12 +33,12 @@ describe('reviewedNote', () => {
   // shown as two separate clauses rather than conflated into one number.
   it('shows both narrowing and safety-gate drops when both happened', () => {
     expect(en.reviewedNote(10, 4, 1, true)).toBe(
-      '10 trials reviewed · 4 matched this patient\'s profile closely enough to show · safety screening removed 1 more',
+      '10 trials reviewed, 4 matched this patient\'s profile closely enough to show, safety screening removed 1 more',
     );
   });
 
   it('shows only the drop count when nothing was narrowed but gates removed some', () => {
-    expect(en.reviewedNote(7, 7, 2, true)).toBe('7 trials reviewed · safety screening removed 2 more');
+    expect(en.reviewedNote(7, 7, 2, true)).toBe('7 trials reviewed, safety screening removed 2 more');
   });
 
   it('falls back to the bare count when the organ gate never ran', () => {
@@ -47,7 +47,7 @@ describe('reviewedNote', () => {
 
   it('has the same shape in Spanish', () => {
     expect(es.reviewedNote(7, 1, 0, true)).toBe(
-      '7 ensayos revisados · 1 coincidieron lo bastante con el perfil como para mostrarse · todos los mostrados superaron el filtro automático de seguridad',
+      '7 ensayos revisados, 1 coincidieron lo bastante con el perfil como para mostrarse, todos los mostrados superaron el filtro automático de seguridad',
     );
   });
 });

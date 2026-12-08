@@ -351,6 +351,9 @@ const en = {
   impactPrivacyBody: (threshold: number) =>
     `These are running totals only — there is no record of any individual search behind them, and no way to query one out. Breakdowns below ${threshold} are shown as a range rather than an exact figure, because a rare diagnosis in a small country could otherwise identify someone even with no name attached.`,
   fieldCountry: 'Country',
+  countryUsOnly: 'For now, the site covers trials in the United States.',
+  countryNotCovered: (country: string) =>
+    `Your text mentions ${country}. For now, the site covers trials in the United States only, so trials in ${country} aren't included.`,
   // US label names the state: a bare "Springfield" can't be placed (it's in
   // 30+ states). Elsewhere only city names are matched, not postcodes.
   fieldLocationUs: 'City and state, or ZIP code',
@@ -458,7 +461,7 @@ const en = {
     ['Pan-tumor biomarker', 'Basket trials that enroll by mutation rather than by organ. Run only when a biomarker was entered.'],
   ],
   hiwRetrievalNote:
-    'Only studies listed as recruiting, not yet recruiting, or enrolling by invitation are retrieved. Closed and completed studies are excluded. Distances to trial sites are calculated on your device, using tables of US ZIP codes and of towns in ten other countries that are included with the app — your location is not sent to a mapping service. For the searches near you, ClinicalTrials.gov receives the map coordinates of the city or ZIP code entered, looked up in those tables.',
+    'Only studies listed as recruiting, not yet recruiting, or enrolling by invitation are retrieved. Closed and completed studies are excluded. Distances to trial sites are calculated on your device, using tables of US ZIP codes and towns that are included with the app — your location is not sent to a mapping service. For the searches near you, ClinicalTrials.gov receives the map coordinates of the city or ZIP code entered, looked up in those tables.',
   hiwSetAsideBody:
     'Before anything is scored, studies that are not options for you are set aside: studies whose main purpose is not treatment (screening, supportive care and observational studies, for example), studies outside your age or sex, studies with no open site in your country, and studies for a different cancer. A basket trial that enrolls several cancers stays when it names yours. Trials that fail one of the safety checks in section 5 are set aside here too, so they never take a place on the shortlist.',
 
@@ -514,7 +517,7 @@ const en = {
     ['Trial data', 'Searched live on ClinicalTrials.gov and NCI when you search', 'Pages of varying age', 'Varies; may draw on older training data', 'Live registry'],
     ['Searching by your cancer type and biomarkers', 'Several searches, merged', 'Manual', 'Depends on how you ask', 'Manual, one search at a time'],
     ['Built-in safety checks', 'In code, after the AI answers: every trial must come from the registry search, and trials for a different cancer type, the opposite receptor, gene or MSI status, or an earlier stage are removed, as are results with contraindication language. Prior treatment is screened too.', 'None', 'Only what you know to ask for — each trial needs checking yourself', 'Not applicable — you judge each record'],
-    ['Distance and a study contact for each trial', 'Yes (distance in the US and ten other countries)', 'Manual', 'Varies', 'Contacts listed; distance manual'],
+    ['Distance and a study contact for each trial', 'Yes (distance within the US)', 'Manual', 'Varies', 'Contacts listed; distance manual'],
     ['Linked publications shown', 'Yes, where Europe PMC links any to the trial', 'Manual', 'Only if you ask, and only from training data', 'No'],
     ['Travel and financial assistance', 'Matched to your diagnosis, country and distance', 'Manual', 'Varies', 'No'],
     ['Preparing for your doctor', 'Exclusion self-check and a drafted message', 'No', 'Yes, if you ask', 'No'],
@@ -1280,6 +1283,9 @@ const es: typeof en = {
   impactPrivacyBody: (threshold: number) =>
     `Son solo totales acumulados: no hay ningún registro de búsquedas individuales detrás de ellos ni forma de extraer una. Los desgloses por debajo de ${threshold} se muestran como un rango y no como una cifra exacta, porque un diagnóstico poco frecuente en un país pequeño podría identificar a alguien aunque no haya ningún nombre.`,
   fieldCountry: 'País',
+  countryUsOnly: 'Por ahora, el sitio cubre ensayos en Estados Unidos.',
+  countryNotCovered: (country: string) =>
+    `Su texto menciona ${country}. Por ahora, el sitio solo cubre ensayos en Estados Unidos, así que no incluye ensayos en ${country}.`,
   fieldLocationUs: 'Ciudad y estado, o código postal',
   fieldLocation: 'Ciudad o localidad',
   locationHelp: 'Se envía con su búsqueda a los registros de ensayos y a nuestro servicio de emparejamiento con IA, y no se guarda.',
@@ -1382,7 +1388,7 @@ const es: typeof en = {
     ['Biomarcador pan-tumoral', 'Ensayos cesta que reclutan por mutación y no por órgano. Se ejecuta solo si se indicó un biomarcador.'],
   ],
   hiwRetrievalNote:
-    'Solo se obtienen estudios en reclutamiento, pendientes de reclutar o con reclutamiento por invitación. Los estudios cerrados o finalizados se excluyen. Las distancias hasta los centros se calculan en su dispositivo, con tablas de códigos postales de EE. UU. y de localidades de otros diez países incluidas en la aplicación: su ubicación no se envía a ningún servicio de mapas. Para las búsquedas cerca de usted, ClinicalTrials.gov recibe las coordenadas de la ciudad o código postal indicados, obtenidas de esas tablas.',
+    'Solo se obtienen estudios en reclutamiento, pendientes de reclutar o con reclutamiento por invitación. Los estudios cerrados o finalizados se excluyen. Las distancias hasta los centros se calculan en su dispositivo, con tablas de códigos postales y localidades de EE. UU. incluidas en la aplicación: su ubicación no se envía a ningún servicio de mapas. Para las búsquedas cerca de usted, ClinicalTrials.gov recibe las coordenadas de la ciudad o código postal indicados, obtenidas de esas tablas.',
   hiwSetAsideBody:
     'Antes de puntuar nada, se apartan los estudios que no son una opción para usted: estudios cuyo objetivo principal no es el tratamiento (por ejemplo, de cribado, de cuidados de apoyo u observacionales), estudios fuera de su edad o sexo, estudios sin ningún centro abierto en su país y estudios de otro cáncer. Un ensayo cesta que incluye varios cánceres se mantiene cuando nombra el suyo. También se apartan aquí los ensayos que no superan alguna de las comprobaciones de seguridad de la sección 5, para que no ocupen un lugar en la preselección.',
 
@@ -1438,7 +1444,7 @@ const es: typeof en = {
     ['Datos de ensayos', 'Búsqueda en tiempo real en ClinicalTrials.gov y el NCI al buscar', 'Páginas de antigüedad variable', 'Varía; puede basarse en datos de entrenamiento antiguos', 'Registro en tiempo real'],
     ['Búsqueda por tipo de cáncer y biomarcadores', 'Varias búsquedas combinadas', 'Manual', 'Depende de cómo pregunte', 'Manual, una búsqueda cada vez'],
     ['Controles de seguridad integrados', 'En código, tras la respuesta de la IA: cada ensayo debe proceder de la búsqueda en el registro, y se eliminan los ensayos de otro tipo de cáncer, de estado de receptores, gen o MSI contrario o de un estadio más temprano, así como los resultados con lenguaje de contraindicación. También se revisa el tratamiento previo.', 'Ninguno', 'Solo lo que usted sepa pedir; cada ensayo debe comprobarse', 'No aplica: usted valora cada registro'],
-    ['Distancia y contacto del estudio para cada ensayo', 'Sí (distancia en EE. UU. y otros diez países)', 'Manual', 'Varía', 'Contactos en el registro; distancia manual'],
+    ['Distancia y contacto del estudio para cada ensayo', 'Sí (distancia dentro de EE. UU.)', 'Manual', 'Varía', 'Contactos en el registro; distancia manual'],
     ['Publicaciones vinculadas', 'Sí, cuando Europe PMC las vincula al ensayo', 'Manual', 'Solo si lo pide, y solo de los datos de entrenamiento', 'No'],
     ['Ayuda para viajes y gastos', 'Según su diagnóstico, país y distancia', 'Manual', 'Varía', 'No'],
     ['Preparación para su médico', 'Autorrevisión de exclusiones y mensaje redactado', 'No', 'Sí, si lo pide', 'No'],

@@ -20,3 +20,19 @@ export const COUNTRIES = [
   ['Netherlands', 'NL'],
   ['Canada', 'CA'],
 ] as const;
+
+/**
+ * Countries the site offers. US only at launch (Connor,
+ * 2026-12-07): learn from one country first, and stay clear of EU and UK
+ * health-data rules. COUNTRIES stays the full list so a country named in a
+ * report or description is still recognized, and the person is told it
+ * isn't covered yet, rather than searched as if they lived in the US
+ * (blank beats wrong). To add a country back, add its code here.
+ */
+export const OFFERED_COUNTRY_CODES: readonly string[] = ['US'];
+
+export const OFFERED_COUNTRIES = COUNTRIES.filter(([, code]) => OFFERED_COUNTRY_CODES.includes(code));
+
+export function isOfferedCountry(name: string): boolean {
+  return OFFERED_COUNTRIES.some(([offered]) => offered === name);
+}

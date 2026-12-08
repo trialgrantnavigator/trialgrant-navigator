@@ -287,6 +287,12 @@ a.navbtn:hover, a.navbtn.on { color: var(--indigo); }
   padding-right: 34px;
 }
 .field input, .field select { height: 48px; }
+/* A select with one choice (Country, US only at launch): light grey, no
+   arrow, still readable. Safari dims disabled text unless told otherwise. */
+.field select:disabled {
+  background-color: var(--page); background-image: none; padding-right: 12px;
+  color: var(--ink-2); -webkit-text-fill-color: var(--ink-2); opacity: 1; cursor: default;
+}
 .field input::-webkit-date-and-time-value { text-align: left; }
 
 /* The cancer-type field's ghost-text hint. .ct-ghost sits over the real

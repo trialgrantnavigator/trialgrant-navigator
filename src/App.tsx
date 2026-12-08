@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import './ui/styles.css';
 import { CANCER_TYPE_OPTIONS } from '@/data/cancerTypeOptions';
-import { COUNTRIES } from '@/data/countries';
+import { COUNTRIES, OFFERED_COUNTRIES, isOfferedCountry } from '@/data/countries';
 import { STAGES, stageLabel } from '@/data/stages';
 import { suggestCompletion } from '@/lib/inlineComplete';
 import { readReportFile, type FileReadFailure } from '@/lib/redaction/readFile';
@@ -134,6 +134,9 @@ export function App() {
   // form with a way to remove them. Stay in this browser.
   const [healthFindings, setHealthFindings] = useState<HealthFindings>(NO_HEALTH_FINDINGS);
   const [country, setCountry] = useState('United States');
+  /** A country named in the text or a saved search that the site doesn't
+   *  cover yet (US only at launch); shown as a note, never searched as it. */
+  const [outsideCountry, setOutsideCountry] = useState<string | null>(null);
   const [location, setLocation] = useState('');
   // What the last description filled Location with, so a later paste can
   // clear it without touching anything the user typed themselves.
@@ -328,8 +331,11 @@ export function App() {
     setRelationship(x.relationship ?? 'self');
     setStage(x.cancerStage ?? '');
     setBiomarkers(x.biomarkers.length > 0 ? x.biomarkers.join(', ') : '');
-    if (x.country) setCountry(x.country);
-    fillLocation(x.locationMention, x.country);
+    const offered = x.country === null || isOfferedCountry(x.country);
+    if (x.country && offered) setCountry(x.country);
+    setOutsideCountry(offered ? null : x.country);
+    // A place in a country we don't cover isn't looked up as a US city.
+    fillLocation(offered ? x.locationMention : null, offered ? x.country : null);
     // The select's top option is "3 or more".
     setPriorLinesExtracted(x.priorTherapyLines !== null);
     setPriorLines(x.priorTherapyLines !== null ? String(Math.min(x.priorTherapyLines, 3)) : '');
@@ -545,6 +551,13 @@ export function App() {
     setPriorTreatments(p.priorTreatments);
     setProgressedOnTreatment(p.progressedOnTreatment ?? false);
     setHealthFindings(p.healthFindings ?? NO_HEALTH_FINDINGS);
+    // A saved search from before US-only (2026-12-07) is not rerun as if
+    // it were in the US: the note says why.
+    if (!isOfferedCountry(p.country)) {
+      setOutsideCountry(p.country);
+      return;
+    }
+    setOutsideCountry(null);
     setCountry(p.country);
     setLocation(p.locationText);
     setTravel(p.travelWillingness);
@@ -1123,11 +1136,20 @@ export function App() {
                 </div>
                 <div className="field">
                   <label htmlFor="country">{t.fieldCountry}<span className="req" aria-hidden="true">*</span><span className="sr">{t.requiredMark}</span></label>
-                  <select id="country" value={country} onChange={(e) => setCountry(e.target.value)}>
-                    {COUNTRIES.map(([name]) => <option key={name} value={name}>{t.countryNames[name] ?? name}</option>)}
+                  <select id="country" value={country} onChange={(e) => setCountry(e.target.value)} aria-describedby="country-note" disabled={OFFERED_COUNTRIES.length < 2}>
+                    {OFFERED_COUNTRIES.map(([name]) => <option key={name} value={name}>{t.countryNames[name] ?? name}</option>)}
                   </select>
                 </div>
               </div>
+              {/* Full width under the age/country row, so the two fields keep
+                  equal heights. A country we don't cover reads as a warning. */}
+              <p
+                id="country-note"
+                className={outsideCountry ? 'note warn' : 'muted'}
+                style={outsideCountry ? { marginTop: 10 } : { marginTop: 6, fontSize: 12.5 }}
+              >
+                {outsideCountry ? t.countryNotCovered(t.countryNames[outsideCountry] ?? outsideCountry) : t.countryUsOnly}
+              </p>
               {isMinor && <MinorNotice t={t} />}
               <div className="field" style={{ marginTop: 14 }}>
                   <label htmlFor="loc">{countryCode === 'US' ? t.fieldLocationUs : t.fieldLocation}<span className="req" aria-hidden="true">*</span><span className="sr">{t.requiredMark}</span>{extractedLocation !== null && location === extractedLocation && <span className="pill from">{t.extractedBadge}</span>}</label>

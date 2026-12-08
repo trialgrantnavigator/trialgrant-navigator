@@ -9,6 +9,7 @@ import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ModalDialog } from './ModalDialog';
 import { BETA_PROFILES, type BetaProfile } from '@/data/betaProfiles';
+import { isOfferedCountry } from '@/data/countries';
 import { BETA_ANSWERS, type BetaFeedback, type BetaSearch } from '../../functions/src/betaFeedback';
 import type { MatchDegradeReason } from '@/lib/matching/proxyProvider';
 import { getAppCheckToken } from '@/lib/firebase';
@@ -28,8 +29,11 @@ export function BetaWelcome({ t }: { t: Strings }) {
   );
 }
 
+/** Only profiles in a country the site offers (US only since 2026-12-07). */
+const OFFERED_PROFILES = BETA_PROFILES.filter((p) => isOfferedCountry(p.country));
+
 export function BetaSamplePicker({ t, onPick }: { t: Strings; onPick: (profile: BetaProfile) => void }) {
-  const groups = [...new Set(BETA_PROFILES.map((p) => p.group))];
+  const groups = [...new Set(OFFERED_PROFILES.map((p) => p.group))];
   return (
     <div className="field beta-pick">
       <label htmlFor="beta-sample">{t.betaPickLabel}</label>
@@ -37,14 +41,14 @@ export function BetaSamplePicker({ t, onPick }: { t: Strings; onPick: (profile: 
         id="beta-sample"
         defaultValue=""
         onChange={(e) => {
-          const profile = BETA_PROFILES.find((p) => p.id === e.target.value);
+          const profile = OFFERED_PROFILES.find((p) => p.id === e.target.value);
           if (profile) onPick(profile);
         }}
       >
-        <option value="" disabled>{t.betaPickPlaceholder(BETA_PROFILES.length)}</option>
+        <option value="" disabled>{t.betaPickPlaceholder(OFFERED_PROFILES.length)}</option>
         {groups.map((group) => (
           <optgroup key={group} label={group}>
-            {BETA_PROFILES.filter((p) => p.group === group).map((p) => (
+            {OFFERED_PROFILES.filter((p) => p.group === group).map((p) => (
               <option key={p.id} value={p.id}>{p.label}</option>
             ))}
           </optgroup>
